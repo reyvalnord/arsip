@@ -127,26 +127,69 @@
       box-shadow: 0 4px 8px rgba(11,42,111,.05);
     }
 
-    /* QRIS button */
-    .qris-btn {
+    /* Tombol Tutorial (pojok kanan header) */
+    .tutorial-btn {
       position: absolute;
-      top: 18px;
-      right: 18px;
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: flex;
+      top: 20px;
+      right: 20px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      text-decoration: none;
-      background: linear-gradient(180deg, #fff, var(--rm-ice));
-      border: 2px solid rgba(11,42,111,.1);
-      box-shadow: 3px 3px 6px rgba(11,42,111,.08);
-      transition: all .2s ease;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      background: var(--rm-gold);
+      color: var(--rm-blue);
+      border: 2px solid var(--rm-blue);
+      padding: 8px 14px;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 2px 3px 0 var(--rm-blue);
+      transition: transform .15s ease, box-shadow .15s ease;
     }
-    .qris-btn:hover { border-color: var(--rm-gold); transform: translateY(-2px); }
-    .qris-btn:active { transform: translateY(2px) rotate(6deg); box-shadow: 1px 1px 0px var(--shadow); }
-    .qris-icon { width: 44px; height: 44px; object-fit: contain; display: block; }
+    .tutorial-btn svg { width: 18px; height: 18px; flex: none; }
+    .tutorial-btn:hover { transform: translateY(-2px); box-shadow: 2px 5px 0 var(--rm-blue); }
+    .tutorial-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--rm-blue); }
+    @media (max-width: 520px) {
+      .tutorial-btn { position: static; margin-top: 12px; }
+    }
+
+    /* Modal tutorial */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(11,42,111,.75);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-content {
+      background: #fff;
+      width: 100%;
+      max-width: 450px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      border: 3px solid var(--rm-blue);
+      padding: 14px 16px 16px;
+      position: relative;
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px;
+      font-family: "Outfit", sans-serif; font-weight: 900; color: var(--rm-blue);
+    }
+    .close-modal {
+      background: none; border: none; cursor: pointer;
+      font-size: 2.2rem; line-height: 1; font-weight: bold; color: var(--rm-blue);
+    }
+    .tutorial-img {
+      width: 100%; height: auto; display: block;
+      border-radius: 12px; border: 1px solid var(--ink);
+    }
 
     /* Mascot */
     .mascot {
@@ -861,9 +904,9 @@
 
   <div class="header-wrap">
     <div class="header-bar">
-      <a href="https://whatsapp.com/channel/0029VbBYIXSGpLHMjxkI631E" class="qris-btn" title="Bayar via QRIS">
-        <img src="foto/logo.png" alt="QRIS" class="qris-icon" />
-      </a>
+      <button type="button" class="tutorial-btn" onclick="openTutorial()" aria-haspopup="dialog" aria-label="Cara pakai" title="Cara pakai">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.2"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg>
+      </button>
       <h1>DiptARM StoRE</h1>
       <p class="subtitle">Jam Open Store DiptArm 09.00 - 21.00 WIB</p>
     </div>
@@ -1060,7 +1103,7 @@
       </div>
 
       <div class="button-wrapper">
-        <button class="order-btn" onclick="location.href='format.html'">Format Order</button>
+        <button class="order-btn" onclick="location.href='format.html?f=jaseb-1-lpm'">Format Order</button>
         <button class="order-btn alt" onclick="location.href='kalkulator.html'">Kalkulator</button>
       </div>
     </div>
@@ -1137,7 +1180,7 @@
       </div>
 
       <div class="button-wrapper">
-        <button class="order-btn" onclick="location.href='format.html'">Format Order</button>
+        <button class="order-btn" onclick="location.href='format.html?f=jasduk'">Format Order</button>
         <button class="order-btn alt" onclick="location.href='https://whatsapp.com/channel/0029Vb6sHbp1nozEpB074I0W'">Menu Lain</button>
       </div>
     </div>
@@ -1188,7 +1231,7 @@
     </div>
 
     <div class="button-wrapper">
-      <button class="order-btn" onclick="location.href='format.html'">Format Order</button>
+      <button class="order-btn" onclick="location.href='format.html?f=member-ch'">Format Order</button>
       <button class="order-btn alt" onclick="location.href='https://whatsapp.com/channel/0029Vb6sHbp1nozEpB074I0W'">Menu Lain</button>
     </div>
   </div>
@@ -1357,7 +1400,7 @@
     </div>
 
     <div class="button-wrapper">
-        <button class="order-btn alt" onclick="location.href='format.html'">Format Order</button>
+        <button class="order-btn alt" onclick="location.href='format.html?f=wording'">Format Order</button>
         <button class="order-btn" onclick="location.href='https://t.me/testimonidiptarm'">Result</button>
     </div>
 
@@ -1420,7 +1463,7 @@
       Yearbook maksimal 5 muse, lebih +Rp 1.000 /muse
     </div>
       <div class="button-wrapper">
-        <button class="order-btn" onclick="location.href='format.html'">Format Order</button>
+        <button class="order-btn" onclick="location.href='format.html?f=editing'">Format Order</button>
         <button class="order-btn alt" onclick="location.href='https://pin.it/L3oaVW0Ap'">Result</button>
       </div>
     </div>
@@ -1488,7 +1531,7 @@
       </div>
 
       <div class="button-wrapper">
-        <button class="order-btn" onclick="location.href='format.html'">Format Order</button>
+        <button class="order-btn" onclick="location.href='format.html?f=setup-acc'">Format Order</button>
         <button class="order-btn alt" onclick="location.href='https://pin.it/L3oaVW0Ap'">Result</button>
       </div>
     </div>
@@ -1604,7 +1647,7 @@
       </div>
 
       <div class="button-wrapper">
-        <button class="order-btn" onclick="location.href='format.html'">Format Order</button>
+        <button class="order-btn" onclick="location.href='format.html?f=moodboard'">Format Order</button>
         <button class="order-btn alt" onclick="location.href='https://pin.it/L3oaVW0Ap'">Result</button>
       </div>
     </div>
@@ -1682,7 +1725,7 @@ Dilarang mengganti muse/design saat order telah diproses
       </div>
 
       <div class="button-wrapper">
-        <button class="order-btn" onclick="location.href='format.html'">Format Order</button>
+        <button class="order-btn" onclick="location.href='format.html?f=setup-gc'">Format Order</button>
         <button class="order-btn alt" onclick="location.href='https://pin.it/L3oaVW0Ap'">Result</button>
       </div>
     </div>
@@ -1708,7 +1751,22 @@ Dilarang mengganti muse/design saat order telah diproses
         if (el) el.classList.add('active');
       });
     });
+
+    // Modal tutorial
+    function openTutorial(){ document.getElementById('tutorialModal').classList.add('open'); }
+    function closeTutorial(){ document.getElementById('tutorialModal').classList.remove('open'); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTutorial(); });
   </script>
+
+  <div id="tutorialModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Cara pakai website" onclick="if(event.target===this)closeTutorial()">
+    <div class="modal-content">
+      <div class="modal-head">
+        <span>CARA PAKAI</span>
+        <button type="button" class="close-modal" onclick="closeTutorial()" aria-label="Tutup">&times;</button>
+      </div>
+      <img src="foto/tutor.jpeg" alt="Tutorial" class="tutorial-img">
+    </div>
+  </div>
   <div class="floating-pp">
   <a href="https://wa.me/6285126487480">
     <img src="foto/pp.jpg" alt="PP" onerror="this.style.display='none'">
