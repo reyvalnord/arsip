@@ -349,6 +349,9 @@
     // Simple Date Lock (Contoh aktif selamanya untuk demo, sesuaikan start/end UTC jika perlu)
     (function init(){
       renderOptions();
+      // Buka langsung format sesuai tombol di Web.html (?f=wording, dll)
+      const wanted = new URLSearchParams(location.search).get('f');
+      if (wanted && templates[wanted]) currentId = wanted;
       selectTemplate(currentId);
       
       // Menyesuaikan istilah Cust sesuai instruksi User Ledger
