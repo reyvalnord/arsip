@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template DiptArm</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'FontAtas';
+            src: url('../font/font1.otf') format('opentype'),
+                 url('../font/font1.ttf') format('truetype');
+            font-display: block;
+        }
+
+        @font-face {
+            font-family: 'FontBawah';
+            src: url('../font/font.otf') format('opentype'),
+                 url('../font/font.ttf') format('truetype');
+            font-display: block;
+        }
+
+        @font-face {
+            font-family: 'FontResult';
+            src: url(data:font/woff2;base64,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) format('woff2');
+        }
+
+        #resultCanvas { display: block; width: 100%; height: auto; cursor: pointer; touch-action: manipulation; }
+        input[type="range"] { width: 100%; }
+
+        #grupCanvas { display: block; width: 100%; height: auto; cursor: crosshair; }
+        .sub-btn { width: 100%; padding: 12px; background: #222227; color: #fff; border: 1px solid #33333a; border-radius: 12px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .dd { position: relative; }
+        .dd button { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; color: #fff; font-family: inherit; text-align: left; cursor: pointer; }
+        .dd-toggle { padding: 10px 14px; background: #222227; border: 1px solid #33333a !important; border-radius: 12px; transition: border-color 0.2s, box-shadow 0.2s; }
+        .dd.open .dd-toggle { border-color: #3b82f6 !important; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); }
+        .dd-toggle::after { content: ''; width: 7px; height: 7px; margin-left: auto; border-right: 2px solid #9ca3af; border-bottom: 2px solid #9ca3af; transform: rotate(45deg); transition: transform 0.2s; }
+        .dd.open .dd-toggle::after { transform: rotate(225deg); }
+        .dd-menu { margin-top: 8px; padding: 6px; background: #222227; border: 1px solid #33333a; border-radius: 12px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); }
+        .dd-menu button { padding: 9px 10px; background: transparent; border-radius: 8px; }
+        .dd-menu button:hover { background: #2d2d35; }
+        .dd-menu button[aria-selected="true"] { background: #3b82f6; }
+        .dd-icon { display: flex; align-items: center; justify-content: center; width: 28px; height: 30px; flex: none; }
+        .dd-icon i { display: block; border: 2px solid currentColor; border-radius: 4px; }
+        .dd-text b { display: block; font-size: 13px; font-weight: 700; }
+        .dd-text small { display: block; font-size: 11px; opacity: 0.65; }
+        .thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+        .thumb { position: relative; }
+        .thumb img { display: block; height: 56px; border-radius: 6px; border: 2px solid transparent; cursor: pointer; }
+        .thumb.main img { border-color: #f59e0b; }
+        .thumb button { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: #ef4444; color: #fff; cursor: pointer; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #0f0f11;
+            color: #f3f4f6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #18181c;
+            padding: 24px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            box-sizing: border-box;
+            border: 1px solid #26262b;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 24px;
+            font-weight: 800;
+            font-size: 22px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-group { 
+            margin-bottom: 18px; 
+        }
+
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-size: 12px; 
+            font-weight: 700; 
+            color: #9ca3af; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* MODUL TOMBOL SAMPINGAN (SEGMENTED CONTROL) */
+        .mode-selector {
+            display: flex;
+            background: #222227;
+            border: 1px solid #33333a;
+            border-radius: 12px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #9ca3af;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .mode-btn:hover {
+            color: #fff;
+        }
+
+        .mode-btn.active {
+            background: #3b82f6;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            background: #222227;
+            color: #fff;
+            border: 1px solid #33333a;
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-size: 14px;
+            font-family: inherit;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+            background: #26262c;
+        }
+
+        /* INPUT FILE UTAMA */
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            background: #222227;
+            color: #9ca3af;
+            border: 1px dashed #44444f;
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        input[type="file"]:hover {
+            border-color: #555562;
+            background: #25252b;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            margin-right: 12px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            background: #2563eb;
+        }
+
+        input[type="color"] {
+            width: 100%;
+            height: 48px;
+            padding: 4px;
+            background: #222227;
+            border: 1px solid #33333a;
+            border-radius: 12px;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        button.download-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        button.download-btn:hover { 
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(29, 78, 216, 0.4);
+            filter: brightness(1.1);
+        }
+
+        button.download-btn:active {
+            transform: translateY(1px);
+        }
+
+        .grid-inputs {
+            background: #1c1c22;
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid #2d2d35;
+            margin-top: 5px;
+        }
+
+        /* STRUKTUR INPUT GRID SAMPINGAN */
+        .grid-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .file-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .file-box label {
+            font-size: 11px;
+            color: #71717a;
+            margin-bottom: 4px;
+            text-transform: none;
+            font-weight: 600;
+        }
+
+        .grid-inputs .grid-row input[type="file"] {
+            padding: 6px;
+            font-size: 11px;
+            border-radius: 8px;
+        }
+
+        .grid-inputs .grid-row input[type="file"]::file-selector-button {
+            padding: 4px 8px;
+            margin-right: 4px;
+            font-size: 10px;
+            border-radius: 4px;
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            margin-top: 24px;
+            width: 100%;
+            max-width: 500px;
+            display: none; 
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            cursor: crosshair;
+            overflow: hidden;
+            border: 1px solid #2d2d35;
+        }
+
+        #bgCanvas {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        #textCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .note { 
+            font-size: 12px; 
+            color: #6b7280; 
+            margin-top: 20px; 
+            text-align: center; 
+            line-height: 1.6;
+        }
+        
+        .note b {
+            color: #3b82f6;
+        }
+
+        .font-preload { visibility: hidden; position: absolute; width: 0; height: 0; overflow: hidden; }
+    </style>
+</head>
+<body>
+
+    <div class="font-preload">
+        <span style="font-family: 'FontAtas';">Load Atas</span>
+        <span style="font-family: 'FontBawah';">Load Bawah</span>
+    </div>
+
+    <div class="container">
+        <h2>Template Editor</h2>
+
+        <div class="form-group">
+            <label>Pilih Mode Gambar</label>
+            <div class="mode-selector">
+                <button type="button" class="mode-btn active" data-mode="single">1 Pict</button>
+                <button type="button" class="mode-btn" data-mode="four">Moodboard</button>
+                <button type="button" class="mode-btn" data-mode="result">Result</button>
+                <button type="button" class="mode-btn" data-mode="grup">Grup</button>
+            </div>
+        </div>
+
+        <div class="form-group" id="singleGroup">
+            <label>Pict Editan</label>
+            <input type="file" id="mainImage" accept="image/*">
+        </div>
+
+        <div id="fourGroup" style="display: none;">
+            <div class="form-group grid-inputs">
+                <label style="color: #60a5fa; font-size: 12px; margin-bottom: 6px;">Header</label>
+                <input type="file" id="imgHeader" accept="image/*" style="margin-bottom: 14px;">
+                
+                <label style="color: #f59e0b; font-size: 12px; margin-bottom: 2px;">3 Slide</label>
+                <div class="grid-row">
+                    <div class="file-box">
+                        <input type="file" id="imgCat1" accept="image/*">
+                    </div>
+                    <div class="file-box">
+                        <input type="file" id="imgCat2" accept="image/*">
+                    </div>
+                    <div class="file-box">
+                        <input type="file" id="imgCat3" accept="image/*">
+                    </div>
+                </div>
+                
+                <label style="color: #10b981; font-size: 12px; margin-bottom: 2px;">6 Slide</label>
+                <div class="grid-row">
+                    <div class="file-box">
+                        <input type="file" id="imgCat4" accept="image/*">
+                    </div>
+                    <div class="file-box">
+                        <input type="file" id="imgCat5" accept="image/*">
+                    </div>
+                    <div class="file-box">
+                        <input type="file" id="imgCat6" accept="image/*">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="resultGroup" style="display: none;">
+            <div class="form-group grid-inputs">
+                <label style="color: #60a5fa;">Upload 6 foto sekaligus</label>
+                <input type="file" id="resAll" accept="image/*" multiple style="margin-bottom: 14px;">
+
+                <label style="color: #f59e0b; margin-bottom: 2px;">3 Foto Bulat</label>
+                <div class="grid-row">
+                    <div class="file-box">
+                        <input type="file" id="res0" accept="image/*">
+                    </div>
+                    <div class="file-box">
+                        <input type="file" id="res1" accept="image/*">
+                    </div>
+                    <div class="file-box">
+                        <input type="file" id="res2" accept="image/*">
+                    </div>
+                </div>
+
+                <label style="color: #10b981; margin-bottom: 2px;">3 Foto Kotak</label>
+                <div class="grid-row">
+                    <div class="file-box">
+                        <input type="file" id="res3" accept="image/*">
+                    </div>
+                    <div class="file-box">
+                        <input type="file" id="res4" accept="image/*">
+                    </div>
+                    <div class="file-box">
+                        <input type="file" id="res5" accept="image/*">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="grupGroup" style="display: none;">
+            <div class="form-group grid-inputs">
+                <label style="color: #60a5fa;">Upload foto (maksimal 20)</label>
+                <input type="file" id="grupFiles" accept="image/*" multiple>
+                <div class="thumbs" id="thumbs"></div>
+                <label>Ukuran gambar</label>
+                <div class="dd" id="sizeDd">
+                    <button type="button" class="dd-toggle" aria-haspopup="listbox" aria-expanded="false"></button>
+                    <div class="dd-menu" role="listbox" hidden>
+                        <button type="button" role="option" data-value="auto" aria-selected="true"><span class="dd-icon"><i style="width: 24px; height: 24px; border-style: dashed;"></i></span><span class="dd-text"><b>Otomatis</b><small>Paling pas dengan fotonya</small></span></button>
+                        <button type="button" role="option" data-value="1" aria-selected="false"><span class="dd-icon"><i style="width: 24px; height: 24px;"></i></span><span class="dd-text"><b>Kotak 1:1</b><small>Persegi</small></span></button>
+                        <button type="button" role="option" data-value="0.8" aria-selected="false"><span class="dd-icon"><i style="width: 21px; height: 26px;"></i></span><span class="dd-text"><b>Feed 4:5</b><small>Postingan Instagram</small></span></button>
+                        <button type="button" role="option" data-value="0.5625" aria-selected="false"><span class="dd-icon"><i style="width: 17px; height: 30px;"></i></span><span class="dd-text"><b>Story 9:16</b><small>Story dan status</small></span></button>
+                    </div>
+                </div>
+                <input type="hidden" id="grupSize" value="auto">
+                <button type="button" class="sub-btn" id="grupNext" style="margin-top: 10px;">Coba susunan lain</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label id="colorLabel">Warna Label</label>
+            <input type="color" id="colorPicker" value="#04387f">
+        </div>
+
+        <div id="nameGroup">
+        <div class="form-group">
+            <label>Nama Editor</label>
+            <input type="text" id="textTop" value="" placeholder="Masukkan nama editor...">
+        </div>
+
+        <div class="form-group">
+            <label>Nama Editan</label>
+            <input type="text" id="textBottom" value="" placeholder="Masukkan nama editan...">
+        </div>
+        </div>
+
+        <button id="downloadBtn" class="download-btn">Download Gambar</button>
+
+        <div class="note" id="note">
+            *Tips: klik pada gambar untuk menyalin warna!
+        </div>
+    </div>
+
+    <div class="canvas-wrapper" id="canvasWrapper">
+        <canvas id="bgCanvas"></canvas>
+        <canvas id="textCanvas"></canvas>
+    </div>
+
+    <div class="canvas-wrapper" id="grupWrapper">
+        <canvas id="grupCanvas"></canvas>
+    </div>
+
+    <div class="canvas-wrapper" id="resultWrapper">
+        <canvas id="resultCanvas" width="1280" height="1280"></canvas>
+    </div>
+
+    <script>
+        const canvasWrapper = document.getElementById('canvasWrapper');
+        const bgCanvas = document.getElementById('bgCanvas');
+        const textCanvas = document.getElementById('textCanvas');
+        const bgCtx = bgCanvas.getContext('2d', { alpha: false }); 
+        const textCtx = textCanvas.getContext('2d', { alpha: true });
+
+        const modeButtons = document.querySelectorAll('.mode-btn');
+        const singleGroup = document.getElementById('singleGroup');
+        const fourGroup = document.getElementById('fourGroup');
+
+        const mainImageInput = document.getElementById('mainImage');
+        const textTopInput = document.getElementById('textTop');
+        const textBottomInput = document.getElementById('textBottom');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const colorPicker = document.getElementById('colorPicker'); 
+
+        const imgHeaderInput = document.getElementById('imgHeader');
+        const imgCat1Input = document.getElementById('imgCat1');
+        const imgCat2Input = document.getElementById('imgCat2');
+        const imgCat3Input = document.getElementById('imgCat3');
+        const imgCat4Input = document.getElementById('imgCat4');
+        const imgCat5Input = document.getElementById('imgCat5');
+        const imgCat6Input = document.getElementById('imgCat6');
+
+        const mainImg = new Image();
+        const logoImg = new Image();
+
+        const partHeader = new Image();
+        const partCat1 = new Image();
+        const partCat2 = new Image();
+        const partCat3 = new Image();
+        const partCat4 = new Image();
+        const partCat5 = new Image();
+        const partCat6 = new Image();
+
+        let hasMain = false;
+
+        const HD = 2;
+        let baseW = 1080; 
+        let baseH = 720;
+        let scaleRatio = 1; 
+        let badgeColor = '#04387f'; 
+
+        logoImg.src = '../foto/log1.png';
+        logoImg.onload = () => { if (hasMain) drawBackground(); if (mode === 'result') drawResult(); if (mode === 'grup') drawGrup(); };
+
+        modeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                modeButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                setMode(button.getAttribute('data-mode'));
+            });
+        });
+
+        function drawRoundedRect(context, x, y, w, h, r) {
+            const radius = Math.min(r, w / 2, h / 2);
+            context.beginPath();
+            context.moveTo(x + radius, y);
+            context.lineTo(x + w - radius, y);
+            context.quadraticCurveTo(x + w, y, x + w, y + radius);
+            context.lineTo(x + w, y + h - radius);
+            context.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+            context.lineTo(x + radius, y + h);
+            context.quadraticCurveTo(x, y + h, x, y + h - radius);
+            context.lineTo(x, y + radius);
+            context.quadraticCurveTo(x, y, x + radius, y);
+            context.closePath();
+        }
+
+        let typeTimeout;
+        function updateTextOnly() {
+            if (mode === 'result') return drawResult();
+            if (mode === 'grup') return drawGrup();
+            if (!hasMain) return;
+            clearTimeout(typeTimeout);
+            typeTimeout = setTimeout(drawText, 20); 
+        }
+
+        textTopInput.addEventListener('input', updateTextOnly);
+        textBottomInput.addEventListener('input', updateTextOnly);
+
+        colorPicker.addEventListener('input', (e) => {
+            badgeColor = e.target.value;
+            updateTextOnly();
+        });
+
+        textCanvas.addEventListener('click', (e) => {
+            if (!hasMain) return;
+            const rect = textCanvas.getBoundingClientRect();
+            const canvasX = (e.clientX - rect.left) / rect.width * (baseW * HD);
+            const canvasY = (e.clientY - rect.top) / rect.height * (baseH * HD);
+            const pixel = bgCtx.getImageData(canvasX, canvasY, 1, 1).data;
+            const r = pixel[0].toString(16).padStart(2, '0');
+            const g = pixel[1].toString(16).padStart(2, '0');
+            const b = pixel[2].toString(16).padStart(2, '0');
+            const hexColor = `#${r}${g}${b}`;
+            badgeColor = hexColor;
+            colorPicker.value = hexColor;
+            drawText();
+        });
+
+        mainImageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => { mainImg.src = event.target.result; };
+            reader.readAsDataURL(file);
+        });
+
+        const handleFourUpload = (input, imgObj) => {
+            input.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    imgObj.src = event.target.result;
+                    imgObj.onload = () => { combineFourPhotos(); };
+                };
+                reader.readAsDataURL(file);
+            });
+        };
+
+        handleFourUpload(imgHeaderInput, partHeader);
+        handleFourUpload(imgCat1Input, partCat1);
+        handleFourUpload(imgCat2Input, partCat2);
+        handleFourUpload(imgCat3Input, partCat3);
+        handleFourUpload(imgCat4Input, partCat4);
+        handleFourUpload(imgCat5Input, partCat5);
+        handleFourUpload(imgCat6Input, partCat6);
+
+        // LOGIKA DIBERBAIKI: HEADER DAN BARIS KEDUA SEKARANG FULL DINAMIS & OPSIONAL
+        function combineFourPhotos() {
+            const hasHeader = !!partHeader.src;
+            const hasCat1 = !!partCat1.src;
+            const hasCat2 = !!partCat2.src;
+            const hasCat3 = !!partCat3.src;
+            const hasCat4 = !!partCat4.src;
+            const hasCat5 = !!partCat5.src;
+            const hasCat6 = !!partCat6.src;
+
+            // Jangan jalankan jika belum ada satu pun foto yang diupload
+            if (!hasHeader && !hasCat1 && !hasCat2 && !hasCat3 && !hasCat4 && !hasCat5 && !hasCat6) return;
+
+            const gridCanvas = document.createElement('canvas');
+            const gridCtx = gridCanvas.getContext('2d');
+
+            const targetW = 1080; 
+            // Jika ada header, hitung tingginya. Jika tidak ada, tinggi header = 0
+            const hH = hasHeader ? Math.round(targetW * (681 / 1211)) : 0; 
+            
+            const cW = 360; 
+            const hasSecondRow = (hasCat4 || hasCat5 || hasCat6);
+            const hC = hasSecondRow ? 720 : 360; 
+
+            gridCanvas.width = targetW;
+            gridCanvas.height = hH + hC; 
+
+            // Gambar Header hanya jika ada datanya
+            if (hasHeader) {
+                const headerRatio = 1211 / 681;
+                let imgRatioH = partHeader.naturalWidth / partHeader.naturalHeight;
+                let sX_H = 0, sY_H = 0, sW_H = partHeader.naturalWidth, sH_H = partHeader.naturalHeight;
+
+                if (imgRatioH > headerRatio) {
+                    sW_H = partHeader.naturalHeight * headerRatio;
+                    sX_H = (partHeader.naturalWidth - sW_H) / 2;
+                } else {
+                    sH_H = partHeader.naturalWidth / headerRatio;
+                    sY_H = (partHeader.naturalHeight - sH_H) / 2;
+                }
+                gridCtx.drawImage(partHeader, sX_H, sY_H, sW_H, sH_H, 0, 0, targetW, hH);
+            }
+
+            const catalogs = [partCat1, partCat2, partCat3, partCat4, partCat5, partCat6];
+            
+            catalogs.forEach((cat, index) => {
+                if (index >= 3 && !hasSecondRow) return;
+
+                const col = index % 3;
+                const row = Math.floor(index / 3);
+                const x = col * cW;
+                const y = hH + (row * 360); // Posisi Y otomatis bergeser mulus mengikuti ada/tidaknya tinggi header
+
+                if (cat.src) {
+                    let sX = 0, sY = 0, sW = cat.naturalWidth, sH = cat.naturalHeight;
+                    if (cat.naturalWidth > cat.naturalHeight) {
+                        sW = cat.naturalHeight;
+                        sX = (cat.naturalWidth - sW) / 2;
+                    } else {
+                        sH = cat.naturalWidth;
+                        sY = (cat.naturalHeight - sH) / 2;
+                    }
+                    gridCtx.drawImage(cat, sX, sY, sW, sH, x, y, cW, 360);
+                } else {
+                    gridCtx.fillStyle = '#222';
+                    gridCtx.fillRect(x, y, cW, 360);
+                }
+            });
+
+            mainImg.src = gridCanvas.toDataURL('image/png');
+        }
+
+        mainImg.onload = () => {
+            hasMain = true;
+            canvasWrapper.style.display = 'block'; 
+            
+            let imgRatio = mainImg.width / mainImg.height;
+
+            if (imgRatio < 9 / 16) {
+                imgRatio = 9 / 16; 
+            } else if (imgRatio > 9 / 5) {
+                imgRatio = 9 / 5;  
+            }
+
+            baseW = 1080; 
+            baseH = 1080 / imgRatio; 
+
+            scaleRatio = Math.min(baseW, baseH) / 1080;
+
+            bgCanvas.width = baseW * HD; 
+            bgCanvas.height = baseH * HD;
+            textCanvas.width = baseW * HD; 
+            textCanvas.height = baseH * HD;
+
+            drawBackground(); 
+            setTimeout(drawText, 100); 
+        };
+
+        // Latar blur dan gelap tanpa ctx.filter, karena Safari tidak mendukungnya
+        function drawBlurred(ctx, img, x, y, w, h) {
+            const small = document.createElement('canvas');
+            const sw = small.width = Math.max(1, Math.round(w / 4));
+            const sh = small.height = Math.max(1, Math.round(h / 4));
+            const c = small.getContext('2d');
+            c.fillStyle = '#111111';
+            c.fillRect(0, 0, sw, sh);
+            c.imageSmoothingQuality = 'high';
+            c.drawImage(img, 0, 0, sw, sh);
+
+            const data = c.getImageData(0, 0, sw, sh);
+            const px = data.data, radius = 2;
+            // rata-rata piksel searah baris lalu kolom, diulang 3 kali supaya halus
+            const pass = (lines, length, lineStep, step) => {
+                const copy = new Uint8ClampedArray(px);
+                for (let line = 0; line < lines; line++) {
+                    for (let ch = 0; ch < 3; ch++) {
+                        const at = i => copy[line * lineStep + Math.min(length - 1, Math.max(0, i)) * step + ch];
+                        let sum = 0;
+                        for (let i = -radius; i <= radius; i++) sum += at(i);
+                        for (let i = 0; i < length; i++) {
+                            px[line * lineStep + i * step + ch] = sum / (radius * 2 + 1);
+                            sum += at(i + radius + 1) - at(i - radius);
+                        }
+                    }
+                }
+            };
+            for (let n = 0; n < 3; n++) {
+                pass(sh, sw, sw * 4, 4);
+                pass(sw, sh, 4, sw * 4);
+            }
+            c.putImageData(data, 0, 0);
+
+            ctx.save();
+            ctx.drawImage(small, x, y, w, h);
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+            ctx.fillRect(x, y, w, h);
+            ctx.restore();
+        }
+
+        function drawBackground() {
+            bgCtx.setTransform(HD, 0, 0, HD, 0, 0);
+            bgCtx.clearRect(0, 0, baseW, baseH);
+            
+            bgCtx.fillStyle = '#111111';
+            bgCtx.fillRect(0, 0, baseW, baseH);
+
+            bgCtx.imageSmoothingEnabled = true;
+            bgCtx.imageSmoothingQuality = 'high';
+
+            drawBlurred(bgCtx, mainImg, -baseW * 0.05, -baseH * 0.05, baseW * 1.1, baseH * 1.1);
+
+            const scaleMain = Math.min((baseW * 0.92) / mainImg.width, (baseH * 0.92) / mainImg.height);
+            const mW = mainImg.width * scaleMain;
+            const mH = mainImg.height * scaleMain;
+            
+            bgCtx.save();
+            bgCtx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+            bgCtx.shadowBlur = 50; 
+            bgCtx.drawImage(mainImg, (baseW - mW) / 2, (baseH - mH) / 2, mW, mH);
+            bgCtx.restore();
+
+            if (logoImg.complete && logoImg.naturalWidth !== 0) {
+                const logoTargetW = 380; 
+                const logoScale = logoTargetW / logoImg.width;
+                const lW = logoImg.width * logoScale;
+                const lH = logoImg.height * logoScale;
+                bgCtx.drawImage(logoImg, 15, 7, lW, lH);
+            }
+        }
+
+        function drawText() {
+            if (!hasMain) return;
+
+            textCtx.setTransform(HD, 0, 0, HD, 0, 0);
+            textCtx.clearRect(0, 0, baseW, baseH);
+            drawLabels(textCtx, baseW, baseH);
+        }
+
+        // Label nama, dipakai semua mode
+        function drawLabels(textCtx, baseW, baseH) {
+            textCtx.shadowBlur = 0;
+            textCtx.shadowColor = 'transparent';
+            textCtx.filter = 'none';
+
+            const txtT = (textTopInput.value || '').trim();
+            const txtB = (textBottomInput.value || '').trim();
+            
+            const fSizeB = 46;
+            const fSizeA = 42;
+            const strokeW = 22;
+            const padX = 64;
+            const hB = 76;
+            const margin = 35;
+            const cornerRad = 40;
+            const textOffsetX = 30;
+            const offsetY = 6;
+
+            let badgeWB = 0, badgeHB = 0, bxB = 0, byB = 0;
+            let textX_T = 0, textY_T = 0;
+
+            textCtx.font = `900 ${fSizeB}px "FontBawah", sans-serif`;
+            const textWidthB = textCtx.measureText(txtB).width;
+            badgeWB = Math.ceil(textWidthB + padX);
+            badgeHB = hB;
+            bxB = baseW - badgeWB - margin;
+            byB = baseH - badgeHB - margin; 
+
+            textCtx.font = `900 ${fSizeA}px "FontAtas", sans-serif`;
+            const textWidthT = textCtx.measureText(txtT).width;
+            textX_T = (bxB + badgeWB) - (textWidthT / 2) - textOffsetX; 
+            textY_T = byB - offsetY;
+
+            if (txtB !== '') {
+                textCtx.save();
+                textCtx.fillStyle = badgeColor; 
+                drawRoundedRect(textCtx, bxB, byB, badgeWB, badgeHB, cornerRad);
+                textCtx.fill();
+                textCtx.restore();
+            }
+
+            if (txtT !== '') {
+                textCtx.save();
+                textCtx.textBaseline = 'middle';
+                textCtx.textAlign = 'center';
+                textCtx.font = `900 ${fSizeA}px "FontAtas", sans-serif`;
+                textCtx.lineJoin = 'round';
+                textCtx.miterLimit = 2;
+                textCtx.lineWidth = strokeW; 
+                textCtx.strokeStyle = badgeColor; 
+                textCtx.strokeText(txtT, textX_T, textY_T);
+                textCtx.restore();
+            }
+
+            if (txtB !== '') {
+                textCtx.save();
+                textCtx.font = `900 ${fSizeB}px "FontBawah", sans-serif`;
+                textCtx.textBaseline = 'middle';
+                textCtx.textAlign = 'center';
+                textCtx.fillStyle = '#ffffff';
+                textCtx.fillText(txtB, bxB + badgeWB / 2, byB + badgeHB / 2 + 2);
+                textCtx.restore();
+            }
+
+            if (txtT !== '') {
+                textCtx.save();
+                textCtx.font = `900 ${fSizeA}px "FontAtas", sans-serif`;
+                textCtx.textBaseline = 'middle';
+                textCtx.textAlign = 'center';
+                textCtx.fillStyle = '#ffffff';
+                textCtx.fillText(txtT, textX_T, textY_T);
+                textCtx.restore();
+            }
+        }
+
+        downloadBtn.addEventListener('click', () => {
+            if (mode === 'result') return downloadResult();
+            if (mode === 'grup') return downloadGrup();
+            if (!hasMain) return alert('Upload foto dulu!');
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = baseW * HD;
+            tempCanvas.height = baseH * HD;
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCtx.drawImage(bgCanvas, 0, 0);
+            tempCtx.drawImage(textCanvas, 0, 0);
+
+            const link = document.createElement('a');
+            link.download = 'Diptarm.png';
+            link.href = tempCanvas.toDataURL('image/png', 1.0);
+            link.click();
+        });
+        // ===== MODE RESULT =====
+        var mode = 'single';
+        let selected = 0, drag = null, moved = 0;
+        const resultCanvas = document.getElementById('resultCanvas');
+        const resultWrapper = document.getElementById('resultWrapper');
+        const resInputs = [0, 1, 2, 3, 4, 5].map(i => document.getElementById('res' + i));
+        const slots = [
+            { c: true, x: 235, y: 364 }, { c: true, x: 638, y: 364 }, { c: true, x: 1045, y: 364 },
+            { x: 57, y: 588, w: 383, h: 513 }, { x: 443, y: 588, w: 382, h: 513 }, { x: 828, y: 588, w: 395, h: 513 }
+        ].map(s => Object.assign(s, { img: null, z: 1, ox: 0, oy: 0 }));
+
+        function setMode(next) {
+            mode = next;
+            const isResult = mode === 'result';
+            singleGroup.style.display = mode === 'single' ? 'block' : 'none';
+            fourGroup.style.display = mode === 'four' ? 'block' : 'none';
+            document.getElementById('resultGroup').style.display = isResult ? 'block' : 'none';
+            document.getElementById('note').textContent = isResult
+                ? '*Tips: klik pada gambar untuk menyalin warna, geser foto untuk atur posisi.'
+                : '*Tips: klik pada gambar untuk menyalin warna!';
+            if (!isResult) resultWrapper.style.display = 'none';
+            const isGrup = mode === 'grup';
+            document.getElementById('grupGroup').style.display = isGrup ? 'block' : 'none';
+            if (!isGrup) document.getElementById('grupWrapper').style.display = 'none';
+            canvasWrapper.style.display = !isResult && !isGrup && hasMain ? 'block' : 'none';
+            if (isResult) drawResult(); else if (isGrup) drawGrup(); else drawText();
+        }
+
+        const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
+        const boxOf = s => s.c ? { x: s.x - 179, y: s.y - 179, w: 358, h: 358 } : s;
+
+        function drawTitle(g, y, h, fill) {
+            g.save();
+            g.font = '500px FontResult, Impact, sans-serif';
+            g.textAlign = 'left';
+            g.textBaseline = 'alphabetic';
+            const m = g.measureText('RESULT');
+            const left = m.actualBoundingBoxLeft, asc = m.actualBoundingBoxAscent;
+            g.translate(52, y);
+            g.scale(1198 / (left + m.actualBoundingBoxRight), h / asc);
+            g.fillStyle = fill(asc);
+            g.fillText('RESULT', left, asc);
+            g.restore();
+        }
+
+        function drawSlotPhoto(g, s) {
+            const b = boxOf(s);
+            const k = Math.max(b.w / s.img.width, b.h / s.img.height) * s.z;
+            const w = s.img.width * k, h = s.img.height * k;
+            const mx = (w - b.w) / 2, my = (h - b.h) / 2;
+            s.ox = Math.max(-mx, Math.min(mx, s.ox));
+            s.oy = Math.max(-my, Math.min(my, s.oy));
+            g.drawImage(s.img, b.x - mx + s.ox, b.y - my + s.oy, w, h);
+        }
+
+        function paintResult(g) {
+            const dark = mix(badgeColor, '#000000', 0.71), light = mix(badgeColor, '#ffffff', 0.53);
+            g.fillStyle = badgeColor; g.fillRect(0, 0, 1280, 385);
+            g.fillStyle = dark; g.fillRect(0, 385, 1280, 766);
+            drawTitle(g, 57, 873, asc => {
+                const grad = g.createLinearGradient(0, 0, 0, asc);
+                grad.addColorStop(0, '#ffffff');
+                grad.addColorStop(0.17, mix(badgeColor, '#ffffff', 0.72));
+                grad.addColorStop(0.5, mix(badgeColor, '#000000', 0.12));
+                grad.addColorStop(1, mix(badgeColor, '#000000', 0.66));
+                return grad;
+            });
+            g.globalAlpha = 0.07; drawTitle(g, 942, 206, () => '#ffffff'); g.globalAlpha = 1;
+            g.fillStyle = '#ffffff'; g.fillRect(0, 1148, 1280, 3);
+            g.fillStyle = light; g.fillRect(0, 1151, 1280, 129);
+
+            slots.forEach((s, i) => {
+                const b = boxOf(s);
+                if (s.c) { g.fillStyle = light; g.beginPath(); g.arc(s.x, s.y, 190, 0, Math.PI * 2); g.fill(); }
+                g.save();
+                g.beginPath();
+                if (s.c) g.arc(s.x, s.y, 179, 0, Math.PI * 2); else g.rect(b.x, b.y, b.w, b.h);
+                g.clip();
+                g.fillStyle = mix(badgeColor, '#000000', 0.45); g.fillRect(b.x, b.y, b.w, b.h);
+                if (s.img) drawSlotPhoto(g, s);
+                g.restore();
+                g.beginPath();
+                if (s.c) { g.strokeStyle = '#b69a6a'; g.lineWidth = 2; g.arc(s.x, s.y, 179, 0, Math.PI * 2); }
+                else { g.strokeStyle = '#ffffff'; g.lineWidth = 3; g.rect(b.x + 1.5, b.y + 1.5, b.w - 3, b.h - 3); }
+                g.stroke();
+            });
+
+            g.save();
+            g.scale(1280 / 1080, 1280 / 1080);
+            if (logoImg.complete && logoImg.naturalWidth !== 0) {
+                g.drawImage(logoImg, 15, 7, 380, logoImg.height * (380 / logoImg.width));
+            }
+            drawLabels(g, 1080, 1080);
+            g.restore();
+        }
+
+        function drawResult() {
+            resultWrapper.style.display = slots.some(s => s.img) ? 'block' : 'none';
+            paintResult(resultCanvas.getContext('2d'));
+        }
+
+        function loadSlot(file, i) {
+            return new Promise(done => {
+                const url = URL.createObjectURL(file), img = new Image();
+                img.onload = () => {
+                    URL.revokeObjectURL(url);
+                    Object.assign(slots[i], { img: img, z: 1, ox: 0, oy: 0 });
+                    selected = i;
+                    drawResult();
+                    done();
+                };
+                img.onerror = () => { URL.revokeObjectURL(url); alert('Foto "' + file.name + '" tidak bisa dibuka. Pakai JPG atau PNG.'); done(); };
+                img.src = url;
+            });
+        }
+
+        resInputs.forEach((input, i) => input.addEventListener('change', () => {
+            if (input.files[0]) loadSlot(input.files[0], i);
+        }));
+
+        document.getElementById('resAll').addEventListener('change', async e => {
+            const files = Array.from(e.target.files).slice(0, 6);
+            e.target.value = '';
+            const empty = slots.map((s, i) => s.img ? -1 : i).filter(i => i >= 0);
+            const target = empty.length >= files.length ? empty : [0, 1, 2, 3, 4, 5];
+            for (let n = 0; n < files.length; n++) await loadSlot(files[n], target[n]);
+        });
+
+
+        const pointOf = e => {
+            const r = resultCanvas.getBoundingClientRect();
+            return { x: (e.clientX - r.left) * 1280 / r.width, y: (e.clientY - r.top) * 1280 / r.height };
+        };
+        const slotAt = p => slots.findIndex(s => s.c
+            ? Math.hypot(p.x - s.x, p.y - s.y) <= 190
+            : p.x >= s.x && p.x <= s.x + s.w && p.y >= s.y && p.y <= s.y + s.h);
+
+        resultCanvas.addEventListener('touchstart', e => {
+            const i = slotAt(pointOf(e.touches[0]));
+            if (i >= 0 && slots[i].img) e.preventDefault();
+        }, { passive: false });
+        resultCanvas.addEventListener('pointerdown', e => {
+            const p = pointOf(e), i = slotAt(p);
+            moved = 0;
+            if (i < 0) return;
+            selected = i;
+            moved = 0;
+            drag = { i: i, p: p, moved: 0 };
+            resultCanvas.setPointerCapture(e.pointerId);
+            drawResult();
+        });
+        resultCanvas.addEventListener('pointermove', e => {
+            if (!drag) return;
+            const p = pointOf(e), dx = p.x - drag.p.x, dy = p.y - drag.p.y;
+            drag.p = p;
+            drag.moved += Math.abs(dx) + Math.abs(dy);
+            moved = drag.moved;
+            if (slots[drag.i].img) { slots[drag.i].ox += dx; slots[drag.i].oy += dy; drawResult(); }
+        });
+        resultCanvas.addEventListener('pointerup', () => {
+            if (drag && !slots[drag.i].img && drag.moved < 15) resInputs[drag.i].click();
+            drag = null;
+        });
+        resultCanvas.addEventListener('click', e => {
+            if (moved >= 15) return;
+            const p = pointOf(e), i = slotAt(p);
+            if (i >= 0 && !slots[i].img) return;
+            const k = resultCanvas.width / 1280;
+            const d = resultCanvas.getContext('2d').getImageData(p.x * k, p.y * k, 1, 1).data;
+            badgeColor = '#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+            colorPicker.value = badgeColor;
+            drawResult();
+        });
+        resultCanvas.addEventListener('pointercancel', () => { drag = null; });
+
+        function downloadResult() {
+            if (!slots.some(s => s.img)) return alert('Upload foto dulu!');
+            const c = document.createElement('canvas');
+            c.width = c.height = 2160;
+            const g = c.getContext('2d');
+            g.scale(2160 / 1280, 2160 / 1280);
+            paintResult(g);
+            const link = document.createElement('a');
+            link.download = 'Diptarm.png';
+            link.href = c.toDataURL('image/png');
+            link.click();
+        }
+
+        document.fonts.load('500px FontResult').then(() => { if (mode === 'result') drawResult(); });
+        // ===== MODE GRUP: susunan otomatis tanpa memotong foto =====
+        const grupCanvas = document.getElementById('grupCanvas');
+        const grupWrapper = document.getElementById('grupWrapper');
+        const grupSize = document.getElementById('grupSize');
+        const GAP = 6, GW = 1080;
+        let photos = [], mainPhoto = null, pick = 0, cacheKey = '', options = [];
+        let seed = 1;
+        const seededRandom = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        const ratioOf = p => p.img.width / p.img.height;
+
+        // Tiap baris selalu selebar penuh, tinggi baris mengikuti bentuk asli foto (tidak dipotong)
+        function buildRows(list, sizes) {
+            const boxes = [], heights = [];
+            let i = 0, y = 0;
+            sizes.forEach(k => {
+                const row = list.slice(i, i + k);
+                i += k;
+                const h = (GW - GAP * (k - 1)) / row.reduce((t, p) => t + ratioOf(p), 0);
+                let x = 0;
+                row.forEach(p => {
+                    boxes.push({ p: p, x: x, y: y, w: h * ratioOf(p), h: h });
+                    x += h * ratioOf(p) + GAP;
+                });
+                heights.push(h);
+                y += h + GAP;
+            });
+            return { boxes: boxes, heights: heights, sizes: sizes, height: y - GAP };
+        }
+
+        function randomSizes(n) {
+            const sizes = [];
+            let left = n;
+            while (left > 0) {
+                const k = Math.min(left, 1 + Math.floor(seededRandom() * 5));
+                sizes.push(k);
+                left -= k;
+            }
+            return sizes;
+        }
+
+        function findLayouts() {
+            const n = photos.length;
+            // Otomatis: diusahakan mendekati persegi / 4:5, paling panjang 9:16
+            const want = grupSize.value === 'auto' ? 0.9 : Number(grupSize.value);
+            const found = [];
+            seed = 7;
+            for (let t = 0; t < 8000; t++) {
+                const list = photos.slice();
+                for (let i = n - 1; i > 0; i--) {
+                    const j = Math.floor(seededRandom() * (i + 1));
+                    [list[i], list[j]] = [list[j], list[i]];
+                }
+                const o = buildRows(list, randomSizes(n));
+                const ratio = GW / o.height;
+                let score = -Math.abs(Math.log(ratio / want)) * 5;
+                if (ratio < 9 / 16) score -= 20;
+                // utamakan 3-4 foto berjajar ke samping
+                const sideways = o.sizes.reduce((t2, k) => t2 + k * (k === 3 || k === 4 ? 1 : k === 2 || k === 5 ? 0.5 : 0), 0) / n;
+                score += sideways * (n >= 6 ? 4 : 1.5);
+                score += Math.min.apply(null, o.heights) / Math.max.apply(null, o.heights) * 2;
+                const main = o.boxes.find(c => c.p === mainPhoto);
+                if (main) {
+                    const areas = o.boxes.map(c => c.w * c.h);
+                    const share = main.w * main.h / areas.reduce((x, z) => x + z, 0);
+                    score += (main.w * main.h >= Math.max.apply(null, areas) - 1 ? 3 : 0) - Math.abs(share - Math.min(0.5, 2.2 / (n + 1))) * 5;
+                }
+                o.score = score;
+                found.push(o);
+            }
+            found.sort((x, z) => z.score - x.score);
+            const seen = new Set();
+            options = found.filter(o => {
+                const k = o.sizes.join() + '|' + o.boxes.map(c => c.p.id).join();
+                if (seen.has(k)) return false;
+                seen.add(k);
+                return true;
+            }).slice(0, 8);
+        }
+
+        // Tampilan akhir sama seperti mode lain: latar blur, foto di tengah, logo dan label
+        function paintGrup(canvas, layout) {
+            const collage = document.createElement('canvas');
+            collage.width = GW * HD;
+            collage.height = Math.round(layout.height * HD);
+            const c = collage.getContext('2d');
+            c.scale(HD, HD);
+            c.imageSmoothingQuality = 'high';
+            layout.boxes.forEach(b => c.drawImage(b.p.img, b.x, b.y, b.w, b.h));
+
+            const fixed = grupSize.value === 'auto' ? 0 : Number(grupSize.value);
+            const ratio = fixed || Math.min(9 / 5, Math.max(9 / 16, GW / layout.height));
+            const W = 1080, H = Math.round(W / ratio);
+            canvas.width = W * HD;
+            canvas.height = H * HD;
+            const g = canvas.getContext('2d');
+            g.setTransform(HD, 0, 0, HD, 0, 0);
+            g.fillStyle = '#111111';
+            g.fillRect(0, 0, W, H);
+            g.imageSmoothingQuality = 'high';
+
+            drawBlurred(g, collage, -W * 0.05, -H * 0.05, W * 1.1, H * 1.1);
+
+            const k = Math.min(W * 0.92 / GW, H * 0.92 / layout.height);
+            const mW = GW * k, mH = layout.height * k;
+            g.save();
+            g.shadowColor = 'rgba(0, 0, 0, 0.8)';
+            g.shadowBlur = 50;
+            g.drawImage(collage, (W - mW) / 2, (H - mH) / 2, mW, mH);
+            g.restore();
+
+            if (logoImg.complete && logoImg.naturalWidth !== 0) {
+                g.drawImage(logoImg, 15, 7, 380, logoImg.height * (380 / logoImg.width));
+            }
+            drawLabels(g, W, H);
+        }
+
+        function drawGrup() {
+            if (!photos.length) { grupWrapper.style.display = 'none'; return; }
+            const key = [photos.map(p => p.id).join(), grupSize.value, mainPhoto && mainPhoto.id].join('/');
+            if (key !== cacheKey) { cacheKey = key; pick = 0; findLayouts(); }
+            grupWrapper.style.display = 'block';
+            paintGrup(grupCanvas, options[pick % options.length]);
+        }
+
+        function drawThumbs() {
+            const box = document.getElementById('thumbs');
+            box.textContent = '';
+            photos.forEach(p => {
+                const item = document.createElement('div'), img = document.createElement('img'), x = document.createElement('button');
+                item.className = 'thumb' + (p === mainPhoto ? ' main' : '');
+                img.src = p.thumb;
+                img.title = 'Jadikan foto utama';
+                img.onclick = () => { mainPhoto = mainPhoto === p ? null : p; drawThumbs(); drawGrup(); };
+                x.type = 'button';
+                x.textContent = '×';
+                x.onclick = () => { photos = photos.filter(q => q !== p); if (mainPhoto === p) mainPhoto = null; drawThumbs(); drawGrup(); };
+                item.append(img, x);
+                box.append(item);
+            });
+        }
+
+        let nextId = 0;
+        document.getElementById('grupFiles').addEventListener('change', async e => {
+            const files = Array.from(e.target.files);
+            e.target.value = '';
+            if (photos.length + files.length > 20) alert('Maksimal 20 foto, sisanya dilewati.');
+            for (const file of files.slice(0, 20 - photos.length)) {
+                await new Promise(done => {
+                    const url = URL.createObjectURL(file), source = new Image();
+                    source.onload = () => {
+                        const k = Math.min(1, 2000 / Math.max(source.width, source.height));
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(source.width * k);
+                        c.height = Math.round(source.height * k);
+                        c.getContext('2d').drawImage(source, 0, 0, c.width, c.height);
+                        URL.revokeObjectURL(url);
+                        photos.push({ id: ++nextId, img: c, thumb: c.toDataURL('image/jpeg', 0.7) });
+                        done();
+                    };
+                    source.onerror = () => { URL.revokeObjectURL(url); alert('Foto "' + file.name + '" tidak bisa dibuka. Pakai JPG atau PNG.'); done(); };
+                    source.src = url;
+                });
+            }
+            drawThumbs();
+            drawGrup();
+        });
+
+        const sizeDd = document.getElementById('sizeDd');
+        const ddToggle = sizeDd.querySelector('.dd-toggle');
+        const ddMenu = sizeDd.querySelector('.dd-menu');
+        const ddItems = Array.from(ddMenu.querySelectorAll('button'));
+        const openSizeMenu = open => {
+            ddMenu.hidden = !open;
+            sizeDd.classList.toggle('open', open);
+            ddToggle.setAttribute('aria-expanded', open);
+        };
+        const showSize = item => { ddToggle.innerHTML = item.innerHTML; };
+        showSize(ddItems[0]);
+        ddToggle.addEventListener('click', () => openSizeMenu(ddMenu.hidden));
+        ddItems.forEach(item => item.addEventListener('click', () => {
+            ddItems.forEach(other => other.setAttribute('aria-selected', other === item));
+            grupSize.value = item.dataset.value;
+            showSize(item);
+            openSizeMenu(false);
+            drawGrup();
+        }));
+        document.addEventListener('click', e => { if (!sizeDd.contains(e.target)) openSizeMenu(false); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') openSizeMenu(false); });
+        document.getElementById('grupNext').addEventListener('click', () => { pick++; drawGrup(); });
+
+        grupCanvas.addEventListener('click', e => {
+            const r = grupCanvas.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width * grupCanvas.width;
+            const y = (e.clientY - r.top) / r.height * grupCanvas.height;
+            const d = grupCanvas.getContext('2d').getImageData(x, y, 1, 1).data;
+            badgeColor = '#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+            colorPicker.value = badgeColor;
+            drawGrup();
+        });
+
+        function downloadGrup() {
+            if (!photos.length) return alert('Upload foto dulu!');
+            const link = document.createElement('a');
+            link.download = 'Diptarm.png';
+            link.href = grupCanvas.toDataURL('image/png');
+            link.click();
+        }
+    </script>
+</body>
+</html>
