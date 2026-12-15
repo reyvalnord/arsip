@@ -1,1 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b2a6f" />
+<title>Informasi Hiring Team Jaseb | DiptARM Store</title>
+<link rel="icon" href="../foto/lo.png">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face{ font-family:"FontUtama"; src:url("../font/font1.otf") format("opentype"); font-weight:normal; font-style:normal; font-display:swap; }
+  :root{
+    --blue:#0b2a6f; --blue2:#1d4ed8; --gold:#d4af37; --gold2:#f5d26a;
+    --ice:#f6f8ff; --ink:#0b2a6f; --shadow:rgba(11,42,111,.16);
+    --green:#0d9488; --red:#e0473f; --gray:rgba(11,42,111,.62);
+    --purple:#7c5cbf; --coral:#e2793d;
+    --radius:18px;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html{ font-size:14px; }
+  body{
+    margin:0; padding:20px 14px 90px; font-family:'Poppins',sans-serif; color:var(--blue);
+    background:
+      radial-gradient(circle at 12% 15%, rgba(212,175,55,.16), transparent 45%),
+      radial-gradient(circle at 88% 20%, rgba(29,78,216,.12), transparent 44%),
+      radial-gradient(circle at 50% 110%, rgba(212,175,55,.10), transparent 48%),
+      linear-gradient(135deg,#ffffff 0%, #f0f4ff 55%, #ffffff 100%);
+    background-attachment:fixed; min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:800px; margin:0 auto; }
+  svg.ic{ width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; vertical-align:-3px; }
 
+  header{
+    display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:14px; background:linear-gradient(180deg,#fff,var(--ice));
+    border-radius:20px; border:2.5px solid var(--ink); box-shadow:6px 6px 0px var(--shadow);
+    padding:22px 16px 16px; position:relative; overflow:hidden;
+  }
+  header::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:7px;
+    background:linear-gradient(90deg, var(--gold) 0 22%, transparent 22% 78%, var(--gold) 78% 100%), linear-gradient(90deg,var(--blue) 0 100%);
+    opacity:.95;
+  }
+  header .logo{ display:block; width:112px; height:auto; flex-shrink:0; }
+  header .hdr-text{ text-align:left; min-width:0; }
+  header h1{
+    font-family:'FontUtama','Outfit',sans-serif; font-weight:900; font-size:1.9rem; margin:0; line-height:1.1;
+    text-shadow:0 2px 0 rgba(255,255,255,.9); letter-spacing:1px;
+  }
+  header .hdr-sub{ font-weight:700; font-size:.78rem; color:var(--gray); margin-bottom:8px; letter-spacing:.3px; }
+  header .badge{
+    display:inline-block; font-weight:800; font-size:.7rem; color:var(--blue); letter-spacing:.3px;
+    background:rgba(212,175,55,.18); border:1.5px solid var(--ink); border-radius:999px;
+    padding:5px 14px;
+  }
+
+  .tabs{ display:flex; gap:6px; margin-bottom:16px; }
+  .tab-btn{
+    flex:1; border:2px solid var(--ink); background:rgba(255,255,255,.85); padding:12px 10px;
+    font-weight:800; font-family:'Outfit',sans-serif; font-size:.76rem; color:var(--blue);
+    border-radius:12px; cursor:pointer; transition:.2s ease; white-space:nowrap;
+    box-shadow:3px 3px 0px var(--shadow); display:flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .tab-btn:active{ transform:translateY(2px); box-shadow:none; }
+  .tab-btn.active{ background:var(--blue); color:#fff; border-color:var(--blue); }
+  .tab-content.hidden{ display:none !important; }
+
+  .card{
+    background:linear-gradient(180deg,#fff,var(--ice)); border-radius:var(--radius); padding:20px;
+    box-shadow:6px 6px 0px var(--shadow); border:2.5px solid var(--ink); margin-bottom:20px;
+    position:relative; overflow:hidden;
+  }
+  .card h2{ font-family:'Outfit',sans-serif; font-weight:800; font-size:1.11rem; margin:0 0 14px; display:flex; flex-direction:column; align-items:flex-start; gap:0; }
+  .card h2 small{ display:block; color:var(--gray); font-weight:500; font-size:.73rem; margin-top:3px; }
+
+  .field{ margin-bottom:12px; }
+  .field textarea{
+    width:100%; border:2px solid rgba(11,42,111,.2); background:#fff; border-radius:12px; padding:12px;
+    font-family:'Poppins',sans-serif; font-size:.80rem; color:var(--blue); outline:none; transition:.2s;
+    resize:vertical; min-height:220px; line-height:1.6; white-space: pre-wrap;
+  }
+  .field textarea:focus{ border-color:var(--blue2); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+
+  .btn{
+    border:2.5px solid var(--gold); border-radius:13px; padding:12px 18px; font-weight:700;
+    font-family:'Outfit',sans-serif; cursor:pointer; transition:.2s cubic-bezier(.175,.885,.32,1.275);
+    width:100%; font-size:.89rem; text-transform:uppercase; letter-spacing:.3px;
+    box-shadow:4px 4px 0px rgba(11,42,111,.18); position:relative; display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .btn:hover{ transform:translateY(-2px); box-shadow:6px 6px 0px rgba(11,42,111,.22); }
+  .btn:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--gold); }
+  .btn-primary{ background:var(--blue); color:#fff; border-color:var(--blue); }
+  .btn-gold{ background:linear-gradient(135deg,var(--gold),var(--gold2)); color:var(--blue); border-color:var(--blue); }
+  .btn-teal{ background:linear-gradient(135deg,var(--green),#14b8a6); color:#fff; border-color:var(--blue); }
+  .btn-row{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .btn-row .btn{ flex:1; min-width:160px; }
+
+  /* Table Styles */
+  .table-responsive {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 2px solid var(--ink);
+    background: #fff;
+    margin-bottom: 20px;
+    max-height: 500px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  th, td {
+    padding: 12px; text-align: left;
+    border-bottom: 1.5px solid rgba(11,42,111,.15);
+    border-right: 1.5px solid rgba(11,42,111,.15);
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: rgba(29,78,216,.08); font-family: 'Outfit', sans-serif; font-weight: 800;
+    color: var(--blue); white-space: nowrap; position: sticky; top: 0; z-index: 2;
+  }
+  th.col-no, td.col-no { width: 40px; text-align: center; }
+  td { vertical-align: middle; line-height: 1.4; }
+  .td-bold { font-weight: 700; color: var(--blue); }
+  .td-highlight { font-family: 'Outfit', sans-serif; font-weight: 900; color: var(--blue2); font-size: 1rem; white-space: nowrap; }
+  .calc-detail { font-size: .73rem; color: var(--gray); font-weight: 600; white-space: nowrap; }
+
+  .tags-wrapper { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag {
+    font-size: .63rem; font-weight: 800; padding: 3px 6px; border-radius: 6px;
+    border: 1.5px solid; white-space: nowrap;
+  }
+  .tag-fee { color: var(--purple); background: rgba(124,92,191,.1); border-color: rgba(124,92,191,.3); }
+  .tag-gabungan { color: var(--coral); background: rgba(226,121,61,.1); border-color: rgba(226,121,61,.4); }
+  .tag-lj { color: var(--green); background: rgba(13,148,136,.1); border-color: rgba(13,148,136,.4); }
+
+  .stats-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin-bottom:16px; }
+  .stat-card{
+    background:linear-gradient(135deg,var(--gold),var(--gold2)); border-radius:16px; padding:14px;
+    border:2px solid var(--blue); box-shadow:4px 4px 0px var(--shadow);
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+  }
+  .stat-card.light{ background: #fff; }
+  .stat-card .s-lbl{ font-size:.68rem; font-weight:800; color:var(--blue); opacity:.9; text-transform:uppercase; margin-bottom:4px; }
+  .stat-card .s-val{ font-family:'Outfit',sans-serif; font-weight:900; font-size:1.64rem; color:var(--blue); line-height:1; }
+
+  /* --- Kalkulator Gaji (Crew) --- */
+  .toggle-group{ display:flex; background:var(--ice); border-radius:16px; padding:5px; margin-bottom:18px; border:2px solid rgba(11,42,111,.15); }
+  .toggle-btn{
+    flex:1; border:none; background:transparent; padding:11px; font-weight:800; font-family:'Outfit',sans-serif;
+    color:var(--gray); border-radius:12px; cursor:pointer; transition:.2s;
+  }
+  .toggle-btn.active{ background:var(--blue); color:#fff; box-shadow:3px 3px 0 var(--shadow); }
+
+  .input-group{
+    margin-bottom:10px; display:flex; align-items:center; background:#fff;
+    border:2px solid rgba(11,42,111,.15); border-radius:14px; padding:8px 14px; transition:.2s;
+  }
+  .input-group:focus-within{ border-color:var(--blue2); background:#fdfdff; }
+  .input-group label{ flex:1; font-weight:700; font-size:.79rem; display:flex; flex-direction:column; color:var(--blue); }
+  .input-group label small{ color:var(--gray); font-weight:400; }
+  .input-group input{
+    width:110px; font-size:16px; border:none; background:var(--ice); padding:8px;
+    border-radius:10px; text-align:center; font-family:'Outfit',sans-serif; font-weight:800;
+    color:var(--blue2); outline:none;
+  }
+  .autofill-note{
+    display:flex; align-items:center; gap:8px; background:rgba(13,148,136,.1); border:1.5px dashed var(--green);
+    border-radius:12px; padding:10px 12px; margin-bottom:14px; font-size:.73rem; font-weight:700; color:var(--green);
+  }
+
+  .total-box{
+    background:linear-gradient(135deg,var(--blue),#153c98); border-radius:16px; padding:18px;
+    color:#fff; border:2.5px solid var(--gold); margin-top:14px; position:relative; overflow:hidden;
+  }
+  .result-row{ display:flex; justify-content:space-between; font-size:.84rem; opacity:.92; margin-bottom:6px; }
+  .grand-total{
+    font-size:1.38rem; font-weight:900; margin-top:10px; padding-top:10px;
+    border-top:1.5px dashed rgba(255,255,255,.3); color:var(--gold2); font-family:'Outfit',sans-serif; opacity:1;
+  }
+
+
+  /* --- Informasi Sharing Tim --- */
+  .info-intro{ font-size:.82rem; font-weight:600; color:var(--gray); background:rgba(212,175,55,.14); border:1.5px dashed var(--gold); border-radius:12px; padding:10px 12px; margin-bottom:14px; line-height:1.5; }
+  .share-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+  @media (max-width:640px){ .share-grid{ grid-template-columns:1fr; } }
+  .share-card{ background:#fff; border:2px solid var(--ink); border-radius:16px; padding:14px; box-shadow:4px 4px 0 var(--shadow); }
+  .share-head{ display:flex; align-items:center; gap:8px; margin-bottom:10px; padding-bottom:10px; border-bottom:1.5px dashed rgba(11,42,111,.2); }
+  .share-badge{ font-family:'Outfit',sans-serif; font-weight:900; font-size:.8rem; padding:4px 12px; border-radius:999px; border:2px solid var(--ink); }
+  .share-card.team .share-badge{ background:var(--blue); color:#fff; }
+  .share-card.admin .share-badge{ background:linear-gradient(135deg,var(--gold),var(--gold2)); color:var(--blue); }
+  .share-sub{ font-size:.7rem; font-weight:600; color:var(--gray); }
+  .share-row{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:7px 0; font-size:.82rem; border-bottom:1px solid rgba(11,42,111,.08); }
+  .share-row:last-child{ border-bottom:none; }
+  .share-row span{ font-weight:600; }
+  .share-row b{ font-family:'Outfit',sans-serif; font-weight:800; color:var(--blue2); text-align:right; }
+  .share-row b em{ font-style:normal; font-family:'Poppins',sans-serif; font-weight:500; font-size:.68rem; color:var(--gray); }
+  .share-row.bonus{ background:rgba(212,175,55,.14); border-radius:8px; padding:7px 8px; margin-top:4px; }
+  .info-note{ background:var(--ice); border:2px solid rgba(11,42,111,.15); border-radius:14px; padding:12px 14px; font-size:.78rem; }
+  .info-note ul{ margin:6px 0 0; padding-left:18px; line-height:1.7; color:var(--gray); font-weight:500; }
+
+  .hire-list{ display:flex; flex-direction:column; gap:10px; margin-bottom:14px; }
+  .hire-item{ display:flex; gap:12px; align-items:flex-start; background:#fff; border:2px solid var(--ink); border-radius:14px; padding:12px; box-shadow:3px 3px 0 var(--shadow); }
+  .hire-no{ flex-shrink:0; width:28px; height:28px; border-radius:50%; background:var(--blue); color:#fff; font-family:'Outfit',sans-serif; font-weight:900; display:flex; align-items:center; justify-content:center; border:2px solid var(--gold); }
+  .hire-item b{ font-family:'Outfit',sans-serif; font-weight:800; font-size:.9rem; }
+  .hire-item p{ margin:3px 0 0; font-size:.78rem; color:var(--gray); font-weight:500; line-height:1.5; }
+
+  .hire-hero{ background:linear-gradient(135deg,var(--blue),#153c98); border:2.5px solid var(--gold); border-radius:16px; padding:18px; text-align:center; color:#fff; margin-bottom:14px; }
+  .hire-hero-lbl{ font-size:.7rem; font-weight:800; letter-spacing:.6px; text-transform:uppercase; opacity:.85; }
+  .hire-hero-val{ font-family:'Outfit',sans-serif; font-weight:900; font-size:2rem; color:var(--gold2); line-height:1.2; margin:4px 0; }
+  .hire-hero-val span{ font-size:.9rem; color:#fff; font-weight:700; }
+  .hire-hero-sub{ font-size:.78rem; font-weight:600; opacity:.92; }
+
+  input[type=number]{ -moz-appearance:textfield; appearance:textfield; }
+  input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+
+  /* --- Hiring tampil menarik --- */
+  .hire-card{ background:linear-gradient(180deg,#fff,#fff8e1); }
+  .open-pill{ display:inline-flex; align-items:center; gap:7px; background:var(--green); color:#fff; font-family:'Outfit',sans-serif; font-weight:800; font-size:.7rem; letter-spacing:.8px; padding:5px 12px; border-radius:999px; border:2px solid var(--ink); margin-bottom:10px; }
+  .open-pill .dot{ width:8px; height:8px; border-radius:50%; background:#fff; animation:pulse 1.4s infinite; }
+  @keyframes pulse{ 0%{box-shadow:0 0 0 0 rgba(255,255,255,.8);} 70%{box-shadow:0 0 0 7px rgba(255,255,255,0);} 100%{box-shadow:0 0 0 0 rgba(255,255,255,0);} }
+  .hire-title{ font-size:1.35rem !important; }
+  .perk-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  @media (max-width:640px){ .perk-grid{ grid-template-columns:1fr; } }
+  .perk{ background:#fff; border:2px solid var(--ink); border-radius:14px; padding:14px; box-shadow:3px 3px 0 var(--shadow); text-align:center; }
+  .perk-ic{ width:44px; height:44px; margin:0 auto 8px; border-radius:50%; background:linear-gradient(135deg,var(--gold),var(--gold2)); border:2px solid var(--ink); display:flex; align-items:center; justify-content:center; color:var(--blue); }
+  .perk-ic svg{ width:22px; height:22px; }
+  .perk b{ font-family:'Outfit',sans-serif; font-weight:800; font-size:.92rem; }
+  .perk p{ margin:4px 0 0; font-size:.74rem; color:var(--gray); font-weight:500; line-height:1.5; }
+  .check-list{ display:flex; flex-direction:column; gap:8px; }
+  .check-item{ display:flex; align-items:center; gap:10px; background:#fff; border:2px solid rgba(11,42,111,.15); border-radius:12px; padding:11px 12px; font-size:.84rem; font-weight:600; }
+  .check-ic{ flex-shrink:0; width:24px; height:24px; border-radius:50%; background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:.8rem; }
+  .check-ic svg{ width:14px; height:14px; stroke-width:3; vertical-align:0; }
+
+  /* --- Tampilan HP --- */
+  body{ padding-left:max(10px, env(safe-area-inset-left)); padding-right:max(10px, env(safe-area-inset-right)); }
+  .tab-btn{ white-space:normal; line-height:1.2; }
+  @media (max-width:480px){
+    body{ padding-top:12px; padding-bottom:50px; }
+    .tab-btn{ padding:11px 6px; font-size:.74rem; gap:5px; }
+    .card{ padding:16px 14px; margin-bottom:14px; }
+    .card h2{ font-size:1rem; }
+    .input-group{ padding:8px 10px; }
+    .input-group input{ width:92px; }
+    .btn{ padding:12px 12px; font-size:.82rem; }
+    .btn-row .btn{ min-width:100%; }
+    .hire-hero-val{ font-size:1.7rem; }
+    .share-card{ padding:12px; }
+    .total-box{ padding:14px; }
+    .grand-total{ font-size:1.15rem; }
+  }
+
+  @media (max-width:640px){
+    .perk{ display:grid; grid-template-columns:44px 1fr; column-gap:12px; text-align:left; align-items:center; padding:12px; }
+    .perk-ic{ grid-row:1 / span 2; margin:0; }
+    .perk p{ margin:2px 0 0; }
+  }
+
+  /* --- Header (terang, premium) --- */
+  header{ display:flex; align-items:center; justify-content:center; gap:20px; padding:28px 20px 24px; background:radial-gradient(circle at 100% 0, rgba(212,175,55,.28), transparent 46%), radial-gradient(rgba(11,42,111,.08) 1.5px, transparent 1.6px) 0 0/14px 14px, linear-gradient(180deg,#fff,var(--ice)); border:2.5px solid var(--ink); border-radius:22px; box-shadow:6px 6px 0 var(--shadow); position:relative; overflow:hidden; margin-bottom:14px; text-align:left; }
+  header::before{ height:8px; background:linear-gradient(90deg, var(--gold) 0 22%, var(--blue) 22% 78%, var(--gold) 78% 100%); opacity:1; }
+  header::after{ content:""; position:absolute; right:-30px; bottom:-34px; width:120px; height:120px; border-radius:50%; border:16px solid rgba(212,175,55,.22); pointer-events:none; }
+  header .logo-tile{ background:none; border:none; padding:0; box-shadow:none; flex-shrink:0; position:relative; z-index:1; }
+  header .logo{ display:block; width:140px; height:auto; margin:0; filter:drop-shadow(3px 4px 0 rgba(212,175,55,.45)); }
+  header .hdr-text{ min-width:0; padding:0; border:none; position:relative; z-index:1; }
+  header h1{ display:flex; flex-direction:column; align-items:flex-start; margin:0; line-height:1; text-shadow:none; font-family:'FontUtama','Outfit',sans-serif; font-weight:900; color:var(--blue); }
+  header h1::after{ content:none; }
+  header .h1-top{ display:inline-block; font-family:'Outfit',sans-serif; font-weight:800; font-size:.6rem; letter-spacing:3px; color:#fff; background:var(--blue); border:2px solid var(--gold); border-radius:999px; padding:5px 10px 5px 12px; margin-bottom:6px; box-shadow:2px 2px 0 var(--shadow); }
+  header .h1-main{ font-size:2.7rem; letter-spacing:2px; color:var(--blue); text-shadow:2px 2px 0 var(--gold2), 2px 3px 0 rgba(92, 72, 6, 0.35); }
+  @media (max-width:480px){
+    header{ gap:12px; padding:26px 14px 20px; border-radius:18px; }
+    header .logo{ width:96px; }
+    header .h1-top{ font-size:.58rem; letter-spacing:2.5px; padding:4px 10px 4px 12px; margin-bottom:8px; }
+    header .h1-main{ font-size:2.05rem; letter-spacing:1px; text-shadow:2px 2px 0 var(--gold2), 4px 4px 0 rgba(212,175,55,.35); }
+  }
+  @media (max-width:340px){
+    header{ flex-direction:column; text-align:center; }
+    header h1{ align-items:center; }
+  }
+
+  .hidden{ display:none !important; }
+
+  #toast{
+    position:fixed; top:-100px; left:50%; transform:translateX(-50%); background:var(--blue); color:#fff;
+    padding:12px 20px; border-radius:14px; display:flex; align-items:center; gap:10px; font-weight:700;
+    font-size:.84rem; box-shadow:0 10px 30px rgba(0,0,0,.25); z-index:9999; transition:.5s cubic-bezier(.175,.885,.32,1.275);
+    border:2px solid var(--gold); min-width:220px; justify-content:center; text-align:center;
+  }
+  #toast.show{ top:16px; }
+  .toast-icon{ background:var(--gold); color:var(--blue); width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .toast-icon svg{ width:12px; height:12px; }
+
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;} }
+  #resultContainer:not(.hidden){ animation:fadeIn .4s ease; }
+  .tab-content:not(.hidden) .card{ animation:fadeIn .3s ease; }
+</style>
+</head>
+<body>
+
+<div id="toast"><div class="toast-icon"><svg viewBox="0 0 24 24" class="ic"><polyline points="20 6 9 17 4 12"></polyline></svg></div><span id="toastMsg">Berhasil</span></div>
+
+<div class="wrap">
+  <header>
+    <div class="logo-tile"><img class="logo" src="../foto/lo.png" alt="Logo DiptARM Store" onerror="this.parentNode.style.display='none'"></div>
+    <div class="hdr-text">
+      <h1><span class="h1-top">PUBLIK INFORMASI</span><span class="h1-main">HIRING</span></h1>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="info">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+      Info Hiring
+    </button>
+    <button class="tab-btn" data-tab="gaji">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M12 1v22"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+      Estimasi Gaji
+    </button>
+  </div>
+
+<!-- ===================== TAB 1: INFORMASI HIRING TEAM JASEB ===================== -->
+  <div id="tab-info" class="tab-content">
+
+    <div class="card hire-card">
+      <div class="open-pill"><span class="dot"></span> OPEN HIRING</div>
+      <h2 class="hire-title">Gabung Team Jaseb<small>Lagi cari crew yang serius jadi bagian dari team DiptARM</small></h2>
+
+      <div class="hire-hero">
+        <div class="hire-hero-lbl">Gaji</div>
+        <div class="hire-hero-val">Rp 160 <span>per 100 LPM</span></div>
+        <div class="hire-hero-sub">Plus banyak bonus dan benefit lainnya</div>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-teal" href="https://wa.me/message/LZH72JN3IXMUB1" target="_blank" rel="noopener" style="text-decoration:none;">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          Daftar via WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Kenapa Gabung?<small>Yang kamu dapat sebagai crew Team Jaseb</small></h2>
+      <div class="perk-grid">
+        <div class="perk">
+          <div class="perk-ic"><svg viewBox="0 0 24 24" class="ic"><path d="M12 1v22"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+          <b>Gaji Transparan</b>
+          <p>Rate jelas per pekerjaan, bisa dicek dan dihitung sendiri di tab Estimasi Gaji.</p>
+        </div>
+        <div class="perk">
+          <div class="perk-ic"><svg viewBox="0 0 24 24" class="ic"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg></div>
+          <b>Banyak Bonus</b>
+          <p>Ada tambahan fee foto, rush/video, 18+, luar jam, dan jasduk.</p>
+        </div>
+        <div class="perk">
+          <div class="perk-ic"><svg viewBox="0 0 24 24" class="ic"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+          <b>Benefit Lainnya</b>
+          <p>Masih banyak benefit lain yang bisa kamu tanyakan langsung ke contact person.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Syarat &amp; Kriteria<small>Biar cocok dan nyaman jalan bareng</small></h2>
+      <div class="check-list">
+        <div class="check-item"><span class="check-ic"><svg viewBox="0 0 24 24" class="ic"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Maksimal ngeteam di 2 store</div>
+        <div class="check-item"><span class="check-ic"><svg viewBox="0 0 24 24" class="ic"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Mau benar-benar menjadi bagian dari team</div>
+        <div class="check-item"><span class="check-ic"><svg viewBox="0 0 24 24" class="ic"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Berkomitmen dan bertanggung jawab</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Cara Daftar<small>Gampang, cuma 3 langkah</small></h2>
+      <div class="hire-list">
+        <div class="hire-item"><span class="hire-no">1</span><div><b>Chat Contact Person</b><p>Klik tombol WhatsApp dan sampaikan kalau kamu mau gabung Team Jaseb.</p></div></div>
+        <div class="hire-item"><span class="hire-no">2</span><div><b>Konfirmasi Syarat</b><p>Pastikan kamu memenuhi syarat dan tanyakan info bonus serta benefit.</p></div></div>
+        <div class="hire-item"><span class="hire-no">3</span><div><b>Mulai Jadi Crew</b><p>Setelah cocok, kamu langsung bisa mulai bergabung di team.</p></div></div>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-gold" href="https://wa.me/message/LZH72JN3IXMUB1" target="_blank" rel="noopener" style="text-decoration:none;">Hubungi Contact Person</a>
+        <button class="btn btn-primary" id="btnKeGaji">Lihat Detail Gaji</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TAB 2: ESTIMASI GAJI ===================== -->
+  <div id="tab-gaji" class="tab-content hidden">
+    <div class="card">
+      <h2>Estimasi Gaji<small>Detail gaji yang bakal kamu terima untuk setiap pekerjaan</small></h2>
+
+      <div class="share-grid">
+        <div class="share-card team">
+          <div class="share-head"><span class="share-badge">TEAM</span><span class="share-sub">Rate untuk crew team</span></div>
+          <div class="share-row"><span>LPM</span><b>Rp 1,6 <em>/ LPM</em></b></div>
+          <div class="share-row"><span>LPFP</span><b>Rp 2,4 <em>/ LPFP</em></b></div>
+          <div class="share-row"><span>Fee Foto</span><b>Rp 80 <em>/ foto</em></b></div>
+          <div class="share-row"><span>Fee Rush + Video</span><b>Rp 160 <em>/ item</em></b></div>
+          <div class="share-row"><span>Fee 18+</span><b>Rp 400 <em>/ item</em></b></div>
+          <div class="share-row"><span>Fee Luar Jam</span><b>Rp 40 <em>/ item</em></b></div>
+          <div class="share-row"><span>Total Jasduk</span><b>Rp 120 <em>/ item</em></b></div>
+        </div>
+
+        <div class="share-card admin">
+          <div class="share-head"><span class="share-badge">ADMIN</span><span class="share-sub">Rate untuk admin</span></div>
+          <div class="share-row"><span>LPM</span><b>Rp 2 <em>/ LPM</em></b></div>
+          <div class="share-row"><span>LPFP</span><b>Rp 3 <em>/ LPFP</em></b></div>
+          <div class="share-row"><span>Fee Foto</span><b>Rp 100 <em>/ foto</em></b></div>
+          <div class="share-row"><span>Fee Rush + Video</span><b>Rp 200 <em>/ item</em></b></div>
+          <div class="share-row"><span>Fee 18+</span><b>Rp 400 <em>/ item</em></b></div>
+          <div class="share-row"><span>Fee Luar Jam</span><b>Rp 40 <em>/ item</em></b></div>
+          <div class="share-row"><span>Total Jasduk</span><b>Rp 150 <em>/ item</em></b></div>
+          <div class="share-row bonus"><span>Bonus Persenan Store</span><b>5% <em>dari setengah penghasilan store</em></b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Kalkulator Gaji<small>Isi jumlah pekerjaan, gaji dihitung otomatis</small></h2>
+
+      <div class="toggle-group">
+        <button class="toggle-btn active" id="btnTeam">Team</button>
+        <button class="toggle-btn" id="btnAdmin">Admin</button>
+      </div>
+
+      <div class="input-group">
+        <label>LPM <small>Jumlah Total LPM</small></label>
+        <input type="number" inputmode="numeric" id="lpmInput" value="0">
+      </div>
+      <div class="input-group">
+        <label>LPFP <small>Jumlah Total LPFP</small></label>
+        <input type="number" inputmode="numeric" id="lpfpInput" value="0">
+      </div>
+      <div class="input-group">
+        <label>Fee Foto <small>Bonus Foto</small></label>
+        <input type="number" inputmode="numeric" id="feeFotoInput" value="0">
+      </div>
+      <div class="input-group">
+        <label>Fee Rush + Video<small> Inrush/ Video/ Inrush Sesi</small></label>
+        <input type="number" inputmode="numeric" id="feeRushInput" value="0">
+      </div>
+      <div class="input-group">
+        <label>Fee 18+ <small>Bonus 18+</small></label>
+        <input type="number" inputmode="numeric" id="fee18Input" value="0">
+      </div>
+      <div class="input-group">
+        <label>Fee Luar Jam <small>Bonus Luar Jam</small></label>
+        <input type="number" inputmode="numeric" id="feeLuarJamInput" value="0">
+      </div>
+      <div class="input-group">
+        <label>Total Jasduk <small>Bonus Jasa Dukungan Snap</small></label>
+        <input type="number" inputmode="numeric" id="dllInput" value="0">
+      </div>
+
+      <div id="containerGajiAdmin" class="input-group hidden">
+        <label>Penghasilan Store <small>Persenan Untuk Admin</small></label>
+        <input type="number" inputmode="numeric" id="gajiAdminInp" value="0">
+      </div>
+
+      <div class="total-box">
+        <div class="result-row"><span>Subtotal</span><span id="subtotalLabel">Rp 0</span></div>
+        <div id="rowAdmin" class="result-row hidden"><span>Persenan Admin</span><span id="adminGajiLabel">Rp 0</span></div>
+        <div class="result-row grand-total"><span>Estimasi Gaji Diterima</span><span id="finalTotalLabel">Rp 0</span></div>
+      </div>
+
+      <div class="btn-row" style="margin-top:15px;">
+        <button class="btn btn-gold" id="copyBtn">
+          <svg viewBox="0 0 24 24" class="ic"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          Salin Rincian Gaji
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+/* =============== UMUM (toast, tabs) =============== */
+function toast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').innerText = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+  document.getElementById('tab-' + tabName).classList.remove('hidden');
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+
+/* =============== KALKULATOR GAJI =============== */
+const lpmInput = document.getElementById('lpmInput');
+const lpfpInput = document.getElementById('lpfpInput');
+const feeFotoInput = document.getElementById('feeFotoInput');
+const feeRushInput = document.getElementById('feeRushInput');
+const fee18Input = document.getElementById('fee18Input');
+const feeLuarJamInput = document.getElementById('feeLuarJamInput');
+const dllInput = document.getElementById('dllInput');
+const gajiAdminInp = document.getElementById('gajiAdminInp');
+
+const subtotalLabel = document.getElementById('subtotalLabel');
+const adminGajiLabel = document.getElementById('adminGajiLabel');
+const finalTotalLabel = document.getElementById('finalTotalLabel');
+
+let crewMode = 'Team';
+
+function updateCrewUI() {
+  document.getElementById('containerGajiAdmin').classList.toggle('hidden', crewMode !== 'Admin');
+  document.getElementById('rowAdmin').classList.toggle('hidden', crewMode !== 'Admin');
+  calculateCrew();
+}
+
+document.getElementById('btnTeam').addEventListener('click', () => { crewMode = 'Team'; btnTeam.classList.add('active'); btnAdmin.classList.remove('active'); updateCrewUI(); });
+document.getElementById('btnAdmin').addEventListener('click', () => { crewMode = 'Admin'; btnAdmin.classList.add('active'); btnTeam.classList.remove('active'); updateCrewUI(); });
+
+function calculateCrew() {
+  const lpm = parseInt(lpmInput.value || 0), lpfp = parseInt(lpfpInput.value || 0), foto = parseInt(feeFotoInput.value || 0), rush = parseInt(feeRushInput.value || 0), fee18 = parseInt(fee18Input.value || 0), feeLuarJam = parseInt(feeLuarJamInput.value || 0), dll = parseInt(dllInput.value || 0), gajiAdmRaw = parseInt(gajiAdminInp.value || 0);
+
+  let subtotal = 0, finalTotal = 0, hasilAdmin = 0;
+
+  if (crewMode === 'Team') {
+    subtotal = (lpm * 1.6) + (lpfp * 2.4) + (foto * 80) + (rush * 160) + (fee18 * 400) + (feeLuarJam * 40) + (dll * 120);
+    finalTotal = subtotal;
+  } else {
+    subtotal = (lpm * 2) + (lpfp * 3) + (foto * 100) + (rush * 200) + (fee18 * 400) + (feeLuarJam * 40) + (dll * 150);
+    hasilAdmin = (gajiAdmRaw / 2) * 0.05;
+    finalTotal = subtotal + hasilAdmin;
+  }
+
+  subtotalLabel.innerText = "Rp " + Math.round(subtotal).toLocaleString('id-ID');
+  adminGajiLabel.innerText = "Rp " + Math.round(hasilAdmin).toLocaleString('id-ID');
+  finalTotalLabel.innerText = "Rp " + Math.round(finalTotal).toLocaleString('id-ID');
+}
+
+[lpmInput, lpfpInput, feeFotoInput, feeRushInput, fee18Input, feeLuarJamInput, dllInput, gajiAdminInp].forEach(inp => {
+  inp.addEventListener('input', calculateCrew);
+  inp.addEventListener('focus', function() { if(this.value === "0") this.value = ""; });
+  inp.addEventListener('blur', function() { if(this.value === "") this.value = "0"; });
+});
+
+function buildRincianText() {
+  const now = new Date();
+  const opsi = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+  const tanggalTxt = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ", " + now.toLocaleDateString('id-ID', opsi);
+
+  const lpm = parseInt(lpmInput.value || 0), lpfp = parseInt(lpfpInput.value || 0), foto = parseInt(feeFotoInput.value || 0), rush = parseInt(feeRushInput.value || 0), fee18 = parseInt(fee18Input.value || 0), feeLuarJam = parseInt(feeLuarJamInput.value || 0), dll = parseInt(dllInput.value || 0), gajiAdmRaw = parseInt(gajiAdminInp.value || 0);
+
+  const team = crewMode === 'Team';
+  const sLPM = team ? lpm * 1.6 : lpm * 2;
+  const sLPFP = team ? lpfp * 2.4 : lpfp * 3;
+  const sFoto = team ? foto * 80 : foto * 100;
+  const sRush = team ? rush * 160 : rush * 200;
+  const s18 = fee18 * 400;
+  const sLuarJam = feeLuarJam * 40;
+  const sDll = team ? dll * 120 : dll * 150;
+  const hAdmin = (gajiAdmRaw / 2) * 0.05;
+
+  let rincian = `*﹙ᵎ﹚𝅄 " ${crewMode} " ──𝗗𝗜𝗣𝗧𝗔𝗥𝗠 𝗖𝗥𝗘𝗪*\n`;
+  rincian += `  _Waktu: ${tanggalTxt}_\n\n`;
+  rincian += `❲ Rp ❳   ⓘ *\`ㅤ𝗥𝗜𝗡𝗖𝗜𝗔𝗡 𝗚𝗔𝗝𝗜ㅤ\`* *🜲\n`;
+
+  if(sLPM > 0) rincian += `> LPM: Rp ${Math.round(sLPM).toLocaleString('id-ID')}\n`;
+  if(sLPFP > 0) rincian += `> LPFP: Rp ${Math.round(sLPFP).toLocaleString('id-ID')}\n`;
+  if(sFoto > 0) rincian += `> Foto: Rp ${Math.round(sFoto).toLocaleString('id-ID')}\n`;
+  if(sRush > 0) rincian += `> Inrush/Video: Rp ${Math.round(sRush).toLocaleString('id-ID')}\n`;
+  if(s18 > 0) rincian += `> 18+: Rp ${Math.round(s18).toLocaleString('id-ID')}\n`;
+  if(sLuarJam > 0) rincian += `> Fee Luar Jam: Rp ${Math.round(sLuarJam).toLocaleString('id-ID')}\n`;
+  if(sDll > 0) rincian += `> Dll: Rp ${Math.round(sDll).toLocaleString('id-ID')}\n`;
+
+  if (!team && hAdmin > 0) {
+    rincian += `> Gaji Admin: Rp ${Math.round(hAdmin).toLocaleString('id-ID')}\n`;
+  }
+
+  rincian += `\n*ⓘ  𝗧𝗢𝗧𝗔𝗟 𝗔𝗞𝗛𝗜𝗥: ${finalTotalLabel.innerText}*`;
+
+  return rincian;
+}
+
+document.getElementById('copyBtn').addEventListener('click', () => {
+  navigator.clipboard.writeText(buildRincianText()).then(() => {
+    toast('Rincian Gaji Berhasil Disalin!');
+  });
+});
+
+document.getElementById('btnKeGaji').addEventListener('click', () => { switchTab('gaji'); window.scrollTo({top:0, behavior:'smooth'}); });
+
+calculateCrew();
+</script>
+</body>
+</html>
