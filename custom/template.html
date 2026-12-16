@@ -20,6 +20,37 @@
             font-display: block;
         }
 
+        @font-face {
+    font-family: 'FontResult';
+    src: url('../font/result.otf') format('opentype');
+    font-display: block;
+}
+
+        #resultCanvas { display: block; width: 100%; height: auto; cursor: pointer; touch-action: manipulation; }
+        input[type="range"] { width: 100%; }
+
+        #grupCanvas { display: block; width: 100%; height: auto; cursor: crosshair; }
+        .sub-btn { width: 100%; padding: 12px; background: #222227; color: #fff; border: 1px solid #33333a; border-radius: 12px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .dd { position: relative; }
+        .dd button { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; color: #fff; font-family: inherit; text-align: left; cursor: pointer; }
+        .dd-toggle { padding: 10px 14px; background: #222227; border: 1px solid #33333a !important; border-radius: 12px; transition: border-color 0.2s, box-shadow 0.2s; }
+        .dd.open .dd-toggle { border-color: #3b82f6 !important; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); }
+        .dd-toggle::after { content: ''; width: 7px; height: 7px; margin-left: auto; border-right: 2px solid #9ca3af; border-bottom: 2px solid #9ca3af; transform: rotate(45deg); transition: transform 0.2s; }
+        .dd.open .dd-toggle::after { transform: rotate(225deg); }
+        .dd-menu { margin-top: 8px; padding: 6px; background: #222227; border: 1px solid #33333a; border-radius: 12px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); }
+        .dd-menu button { padding: 9px 10px; background: transparent; border-radius: 8px; }
+        .dd-menu button:hover { background: #2d2d35; }
+        .dd-menu button[aria-selected="true"] { background: #3b82f6; }
+        .dd-icon { display: flex; align-items: center; justify-content: center; width: 28px; height: 30px; flex: none; }
+        .dd-icon i { display: block; border: 2px solid currentColor; border-radius: 4px; }
+        .dd-text b { display: block; font-size: 13px; font-weight: 700; }
+        .dd-text small { display: block; font-size: 11px; opacity: 0.65; }
+        .thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+        .thumb { position: relative; }
+        .thumb img { display: block; height: 56px; border-radius: 6px; border: 2px solid transparent; cursor: pointer; }
+        .thumb.main img { border-color: #f59e0b; }
+        .thumb button { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: #ef4444; color: #fff; cursor: pointer; }
+
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: #0f0f11;
@@ -295,8 +326,10 @@
         <div class="form-group">
             <label>Pilih Mode Gambar</label>
             <div class="mode-selector">
-                <button type="button" class="mode-btn active" data-mode="single">1 Pict</button>
-                <button type="button" class="mode-btn" data-mode="four">Moodboard</button>
+                <button type="button" class="mode-btn active" data-mode="single">Editing</button>
+                <button type="button" class="mode-btn" data-mode="four">MB</button>
+                <button type="button" class="mode-btn" data-mode="result">Set IG</button>
+                <button type="button" class="mode-btn" data-mode="grup">Grup</button>
             </div>
         </div>
 
@@ -338,11 +371,65 @@
             </div>
         </div>
 
+        <div id="resultGroup" style="display: none;">
+            <div class="form-group grid-inputs">
+                <label style="color: #60a5fa;">Upload 6 foto sekaligus</label>
+                <input type="file" id="resAll" accept="image/*" multiple style="margin-bottom: 14px;">
+
+                <label style="color: #f59e0b; margin-bottom: 2px;">3 Foto Bulat</label>
+                <div class="grid-row">
+                    <div class="file-box">
+                        <input type="file" id="res0" accept="image/*">
+                    </div>
+                    <div class="file-box">
+                        <input type="file" id="res1" accept="image/*">
+                    </div>
+                    <div class="file-box">
+                        <input type="file" id="res2" accept="image/*">
+                    </div>
+                </div>
+
+                <label style="color: #10b981; margin-bottom: 2px;">3 Foto Kotak</label>
+                <div class="grid-row">
+                    <div class="file-box">
+                        <input type="file" id="res3" accept="image/*">
+                    </div>
+                    <div class="file-box">
+                        <input type="file" id="res4" accept="image/*">
+                    </div>
+                    <div class="file-box">
+                        <input type="file" id="res5" accept="image/*">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="grupGroup" style="display: none;">
+            <div class="form-group grid-inputs">
+                <label style="color: #60a5fa;">Upload foto (maksimal 20)</label>
+                <input type="file" id="grupFiles" accept="image/*" multiple>
+                <div class="thumbs" id="thumbs"></div>
+                <label>Ukuran gambar</label>
+                <div class="dd" id="sizeDd">
+                    <button type="button" class="dd-toggle" aria-haspopup="listbox" aria-expanded="false"></button>
+                    <div class="dd-menu" role="listbox" hidden>
+                        <button type="button" role="option" data-value="auto" aria-selected="true"><span class="dd-icon"><i style="width: 24px; height: 24px; border-style: dashed;"></i></span><span class="dd-text"><b>Otomatis</b><small>Paling pas dengan fotonya</small></span></button>
+                        <button type="button" role="option" data-value="1" aria-selected="false"><span class="dd-icon"><i style="width: 24px; height: 24px;"></i></span><span class="dd-text"><b>Kotak 1:1</b><small>Persegi</small></span></button>
+                        <button type="button" role="option" data-value="0.8" aria-selected="false"><span class="dd-icon"><i style="width: 21px; height: 26px;"></i></span><span class="dd-text"><b>Feed 4:5</b><small>Postingan Instagram</small></span></button>
+                        <button type="button" role="option" data-value="0.5625" aria-selected="false"><span class="dd-icon"><i style="width: 17px; height: 30px;"></i></span><span class="dd-text"><b>Story 9:16</b><small>Story dan status</small></span></button>
+                    </div>
+                </div>
+                <input type="hidden" id="grupSize" value="auto">
+                <button type="button" class="sub-btn" id="grupNext" style="margin-top: 10px;">Coba susunan lain</button>
+            </div>
+        </div>
+
         <div class="form-group">
-            <label>Warna Label</label>
+            <label id="colorLabel">Warna Label</label>
             <input type="color" id="colorPicker" value="#04387f">
         </div>
 
+        <div id="nameGroup">
         <div class="form-group">
             <label>Nama Editor</label>
             <input type="text" id="textTop" value="" placeholder="Masukkan nama editor...">
@@ -352,10 +439,11 @@
             <label>Nama Editan</label>
             <input type="text" id="textBottom" value="" placeholder="Masukkan nama editan...">
         </div>
+        </div>
 
         <button id="downloadBtn" class="download-btn">Download Gambar</button>
 
-        <div class="note">
+        <div class="note" id="note">
             *Tips: klik pada gambar untuk menyalin warna!
         </div>
     </div>
@@ -363,6 +451,14 @@
     <div class="canvas-wrapper" id="canvasWrapper">
         <canvas id="bgCanvas"></canvas>
         <canvas id="textCanvas"></canvas>
+    </div>
+
+    <div class="canvas-wrapper" id="grupWrapper">
+        <canvas id="grupCanvas"></canvas>
+    </div>
+
+    <div class="canvas-wrapper" id="resultWrapper">
+        <canvas id="resultCanvas" width="1280" height="1280"></canvas>
     </div>
 
     <script>
@@ -410,21 +506,14 @@
         let badgeColor = '#04387f'; 
 
         logoImg.src = '../foto/log1.png';
-        logoImg.onload = () => { if (hasMain) drawBackground(); };
+        logoImg.onload = () => { if (hasMain) drawBackground(); if (mode === 'result') drawResult(); if (mode === 'grup') drawGrup(); };
 
         modeButtons.forEach(button => {
             button.addEventListener('click', () => {
                 modeButtons.forEach(btn => btn.classList.remove('active'));
                 button.classList.add('active');
 
-                const selectedMode = button.getAttribute('data-mode');
-                if (selectedMode === 'single') {
-                    singleGroup.style.display = 'block';
-                    fourGroup.style.display = 'none';
-                } else {
-                    singleGroup.style.display = 'none';
-                    fourGroup.style.display = 'block';
-                }
+                setMode(button.getAttribute('data-mode'));
             });
         });
 
@@ -445,6 +534,8 @@
 
         let typeTimeout;
         function updateTextOnly() {
+            if (mode === 'result') return drawResult();
+            if (mode === 'grup') return drawGrup();
             if (!hasMain) return;
             clearTimeout(typeTimeout);
             typeTimeout = setTimeout(drawText, 20); 
@@ -600,6 +691,47 @@
             setTimeout(drawText, 100); 
         };
 
+        // Latar blur dan gelap tanpa ctx.filter, karena Safari tidak mendukungnya
+        function drawBlurred(ctx, img, x, y, w, h) {
+            const small = document.createElement('canvas');
+            const sw = small.width = Math.max(1, Math.round(w / 4));
+            const sh = small.height = Math.max(1, Math.round(h / 4));
+            const c = small.getContext('2d');
+            c.fillStyle = '#111111';
+            c.fillRect(0, 0, sw, sh);
+            c.imageSmoothingQuality = 'high';
+            c.drawImage(img, 0, 0, sw, sh);
+
+            const data = c.getImageData(0, 0, sw, sh);
+            const px = data.data, radius = 2;
+            // rata-rata piksel searah baris lalu kolom, diulang 3 kali supaya halus
+            const pass = (lines, length, lineStep, step) => {
+                const copy = new Uint8ClampedArray(px);
+                for (let line = 0; line < lines; line++) {
+                    for (let ch = 0; ch < 3; ch++) {
+                        const at = i => copy[line * lineStep + Math.min(length - 1, Math.max(0, i)) * step + ch];
+                        let sum = 0;
+                        for (let i = -radius; i <= radius; i++) sum += at(i);
+                        for (let i = 0; i < length; i++) {
+                            px[line * lineStep + i * step + ch] = sum / (radius * 2 + 1);
+                            sum += at(i + radius + 1) - at(i - radius);
+                        }
+                    }
+                }
+            };
+            for (let n = 0; n < 3; n++) {
+                pass(sh, sw, sw * 4, 4);
+                pass(sw, sh, 4, sw * 4);
+            }
+            c.putImageData(data, 0, 0);
+
+            ctx.save();
+            ctx.drawImage(small, x, y, w, h);
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+            ctx.fillRect(x, y, w, h);
+            ctx.restore();
+        }
+
         function drawBackground() {
             bgCtx.setTransform(HD, 0, 0, HD, 0, 0);
             bgCtx.clearRect(0, 0, baseW, baseH);
@@ -610,10 +742,7 @@
             bgCtx.imageSmoothingEnabled = true;
             bgCtx.imageSmoothingQuality = 'high';
 
-            bgCtx.save();
-            bgCtx.filter = 'blur(20px) brightness(0.6)';
-            bgCtx.drawImage(mainImg, -baseW * 0.05, -baseH * 0.05, baseW * 1.1, baseH * 1.1);
-            bgCtx.restore();
+            drawBlurred(bgCtx, mainImg, -baseW * 0.05, -baseH * 0.05, baseW * 1.1, baseH * 1.1);
 
             const scaleMain = Math.min((baseW * 0.92) / mainImg.width, (baseH * 0.92) / mainImg.height);
             const mW = mainImg.width * scaleMain;
@@ -636,10 +765,14 @@
 
         function drawText() {
             if (!hasMain) return;
-            
-            textCtx.setTransform(HD, 0, 0, HD, 0, 0);
-            textCtx.clearRect(0, 0, baseW, baseH); 
 
+            textCtx.setTransform(HD, 0, 0, HD, 0, 0);
+            textCtx.clearRect(0, 0, baseW, baseH);
+            drawLabels(textCtx, baseW, baseH);
+        }
+
+        // Label nama, dipakai semua mode
+        function drawLabels(textCtx, baseW, baseH) {
             textCtx.shadowBlur = 0;
             textCtx.shadowColor = 'transparent';
             textCtx.filter = 'none';
@@ -715,6 +848,8 @@
         }
 
         downloadBtn.addEventListener('click', () => {
+            if (mode === 'result') return downloadResult();
+            if (mode === 'grup') return downloadGrup();
             if (!hasMain) return alert('Upload foto dulu!');
             const tempCanvas = document.createElement('canvas');
             tempCanvas.width = baseW * HD;
@@ -728,6 +863,402 @@
             link.href = tempCanvas.toDataURL('image/png', 1.0);
             link.click();
         });
+        // ===== MODE RESULT =====
+        var mode = 'single';
+        let selected = 0, drag = null, moved = 0;
+        const resultCanvas = document.getElementById('resultCanvas');
+        const resultWrapper = document.getElementById('resultWrapper');
+        const resInputs = [0, 1, 2, 3, 4, 5].map(i => document.getElementById('res' + i));
+        const slots = [
+            { c: true, x: 235, y: 364 }, { c: true, x: 638, y: 364 }, { c: true, x: 1045, y: 364 },
+            { x: 57, y: 588, w: 383, h: 513 }, { x: 443, y: 588, w: 382, h: 513 }, { x: 828, y: 588, w: 395, h: 513 }
+        ].map(s => Object.assign(s, { img: null, z: 1, ox: 0, oy: 0 }));
+
+        function setMode(next) {
+            mode = next;
+            const isResult = mode === 'result';
+            singleGroup.style.display = mode === 'single' ? 'block' : 'none';
+            fourGroup.style.display = mode === 'four' ? 'block' : 'none';
+            document.getElementById('resultGroup').style.display = isResult ? 'block' : 'none';
+            document.getElementById('note').textContent = isResult
+                ? '*Tips: klik pada gambar untuk menyalin warna, geser foto untuk atur posisi.'
+                : '*Tips: klik pada gambar untuk menyalin warna!';
+            if (!isResult) resultWrapper.style.display = 'none';
+            const isGrup = mode === 'grup';
+            document.getElementById('grupGroup').style.display = isGrup ? 'block' : 'none';
+            if (!isGrup) document.getElementById('grupWrapper').style.display = 'none';
+            canvasWrapper.style.display = !isResult && !isGrup && hasMain ? 'block' : 'none';
+            if (isResult) drawResult(); else if (isGrup) drawGrup(); else drawText();
+        }
+
+        const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
+        const boxOf = s => s.c ? { x: s.x - 179, y: s.y - 179, w: 358, h: 358 } : s;
+
+        function drawTitle(g, y, h, fill) {
+            g.save();
+            g.font = '500px FontResult, Impact, sans-serif';
+            g.textAlign = 'left';
+            g.textBaseline = 'alphabetic';
+            const m = g.measureText('RESULT');
+            const left = m.actualBoundingBoxLeft, asc = m.actualBoundingBoxAscent;
+            g.translate(52, y);
+            g.scale(1198 / (left + m.actualBoundingBoxRight), h / asc);
+            g.fillStyle = fill(asc);
+            g.fillText('RESULT', left, asc);
+            g.restore();
+        }
+
+        function drawSlotPhoto(g, s) {
+            const b = boxOf(s);
+            const k = Math.max(b.w / s.img.width, b.h / s.img.height) * s.z;
+            const w = s.img.width * k, h = s.img.height * k;
+            const mx = (w - b.w) / 2, my = (h - b.h) / 2;
+            s.ox = Math.max(-mx, Math.min(mx, s.ox));
+            s.oy = Math.max(-my, Math.min(my, s.oy));
+            g.drawImage(s.img, b.x - mx + s.ox, b.y - my + s.oy, w, h);
+        }
+
+        function paintResult(g) {
+            const dark = mix(badgeColor, '#000000', 0.71), light = mix(badgeColor, '#ffffff', 0.53);
+            g.fillStyle = badgeColor; g.fillRect(0, 0, 1280, 385);
+            g.fillStyle = dark; g.fillRect(0, 385, 1280, 766);
+            drawTitle(g, 57, 873, asc => {
+                const grad = g.createLinearGradient(0, 0, 0, asc);
+                grad.addColorStop(0, '#ffffff');
+                grad.addColorStop(0.17, mix(badgeColor, '#ffffff', 0.72));
+                grad.addColorStop(0.5, mix(badgeColor, '#000000', 0.12));
+                grad.addColorStop(1, mix(badgeColor, '#000000', 0.66));
+                return grad;
+            });
+            g.globalAlpha = 0.07; drawTitle(g, 942, 206, () => '#ffffff'); g.globalAlpha = 1;
+            g.fillStyle = '#ffffff'; g.fillRect(0, 1148, 1280, 3);
+            g.fillStyle = light; g.fillRect(0, 1151, 1280, 129);
+
+            slots.forEach((s, i) => {
+                const b = boxOf(s);
+                if (s.c) { g.fillStyle = light; g.beginPath(); g.arc(s.x, s.y, 190, 0, Math.PI * 2); g.fill(); }
+                g.save();
+                g.beginPath();
+                if (s.c) g.arc(s.x, s.y, 179, 0, Math.PI * 2); else g.rect(b.x, b.y, b.w, b.h);
+                g.clip();
+                g.fillStyle = mix(badgeColor, '#000000', 0.45); g.fillRect(b.x, b.y, b.w, b.h);
+                if (s.img) drawSlotPhoto(g, s);
+                g.restore();
+                g.beginPath();
+                if (s.c) { g.strokeStyle = '#b69a6a'; g.lineWidth = 2; g.arc(s.x, s.y, 179, 0, Math.PI * 2); }
+                else { g.strokeStyle = '#ffffff'; g.lineWidth = 3; g.rect(b.x + 1.5, b.y + 1.5, b.w - 3, b.h - 3); }
+                g.stroke();
+            });
+
+            g.save();
+            g.scale(1280 / 1080, 1280 / 1080);
+            if (logoImg.complete && logoImg.naturalWidth !== 0) {
+                g.drawImage(logoImg, 15, 7, 380, logoImg.height * (380 / logoImg.width));
+            }
+            drawLabels(g, 1080, 1080);
+            g.restore();
+        }
+
+        function drawResult() {
+            resultWrapper.style.display = slots.some(s => s.img) ? 'block' : 'none';
+            paintResult(resultCanvas.getContext('2d'));
+        }
+
+        function loadSlot(file, i) {
+            return new Promise(done => {
+                const url = URL.createObjectURL(file), img = new Image();
+                img.onload = () => {
+                    URL.revokeObjectURL(url);
+                    Object.assign(slots[i], { img: img, z: 1, ox: 0, oy: 0 });
+                    selected = i;
+                    drawResult();
+                    done();
+                };
+                img.onerror = () => { URL.revokeObjectURL(url); alert('Foto "' + file.name + '" tidak bisa dibuka. Pakai JPG atau PNG.'); done(); };
+                img.src = url;
+            });
+        }
+
+        resInputs.forEach((input, i) => input.addEventListener('change', () => {
+            if (input.files[0]) loadSlot(input.files[0], i);
+        }));
+
+        document.getElementById('resAll').addEventListener('change', async e => {
+            const files = Array.from(e.target.files).slice(0, 6);
+            e.target.value = '';
+            const empty = slots.map((s, i) => s.img ? -1 : i).filter(i => i >= 0);
+            const target = empty.length >= files.length ? empty : [0, 1, 2, 3, 4, 5];
+            for (let n = 0; n < files.length; n++) await loadSlot(files[n], target[n]);
+        });
+
+
+        const pointOf = e => {
+            const r = resultCanvas.getBoundingClientRect();
+            return { x: (e.clientX - r.left) * 1280 / r.width, y: (e.clientY - r.top) * 1280 / r.height };
+        };
+        const slotAt = p => slots.findIndex(s => s.c
+            ? Math.hypot(p.x - s.x, p.y - s.y) <= 190
+            : p.x >= s.x && p.x <= s.x + s.w && p.y >= s.y && p.y <= s.y + s.h);
+
+        resultCanvas.addEventListener('touchstart', e => {
+            const i = slotAt(pointOf(e.touches[0]));
+            if (i >= 0 && slots[i].img) e.preventDefault();
+        }, { passive: false });
+        resultCanvas.addEventListener('pointerdown', e => {
+            const p = pointOf(e), i = slotAt(p);
+            moved = 0;
+            if (i < 0) return;
+            selected = i;
+            moved = 0;
+            drag = { i: i, p: p, moved: 0 };
+            resultCanvas.setPointerCapture(e.pointerId);
+            drawResult();
+        });
+        resultCanvas.addEventListener('pointermove', e => {
+            if (!drag) return;
+            const p = pointOf(e), dx = p.x - drag.p.x, dy = p.y - drag.p.y;
+            drag.p = p;
+            drag.moved += Math.abs(dx) + Math.abs(dy);
+            moved = drag.moved;
+            if (slots[drag.i].img) { slots[drag.i].ox += dx; slots[drag.i].oy += dy; drawResult(); }
+        });
+        resultCanvas.addEventListener('pointerup', () => {
+            if (drag && !slots[drag.i].img && drag.moved < 15) resInputs[drag.i].click();
+            drag = null;
+        });
+        resultCanvas.addEventListener('click', e => {
+            if (moved >= 15) return;
+            const p = pointOf(e), i = slotAt(p);
+            if (i >= 0 && !slots[i].img) return;
+            const k = resultCanvas.width / 1280;
+            const d = resultCanvas.getContext('2d').getImageData(p.x * k, p.y * k, 1, 1).data;
+            badgeColor = '#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+            colorPicker.value = badgeColor;
+            drawResult();
+        });
+        resultCanvas.addEventListener('pointercancel', () => { drag = null; });
+
+        function downloadResult() {
+            if (!slots.some(s => s.img)) return alert('Upload foto dulu!');
+            const c = document.createElement('canvas');
+            c.width = c.height = 2160;
+            const g = c.getContext('2d');
+            g.scale(2160 / 1280, 2160 / 1280);
+            paintResult(g);
+            const link = document.createElement('a');
+            link.download = 'Diptarm.png';
+            link.href = c.toDataURL('image/png');
+            link.click();
+        }
+
+        document.fonts.load('500px FontResult').then(() => { if (mode === 'result') drawResult(); });
+        // ===== MODE GRUP: susunan otomatis tanpa memotong foto =====
+        const grupCanvas = document.getElementById('grupCanvas');
+        const grupWrapper = document.getElementById('grupWrapper');
+        const grupSize = document.getElementById('grupSize');
+        const GAP = 6, GW = 1080;
+        let photos = [], mainPhoto = null, pick = 0, cacheKey = '', options = [];
+        let seed = 1;
+        const seededRandom = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        const ratioOf = p => p.img.width / p.img.height;
+
+        // Tiap baris selalu selebar penuh, tinggi baris mengikuti bentuk asli foto (tidak dipotong)
+        function buildRows(list, sizes) {
+            const boxes = [], heights = [];
+            let i = 0, y = 0;
+            sizes.forEach(k => {
+                const row = list.slice(i, i + k);
+                i += k;
+                const h = (GW - GAP * (k - 1)) / row.reduce((t, p) => t + ratioOf(p), 0);
+                let x = 0;
+                row.forEach(p => {
+                    boxes.push({ p: p, x: x, y: y, w: h * ratioOf(p), h: h });
+                    x += h * ratioOf(p) + GAP;
+                });
+                heights.push(h);
+                y += h + GAP;
+            });
+            return { boxes: boxes, heights: heights, sizes: sizes, height: y - GAP };
+        }
+
+        function randomSizes(n) {
+            const sizes = [];
+            let left = n;
+            while (left > 0) {
+                const k = Math.min(left, 1 + Math.floor(seededRandom() * 5));
+                sizes.push(k);
+                left -= k;
+            }
+            return sizes;
+        }
+
+        function findLayouts() {
+            const n = photos.length;
+            // Otomatis: diusahakan mendekati persegi / 4:5, paling panjang 9:16
+            const want = grupSize.value === 'auto' ? 0.9 : Number(grupSize.value);
+            const found = [];
+            seed = 7;
+            for (let t = 0; t < 8000; t++) {
+                const list = photos.slice();
+                for (let i = n - 1; i > 0; i--) {
+                    const j = Math.floor(seededRandom() * (i + 1));
+                    [list[i], list[j]] = [list[j], list[i]];
+                }
+                const o = buildRows(list, randomSizes(n));
+                const ratio = GW / o.height;
+                let score = -Math.abs(Math.log(ratio / want)) * 5;
+                if (ratio < 9 / 16) score -= 20;
+                // utamakan 3-4 foto berjajar ke samping
+                const sideways = o.sizes.reduce((t2, k) => t2 + k * (k === 3 || k === 4 ? 1 : k === 2 || k === 5 ? 0.5 : 0), 0) / n;
+                score += sideways * (n >= 6 ? 4 : 1.5);
+                score += Math.min.apply(null, o.heights) / Math.max.apply(null, o.heights) * 2;
+                const main = o.boxes.find(c => c.p === mainPhoto);
+                if (main) {
+                    const areas = o.boxes.map(c => c.w * c.h);
+                    const share = main.w * main.h / areas.reduce((x, z) => x + z, 0);
+                    score += (main.w * main.h >= Math.max.apply(null, areas) - 1 ? 3 : 0) - Math.abs(share - Math.min(0.5, 2.2 / (n + 1))) * 5;
+                }
+                o.score = score;
+                found.push(o);
+            }
+            found.sort((x, z) => z.score - x.score);
+            const seen = new Set();
+            options = found.filter(o => {
+                const k = o.sizes.join() + '|' + o.boxes.map(c => c.p.id).join();
+                if (seen.has(k)) return false;
+                seen.add(k);
+                return true;
+            }).slice(0, 8);
+        }
+
+        // Tampilan akhir sama seperti mode lain: latar blur, foto di tengah, logo dan label
+        function paintGrup(canvas, layout) {
+            const collage = document.createElement('canvas');
+            collage.width = GW * HD;
+            collage.height = Math.round(layout.height * HD);
+            const c = collage.getContext('2d');
+            c.scale(HD, HD);
+            c.imageSmoothingQuality = 'high';
+            layout.boxes.forEach(b => c.drawImage(b.p.img, b.x, b.y, b.w, b.h));
+
+            const fixed = grupSize.value === 'auto' ? 0 : Number(grupSize.value);
+            const ratio = fixed || Math.min(9 / 5, Math.max(9 / 16, GW / layout.height));
+            const W = 1080, H = Math.round(W / ratio);
+            canvas.width = W * HD;
+            canvas.height = H * HD;
+            const g = canvas.getContext('2d');
+            g.setTransform(HD, 0, 0, HD, 0, 0);
+            g.fillStyle = '#111111';
+            g.fillRect(0, 0, W, H);
+            g.imageSmoothingQuality = 'high';
+
+            drawBlurred(g, collage, -W * 0.05, -H * 0.05, W * 1.1, H * 1.1);
+
+            const k = Math.min(W * 0.92 / GW, H * 0.92 / layout.height);
+            const mW = GW * k, mH = layout.height * k;
+            g.save();
+            g.shadowColor = 'rgba(0, 0, 0, 0.8)';
+            g.shadowBlur = 50;
+            g.drawImage(collage, (W - mW) / 2, (H - mH) / 2, mW, mH);
+            g.restore();
+
+            if (logoImg.complete && logoImg.naturalWidth !== 0) {
+                g.drawImage(logoImg, 15, 7, 380, logoImg.height * (380 / logoImg.width));
+            }
+            drawLabels(g, W, H);
+        }
+
+        function drawGrup() {
+            if (!photos.length) { grupWrapper.style.display = 'none'; return; }
+            const key = [photos.map(p => p.id).join(), grupSize.value, mainPhoto && mainPhoto.id].join('/');
+            if (key !== cacheKey) { cacheKey = key; pick = 0; findLayouts(); }
+            grupWrapper.style.display = 'block';
+            paintGrup(grupCanvas, options[pick % options.length]);
+        }
+
+        function drawThumbs() {
+            const box = document.getElementById('thumbs');
+            box.textContent = '';
+            photos.forEach(p => {
+                const item = document.createElement('div'), img = document.createElement('img'), x = document.createElement('button');
+                item.className = 'thumb' + (p === mainPhoto ? ' main' : '');
+                img.src = p.thumb;
+                img.title = 'Jadikan foto utama';
+                img.onclick = () => { mainPhoto = mainPhoto === p ? null : p; drawThumbs(); drawGrup(); };
+                x.type = 'button';
+                x.textContent = '×';
+                x.onclick = () => { photos = photos.filter(q => q !== p); if (mainPhoto === p) mainPhoto = null; drawThumbs(); drawGrup(); };
+                item.append(img, x);
+                box.append(item);
+            });
+        }
+
+        let nextId = 0;
+        document.getElementById('grupFiles').addEventListener('change', async e => {
+            const files = Array.from(e.target.files);
+            e.target.value = '';
+            if (photos.length + files.length > 20) alert('Maksimal 20 foto, sisanya dilewati.');
+            for (const file of files.slice(0, 20 - photos.length)) {
+                await new Promise(done => {
+                    const url = URL.createObjectURL(file), source = new Image();
+                    source.onload = () => {
+                        const k = Math.min(1, 2000 / Math.max(source.width, source.height));
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(source.width * k);
+                        c.height = Math.round(source.height * k);
+                        c.getContext('2d').drawImage(source, 0, 0, c.width, c.height);
+                        URL.revokeObjectURL(url);
+                        photos.push({ id: ++nextId, img: c, thumb: c.toDataURL('image/jpeg', 0.7) });
+                        done();
+                    };
+                    source.onerror = () => { URL.revokeObjectURL(url); alert('Foto "' + file.name + '" tidak bisa dibuka. Pakai JPG atau PNG.'); done(); };
+                    source.src = url;
+                });
+            }
+            drawThumbs();
+            drawGrup();
+        });
+
+        const sizeDd = document.getElementById('sizeDd');
+        const ddToggle = sizeDd.querySelector('.dd-toggle');
+        const ddMenu = sizeDd.querySelector('.dd-menu');
+        const ddItems = Array.from(ddMenu.querySelectorAll('button'));
+        const openSizeMenu = open => {
+            ddMenu.hidden = !open;
+            sizeDd.classList.toggle('open', open);
+            ddToggle.setAttribute('aria-expanded', open);
+        };
+        const showSize = item => { ddToggle.innerHTML = item.innerHTML; };
+        showSize(ddItems[0]);
+        ddToggle.addEventListener('click', () => openSizeMenu(ddMenu.hidden));
+        ddItems.forEach(item => item.addEventListener('click', () => {
+            ddItems.forEach(other => other.setAttribute('aria-selected', other === item));
+            grupSize.value = item.dataset.value;
+            showSize(item);
+            openSizeMenu(false);
+            drawGrup();
+        }));
+        document.addEventListener('click', e => { if (!sizeDd.contains(e.target)) openSizeMenu(false); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') openSizeMenu(false); });
+        document.getElementById('grupNext').addEventListener('click', () => { pick++; drawGrup(); });
+
+        grupCanvas.addEventListener('click', e => {
+            const r = grupCanvas.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width * grupCanvas.width;
+            const y = (e.clientY - r.top) / r.height * grupCanvas.height;
+            const d = grupCanvas.getContext('2d').getImageData(x, y, 1, 1).data;
+            badgeColor = '#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+            colorPicker.value = badgeColor;
+            drawGrup();
+        });
+
+        function downloadGrup() {
+            if (!photos.length) return alert('Upload foto dulu!');
+            const link = document.createElement('a');
+            link.download = 'Diptarm.png';
+            link.href = grupCanvas.toDataURL('image/png');
+            link.click();
+        }
     </script>
 </body>
 </html>
