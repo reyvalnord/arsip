@@ -684,6 +684,14 @@
   transform: translate(-2px, -2px);
 
 }
+
+    /* JUMLAH + SCREENSHOT */
+    .jml-row { display: flex; gap: 10px; align-items: flex-end; margin-top: 18px; }
+    .jml-row .jml-col { flex: 1; min-width: 0; }
+    .jml-row label { margin-top: 0; }
+    .jml-row input { min-width: 0; }
+    .jml-row .unit-pill { min-width: 52px; padding: 11px 8px; }
+    .jml-row .day-select { min-width: 118px; padding: 5px 12px; margin-top: 6px; }
   </style>
 </head>
 
@@ -716,7 +724,7 @@
         <div class="row" style="margin-top: 4px;">
           <div class="col">
             <label for="namaList">Nama List</label>
-            <div class="input"><input id="namaList" type="text" placeholder="Contoh: Hirteam ARM" autocomplete="off" aria-label="Nama list"></div>
+            <div class="input"><input id="namaList" type="text" placeholder="Contoh: Dipta" autocomplete="off" aria-label="Nama list"></div>
           </div>
 
           <div class="col">
@@ -725,11 +733,28 @@
           </div>
         </div>
 
-        <label for="jumlah" style="margin-top: 18px;">Jumlah</label>
+        <div class="jml-row">
+          <div class="jml-col">
+            <label for="jumlah">Jumlah</label>
         <div class="input">
           <div class="input-row">
             <input id="jumlah" type="number" min="0" placeholder="Contoh: 500" max="10000" aria-label="Jumlah unit">
             <div class="unit-pill" id="unitPill">LPM</div>
+          </div>
+        </div>
+          </div>
+          <div>
+            <label>Screenshot</label>
+            <div id="ssSelect" class="day-select compact" role="button" tabindex="0">
+              <div class="left">
+                <span class="day-dot" aria-hidden="true"></span>
+                <div>
+                  <div class="day-label" id="ssLabel">Pendek</div>
+                  <small class="day-sub">Ubah Ukuran</small>
+                </div>
+              </div>
+              <div class="chev">▾</div>
+            </div>
           </div>
         </div>
 
@@ -874,7 +899,7 @@
 </div>
 
   <div class="floating-chat">
-    <a href="https://wa.me/6285126487480" class="chat-btn" target="_blank">
+    <a href="https://wa.me/6285111321658" class="chat-btn" target="_blank">
       <svg viewBox="0 0 24 24">
         <path d="M20 2H4C2.9 2 2 2.9 2 4v14l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
       </svg>
@@ -912,6 +937,21 @@
     const sessionTimesWrap = document.getElementById('sessionTimesWrap');
 
     let dayOpt = 'today';
+
+    // PILIHAN SCREENSHOT PENDEK / PANJANG
+    const ssSelect = document.getElementById('ssSelect');
+    const ssLabel = document.getElementById('ssLabel');
+    let ssOpt = 'pendek';
+    function setSsOpt(opt){
+      ssOpt = opt;
+      ssLabel.textContent = opt === 'panjang' ? 'Panjang' : 'Pendek';
+      ssSelect.classList.toggle('active', opt === 'panjang');
+    }
+    const toggleSs = () => setSsOpt(ssOpt === 'pendek' ? 'panjang' : 'pendek');
+    ssSelect.addEventListener('click', toggleSs);
+    ssSelect.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleSs(); }
+    });
     let lastRenderedSesiRaw = null;
 
     // DETEKSI LUAR JAM
@@ -1342,6 +1382,7 @@
       elAdult.checked = false;
       if(elDeadline) elDeadline.value = '';
       setDayOpt('today');
+      setSsOpt('pendek');
 
       btnLpm.classList.add('active');
       btnLpfp.classList.remove('active');
@@ -1539,7 +1580,7 @@
         out.push(`ㅤ▏ Jumlah : ${unit} ${jenisLabel}`);
         if(listOpt.length > 0) out.push(`ㅤ▏ Fee Tambahan : ${listOpt.join(', ')}`);
         if(hari > 1) out.push(`ㅤ▏ Jumlah Hari : ${hari}`);
-        out.push(`ㅤ▏ Secreenshot : pendek/panjang`);
+        out.push(`ㅤ▏ Secreenshot : ${ssOpt}`);
         out.push(`ㅤ▏ Jumlah Sesi : ${sesiRaw}`);
         out.push(`ㅤ▏ Jam Penyebaran :`);
         
@@ -1557,7 +1598,7 @@
         out.push(`ㅤ▏ Jumlah : ${unit} ${jenisLabel}`);
         if(listOpt.length > 0) out.push(`ㅤ▏ Fee Tambahan : ${listOpt.join(', ')}`);
         if(hari > 1) out.push(`ㅤ▏ Jumlah Hari : ${hari}`);
-        out.push(`ㅤ▏ Secreenshot : pendek/panjang`);
+        out.push(`ㅤ▏ Secreenshot : ${ssOpt}`);
         out.push(`ㅤ▏ Deadline : ${penyebaranSimpleTxt}\n`);
       }
 
@@ -1565,7 +1606,7 @@
       out.push(`\`*KIRIM LIST SETELAH MENGISI FORMAT\``);
       out.push(`*UP*. pastikan mengisi form dengan benar`);
       out.push(`_Sebelum memesan jangan lupa membaca note_`);
-      out.push(`kirim kesini : wa.me/6285126487480`);
+      out.push(`kirim kesini : wa.me/6285111321658`);
       out.push(`ㅤ`);
 
       return out.join('\n');
