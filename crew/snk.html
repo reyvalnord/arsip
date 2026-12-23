@@ -333,8 +333,8 @@
           <div class="dd-option" data-target="j-list" onclick="selectOption('ddJaseb','j-list','Tutor List Orderan')"><span class="dd-opt-left"><span class="dd-num">05</span><span>Tutor List Orderan (RC)</span></span><svg viewBox="0 0 24 24" class="dd-check"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
 <div class="dd-option" data-target="j-gc" onclick="selectOption('ddJaseb','j-gc','Tutor Update via GC Only')"><span class="dd-opt-left"><span class="dd-num">06</span><span>Tutor List Orderan (GC)</span></span><svg viewBox="0 0 24 24" class="dd-check"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
           <div class="dd-option" data-target="j-gaji" onclick="selectOption('ddJaseb','j-gaji','Tutor Ambil Gaji')"><span class="dd-opt-left"><span class="dd-num">07</span><span>Tutor Ambil Gaji</span></span><svg viewBox="0 0 24 24" class="dd-check"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-          <div class="dd-option" data-target="j-telat" onclick="selectOption('ddJaseb','j-telat','Aturan Keterlambatan')"><span class="dd-opt-left"><span class="dd-num">08</span><span>Aturan Keterlambatan</span></span><svg viewBox="0 0 24 24" class="dd-check"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-          <div class="dd-option" data-target="j-hitung" onclick="selectOption('ddJaseb','j-hitung','Cara Perhitungan Total Jaseb')"><span class="dd-opt-left"><span class="dd-num">09</span><span>Cara Perhitungan Total Jaseb</span></span><svg viewBox="0 0 24 24" class="dd-check"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+          <div class="dd-option" data-target="j-hitung" onclick="selectOption('ddJaseb','j-hitung','Cara Perhitungan Total Jaseb')"><span class="dd-opt-left"><span class="dd-num">08</span><span>Cara Perhitungan Total Jaseb</span></span><svg viewBox="0 0 24 24" class="dd-check"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+          <div class="dd-option" data-target="j-telat" onclick="selectOption('ddJaseb','j-telat','Aturan Keterlambatan')"><span class="dd-opt-left"><span class="dd-num">09</span><span>Aturan Keterlambatan</span></span><svg viewBox="0 0 24 24" class="dd-check"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
         </div>
       </div>
     </div>
@@ -487,35 +487,8 @@ Platform : dana/ gopay/ Qriss ( Pilih 1 )
       <div class="alert">Potongan tetap berlaku jika terdeteksi keterlambatan.<br><br>Gaji hanya bisa diambil di hari Sabtu/Minggu.</div>
     </div>
 
-    <div class="card" id="j-telat">
-      <h2><span class="h2-num">08</span>Aturan Keterlambatan</h2>
-      <ol>
-        <li>Penyetoran harus dilakukan sebelum deadline. <span class="highlight">Terlambat 1 menit tetap dianggap terlambat.</span></li>
-        <li>Setiap keterlambatan wajib memberikan bonus sebesar 50% dari jumlah LPM/PFP yang diorder cust dan mendapat potongan 50% dari store.</li>
-            <div class="format-container">
-        <div class="format-box"><b>Contoh</b>
-Budi handle orderan 1K LPM dl jam 20.00
-Tapi di jam 20.01 orderan masih belum selesai di kerjakan dan belum ada ss an yang di setor maka budi wajib memberikan bonus 
-1K × 50% = 500 LPM ke cust.
-Jadi total jumlah LPM yang budi setorkan untuk Cust 1K ( orderan Cust ) + 500 LPM ( Bonus ) = 1.500
-
-Dan budi mendapatkan potongan 500 LPM dari store</div>
-              </div>
-        <div class="format-container">
-        <div class="format-box"><b>Kasus Lain</b>
-Jika orderan 10K LPM namun saat deadline baru terselesaikan 5K LPM, maka bonus dihitung dari sisa yang belum selesai:
-10K - 5K = 5K (Orderan yang belum selesai)
-5K × 50% = 2.500 LPM (bonus yang harus dibayar)</div>
-        </div>
-        <li>Tidak menerima alasan apapun termaksud lupa setor, jika terlambat kompensasi tetap harus dibayarkan.</li>
-        <li>Aman jika sebelum deadline sudah mengonfirmasi ke admin atau team lain untuk mengambil alih orderan.</li>
-      </ol>
-      <div class="alert">Kalau berat buat diterima, jangan telat.</div>
-      
-    </div>
-
     <div class="card" id="j-hitung">
-      <h2><span class="h2-num">09</span>Cara Perhitungan Total Jaseb</h2>
+      <h2><span class="h2-num">08</span>Cara Perhitungan Total Jaseb</h2>
       <ul>
         <li><span class="highlight">LPM/PFP</span> = Jumlah × Sesi × Hari.</li>
         <li><span class="highlight">Fee Foto/Video</span> = Sesi × Hari.</li>
@@ -525,6 +498,31 @@ Jika orderan 10K LPM namun saat deadline baru terselesaikan 5K LPM, maka bonus d
         <li><span class="highlight">Fee Luar Jam</span> = 1 per hari.</li>
         <li><span class="highlight">Fee Dukungan</span> = dihitung per SS snap.</li>
       </ul>
+    </div>
+
+    <div class="card" id="j-telat">
+      <h2><span class="h2-num">09</span>Aturan Keterlambatan</h2>
+      <div class="img-box">
+        <img src="../foto/terlambat.jpg" alt="Aturan Keterlambatan">
+      </div>
+      <ol>
+        <li>Penyetoran harus dilakukan sebelum deadline. <span class="highlight">Terlambat minimal 5 menit setelah deadline wajib memberikan bonus.</span></li>
+        <li>Bonus sebesar <span class="highlight">50% dari total orderan</span> (LPM/PFP) untuk cust, dan mendapat potongan 50% dari store.</li>
+        <li>Tidak menerima alasan apa pun termasuk lupa setor. Jika terlambat, kompensasi tetap harus dibayarkan.</li>
+        <li>Aman jika sebelum deadline sudah mengonfirmasi ke admin atau team lain untuk mengambil alih orderan.</li>
+      </ol>
+      <div class="format-container">
+        <div class="format-box"><b>Contoh</b>
+Mina handle orderan 1.000 LPM, deadline jam 20.00.
+Jam 20.05 orderan belum selesai disetor, maka Mina wajib memberikan bonus:
+1.000 × 50% = 500 LPM
+
+Total yang Mina setorkan:
+1.000 (orderan cust) + 500 (bonus) = 1.500 LPM
+
+Mina juga mendapat potongan 500 LPM dari store.</div>
+      </div>
+      <div class="alert">Kalau berat buat diterima, jangan telat.</div>
     </div>
 
   </div>
