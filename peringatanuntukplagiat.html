@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hak Cipta DiptARM Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Outfit:wght@800;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{ --blue:#0b2a6f; --ink:#0b2a6f; --gold:#d4af37; --gray:rgba(11,42,111,.62); --shadow:rgba(11,42,111,.16); --radius:18px; }
+  *{ box-sizing:border-box; }
+  html{ font-size:14px; }
+  body{ margin:0; min-height:100vh; display:flex; align-items:center; padding:24px 16px; font-family:'Poppins',sans-serif; color:var(--blue); background:linear-gradient(135deg,#fff,#f0f4ff 55%,#fff); }
+  .wrap{ width:100%; max-width:640px; margin:0 auto; }
+  .highlight{ font-weight:800; }
+
+  /* ===== HAK CIPTA & TANDA TANGAN ===== */
+  .legal{ background:#fff; border:2.5px solid var(--ink); border-radius:var(--radius); box-shadow:6px 6px 0 var(--shadow); outline:1.5px solid var(--gold); outline-offset:-9px; padding:28px 22px 24px; margin-top:28px; }
+  .legal h2{ font-family:'Outfit',sans-serif; font-weight:900; font-size:1.15rem; text-align:center; margin:0 0 16px; }
+  .legal p{ font-size:.82rem; line-height:1.65; margin:0 0 12px; }
+  .sign{ width:max-content; max-width:100%; margin:22px 0 0 auto; text-align:center; }
+  .sign-role{ font-size:.75rem; color:var(--gray); }
+  .sign-mark{ font-family:'Mrs Saint Delafield',cursive; font-size:6rem; line-height:1.1; padding:0 22px; color:var(--blue); transform:rotate(-7deg); }
+  .sign svg{ display:block; width:100%; height:18px; margin-top:-14px; fill:none; stroke:var(--gold); stroke-width:2.5; stroke-linecap:round; }
+  .sign-name{ border-top:1.5px solid var(--ink); padding-top:8px; font-family:'Outfit',sans-serif; font-weight:800; font-size:.9rem; }
+  .sign.play .sign-mark{ animation:tulis 1.4s ease both; }
+  @keyframes tulis{ from{ clip-path:inset(-20% 100% -20% 0); } to{ clip-path:inset(-20% -10% -20% 0); } }
+  @media (prefers-reduced-motion:reduce){ .sign.play .sign-mark{ animation:none; } }
+
+  .legal{ margin-top:0; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="legal" id="hak-cipta">
+    <h2>&copy; DiptARM Store: Hak Cipta Dilindungi</h2>
+    <p>Setiap karya di DiptARM dibuat murni oleh crew DiptARM, termasuk seluruh hasil <b>desain, karya, dan result</b>.</p>
+    <p>Oleh karena itu, seluruh <b>format, list, deskripsi, aturan, cara penggajian</b>, konten di DiptARM, <b>terutama website DiptARM</b> (website utama, website gajian, website Jaseb, desain, kode, dan cara order lewat website) merupakan milik DiptARM Store.</p>
+    <p>Tanpa izin tertulis dari owner, siapa pun <b>dilarang menyalin, mengambil, meniru, menduplikasi, atau memakainya</b>, baik sebagian maupun seluruhnya, untuk store atau kepentingan lainnya.</p>
+    <p>Setiap pelanggaran <span class="highlight">dikenakan denda sebesar Rp300.000</span>. Pelanggar juga wajib segera berhenti memakai dan menghapus seluruh salinannya.</p>
+    <p>Team DiptARM tetap diperbolehkan memakai format dan list yang disediakan, khusus untuk keperluan orderan DiptARM.</p>
+    <p>Hargai karya, jaga kepercayaan. Terima kasih.</p>
+    <div class="sign">
+      <div class="sign-role">Owner DiptARM Store</div>
+      <div class="sign-mark" aria-label="Tanda tangan ARM">Arm</div>
+      <svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M6 12C60 4 130 3 196 6C150 8 110 11 84 16"/></svg>
+      <div class="sign-name">Adipati Pamungkas Armstrong</div>
+    </div>
+  </section>
+</main>
+<script>
+// Animasi tanda tangan
+const sign = document.querySelector('.sign');
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver((en, ob) => {
+    if (en[0].isIntersecting) { sign.classList.add('play'); ob.disconnect(); }
+  }, { threshold: .6 }).observe(sign);
+}
+
+</script>
+</body>
+</html>
