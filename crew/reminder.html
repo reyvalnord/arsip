@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reminder Jasa DiptARM</title>
+<link rel="icon" type="image/png" href="foto/lo.png">
+<link rel="apple-touch-icon" href="foto/lo.png">
+<style>
+:root{color-scheme:light;--bg:#eef2fb;--card:#fff;--ink:#17213a;--muted:#5d6782;--main:#2f4bd8;--line:#d5dcef;--warn:#b35c00;--late:#c22f3f;--ok:#1d7a4f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111729;--card:#1a2238;--ink:#e8ecf8;--muted:#9da8c6;--main:#8b9dff;--line:#303b5c;--warn:#ffb45c;--late:#ff7a87;--ok:#62d29d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:20px 14px 60px}
+h1{margin:0;font-size:26px}h2{font-size:17px;margin:26px 0 8px}
+p{margin:4px 0;color:var(--muted)}
+.box,.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+textarea,input[type=datetime-local],input[type=text],input[type=time],input[type=date]{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:140px}
+label{display:inline-flex;gap:6px;align-items:center;margin:8px 14px 0 0}
+.field{display:block;margin-top:10px}
+button{font:inherit;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer}
+.primary{display:block;width:100%;margin-top:14px;background:var(--main);border-color:var(--main);color:var(--card);font-weight:700}
+.item{border-left:6px solid var(--main)}
+.item.soon{border-left-color:var(--warn)}.item.late{border-left-color:var(--late)}
+.item.done{border-left-color:var(--ok);opacity:.65}.item.done b{text-decoration:line-through}
+.top{display:flex;gap:12px;align-items:flex-start}
+.top input{width:24px;height:24px;flex:none}
+.top div{flex:1;min-width:0;overflow-wrap:anywhere}
+.status{font-weight:700}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--bg);padding:10px;border-radius:8px}
+#alerts{position:sticky;top:0;z-index:2}
+.alert{background:var(--late);color:var(--card);padding:12px;border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px}
+.alert button{color:inherit;border-color:currentColor}
+.tabs{display:flex;gap:8px;margin-top:14px}.tabs button{flex:1}.tabs .on{background:var(--main);color:var(--card);font-weight:700}
+.row{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.row input{width:24px;height:24px;flex:none}.row span{flex:1;min-width:0;overflow-wrap:anywhere}
+.row small{display:block;color:var(--muted)}.row.done b{text-decoration:line-through;opacity:.6}
+.row.soon small{color:var(--warn)}.row.late small{color:var(--late)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px;text-align:center}
+.cal button{padding:6px 0}.cal .on{background:var(--main);color:var(--card)}.cal .has{border:2px solid var(--main);font-weight:700}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+header{background:linear-gradient(135deg,#2f4bd8,#6d3fd1);color:#fff;border-radius:18px;padding:18px}
+header p{color:#fff;opacity:.9}
+.box{border-radius:16px;box-shadow:0 4px 14px #1b2a6b12}
+button{min-height:38px;border-radius:10px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.cal button{border-color:transparent;min-height:36px}.cal .has{border-color:var(--main)}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.acts{display:flex;gap:8px;margin-top:8px}.acts button{flex:1}
+.acts .danger,.row button{color:var(--late)}
+.row button{border:0;font-size:13px}
+.box>b{display:block;margin-bottom:8px;color:var(--main);font-size:16px}
+.row small.tag{display:inline-block;margin-top:3px;padding:1px 9px;border:1px solid currentColor;border-radius:99px;font-size:12px}
+.row.done small.tag{color:var(--ok)}
+header{background:none;color:var(--ink);padding:0 2px}header p{color:var(--muted);font-size:13px}
+h1{font-size:22px}
+.box{box-shadow:none;border:0;padding:12px}
+.nav{margin-top:0}.nav button{border:0;font-size:20px}
+.cal button{min-height:34px}
+.row button{font-size:18px;min-width:40px}
+.acts{justify-content:flex-end}.acts button{flex:0 0 auto;border:0;font-size:13px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--muted);padding:6px 0}
+textarea{min-height:100px}
+.brand{display:flex;gap:10px;align-items:center}.brand img{width:44px;height:44px;object-fit:contain;flex:none}
+</style>
+</head>
+<body>
+<main>
+<div id="alerts" aria-live="assertive"></div>
+<header>
+<div class="brand"><img src="foto/lo.png" alt="Logo DiptARM" onerror="this.remove()"><h1>Reminder Jaseb DiptARM</h1></div>
+<p>Biarkan halaman tetap terbuka supaya pengingat bunyi.</p>
+</header>
+
+<div class="box">
+  <div class="nav"><button id="prev" aria-label="Bulan sebelumnya">‹</button><b id="month"></b><button id="next" aria-label="Bulan berikutnya">›</button></div>
+  <div class="cal" id="cal"></div>
+</div>
+<h2 id="count"></h2>
+<div id="progress"></div>
+<div id="list"></div>
+
+<h2>Tambah jadwal</h2>
+<div class="box">
+  <label class="field" for="text">Tempel format</label>
+  <textarea id="text" placeholder="Tempel FORMAT ORDER JASEB di sini (boleh beberapa sekaligus)"></textarea>
+  <details><summary>Atur tanggal dan pengingat</summary>
+  <label class="field" for="start">Mulai tanggal (Day 1)</label>
+  <input type="date" id="start">
+  <div id="opts">
+    <label><input type="checkbox" value="30" checked> 30 menit sebelum</label>
+    <label><input type="checkbox" value="15"> 15 menit sebelum</label>
+    <label><input type="checkbox" value="0"> Pas deadline</label>
+  </div>
+  </details>
+  <button class="primary" id="add">Masukkan ke jadwal</button>
+  <p id="msg" role="status"></p>
+</div>
+</main>
+<script>
+const KEY='diptarm_jadwal2', OFF=[30,15,0], $=id=>document.getElementById(id);
+let data={items:[],jam:{}}, sel, view=new Date(), audio;
+try{data=JSON.parse(localStorage.getItem(KEY))||data}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
+const iso=d=>{return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+sel=iso(new Date());
+// deadline = jam selesai sesi; kalau lewat tengah malam, pindah ke besoknya
+const due=it=>{const d=new Date(it.date+'T'+it.end);if(it.end<=it.time)d.setDate(d.getDate()+1);return d.getTime()};
+const passed=t=>OFF.filter(o=>t-o*60000<=Date.now());
+
+function parse(text){
+  const out=[], clean=text.replace(/[*`_]/g,'');
+  const start=new Date(($('start').value||iso(new Date()))+'T00:00');
+  // satu blok per order: dimulai dari Nomor Customer, atau Nama List
+  clean.split(/Nomor Customer\s*:/i.test(clean)?/(?=Nomor Customer\s*:)/i:/(?=Nama List\s*:)/i).forEach(blok=>{
+    const ambil=label=>{const m=blok.match(new RegExp(label+'[ \\t]*:[ \\t]*(.*)','i'));return m?m[1].trim():''};
+    if(!/Nama List\s*:/i.test(blok))return;
+    const name=ambil('Nama List')||'Tanpa nama';
+    const days=Math.min(parseInt(ambil('Jumlah Hari'))||1,60);
+    const jml=ambil('Jumlah'), cust=ambil('Nomor Customer');
+    const info=[jml,cust&&'Cust: '+cust].filter(Boolean).join(', ');
+    const sesi=[...blok.matchAll(/Sesi\s*(\d+)\s*:\s*(\d{1,2})[.:](\d{2})\s*[-–—]\s*(\d{1,2})[.:](\d{2})/gi)];
+    for(let h=0;h<days;h++){
+      const d=new Date(start);d.setDate(d.getDate()+h);
+      // tanpa jam sesi: satu jadwal, deadline di akhir hari itu
+      if(!sesi.length){
+        // baris Deadline: jam (20.00), atau lama waktu (5 jam, dihitung dari sekarang)
+        const dl=ambil('Deadline'), jam=dl.match(/(?<!\d)([01]?\d|2[0-4])[.:]([0-5]\d)/), lama=dl.match(/(\d+)\s*jam/i);
+        let date=iso(d), end='00:00';
+        if(jam)end=(''+jam[1]%24).padStart(2,'0')+':'+jam[2];
+        else if(lama){
+          const t=new Date(Date.now()+lama[1]*36e5+h*864e5);
+          date=iso(t);end=t.toTimeString().slice(0,5);
+        }
+        out.push({name,info,sesi:'',day:h+1,days,date,time:'00:00',end,nodl:!jam&&!lama});
+      }
+      sesi.forEach(m=>out.push({name,info,sesi:m[1],day:h+1,days,date:iso(d),
+        time:m[2].padStart(2,'0')+':'+m[3],end:(+m[4]%24+'').padStart(2,'0')+':'+m[5]}));
+    }
+  });
+  return out;
+}
+
+$('add').onclick=()=>{
+  startAudio();
+  const found=parse($('text').value);
+  if(!found.length){$('msg').textContent='Belum terbaca. Pastikan ada baris Nama List.';return}
+  const remind=[...document.querySelectorAll('#opts input:checked')].map(i=>+i.value);
+  found.forEach(f=>{
+    const it={...f,id:Date.now()+Math.random(),remind,done:false};
+    it.fired=passed(due(it));data.items.push(it);
+  });
+  $('text').value='';$('msg').textContent=found.length+' jadwal masuk.';
+  sel=found[0].date;view=new Date(sel+'T00:00');
+  if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();
+  save();render();
+};
+$('prev').onclick=()=>{view.setMonth(view.getMonth()-1,1);render()};
+$('next').onclick=()=>{view.setMonth(view.getMonth()+1,1);render()};
+function calendar(){
+  const y=view.getFullYear(), m=view.getMonth();
+  $('month').textContent=view.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+  $('cal').replaceChildren(...['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(x=>el('small',x)));
+  for(let i=0;i<new Date(y,m,1).getDay();i++)$('cal').append(el('span'));
+  for(let n=1;n<=new Date(y,m+1,0).getDate();n++){
+    const d=iso(new Date(y,m,n));
+    const b=el('button',n,(d===sel?'on ':'')+(data.items.some(i=>i.date===d&&!i.done)?'has':''));
+    b.onclick=()=>{sel=d;render()};$('cal').append(b);
+  }
+}
+function render(){
+  calendar();
+  const date=sel;
+  const list=data.items.filter(i=>i.date===date).sort((a,b)=>!!a.nodl-!!b.nodl||due(a)-due(b)||a.time.localeCompare(b.time)||a.sesi-b.sesi);
+  $('count').textContent=new Date(date+'T00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
+  $('list').replaceChildren();
+  if(!list.length)$('list').append(el('p','Belum ada jadwal. Tempel format di bawah.'));
+  progress(list,date);
+  let key, box;
+  list.forEach(it=>{
+    const k=it.sesi?it.time.replace(':','.')+' - '+it.end.replace(':','.'):it.nodl?'Tanpa deadline (sampai 00.00)':'Deadline '+it.end.replace(':','.');
+    if(k!==key){key=k;box=el('div',null,'box');box.append(el('b',k));$('list').append(box)}
+    const m=Math.ceil((due(it)-Date.now())/60000);
+    const row=el('div',null,'row '+(it.done?'done':m<=0?'late':m<=30?'soon':''));
+    const c=el('input');c.type='checkbox';c.checked=it.done;c.setAttribute('aria-label','Selesai: '+it.name+' '+k);
+    c.onchange=()=>{it.done=c.checked;if(!it.done)it.fired=passed(due(it));save();render()};
+    const info=el('span');
+    info.append(el('b',it.name+(it.sesi?', Sesi '+it.sesi:'')+(it.days>1?', Day '+it.day+'/'+it.days:'')),el('small',it.info),el('small',it.done?'Selesai':m<=0?'Sudah lewat':m<60?m+' menit lagi':Math.floor(m/60)+' jam '+m%60+' menit lagi','tag'));
+    const del=el('button','×');del.setAttribute('aria-label','Hapus '+it.name);
+    del.onclick=()=>{if(del.textContent==='×'){del.textContent='Hapus?';return}data.items=data.items.filter(x=>x!==it);save();render()};
+    row.append(c,info,del);box.append(row);
+  });
+}
+// ringkasan dan tombol reset untuk tanggal yang dipilih
+function progress(list,date){
+  $('progress').replaceChildren();
+  if(!list.length)return;
+  const n=list.filter(i=>i.done).length;
+  const bar=el('div',null,'bar'), fill=el('i');fill.style.width=n/list.length*100+'%';bar.append(fill);
+  const acts=el('div',null,'acts');
+  const tombol=(teks,cls,aksi)=>{
+    const b=el('button',teks,cls);
+    b.onclick=()=>{if(b.textContent===teks){b.textContent='Tekan lagi untuk yakin';return}aksi();save();render()};
+    acts.append(b);
+  };
+  tombol(date===iso(new Date())?'Hapus jadwal hari ini':'Hapus jadwal tanggal ini','danger',()=>{data.items=data.items.filter(i=>i.date!==date)});
+  $('progress').append(el('p',n+' dari '+list.length+' selesai'),bar,acts);
+}
+function startAudio(){
+  try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}
+}
+function beep(){
+  if(!audio)return;
+  [0,.3,.6].forEach(t=>{
+    const o=audio.createOscillator(), g=audio.createGain();
+    o.frequency.value=880;g.gain.value=.2;o.connect(g).connect(audio.destination);
+    o.start(audio.currentTime+t);o.stop(audio.currentTime+t+.2);
+  });
+}
+function notify(msg){
+  const a=el('div',null,'alert'), b=el('button','Tutup');
+  b.onclick=()=>a.remove();a.append(el('span',msg),b);$('alerts').append(a);
+  beep();
+  try{if(Notification.permission==='granted')new Notification('Reminder DiptARM',{body:msg})}catch(e){}
+}
+function tick(){
+  data.items.forEach(it=>{
+    if(it.done)return;
+    const hit=OFF.filter(o=>!it.fired.includes(o)&&Date.now()>=due(it)-o*60000);
+    if(!hit.length)return;
+    it.fired.push(...hit);
+    const want=hit.filter(r=>it.remind.includes(r)), o=Math.min(...want);
+    if(want.length)notify(it.name+(it.sesi?' sesi '+it.sesi:'')+': '+(o?o+' menit lagi':'sudah waktunya'));
+    save();
+  });
+}
+document.addEventListener('click',startAudio);
+setInterval(tick,1000);
+setInterval(render,20000);
+$('start').value=iso(new Date());
+render();
+</script>
+</body>
+</html>
