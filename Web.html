@@ -897,13 +897,27 @@
       .follow-pp { width: 76px; height: 76px; }
       .follow-pin { top: 10px; right: 10px; }
     }
-  </style>
+      /* Tanda peringatan plagiat (pojok kiri atas header) */
+    .plagiat-btn{ position:absolute; top:20px; left:20px; z-index:3; width:34px; height:34px;
+      display:inline-flex; align-items:center; justify-content:center; background:#b42318; color:#fff;
+      border:2px solid var(--rm-blue); border-radius:50%; box-shadow:0 3px 0 var(--rm-blue); transition:transform .2s; }
+    .plagiat-btn svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+    .plagiat-btn:hover{ transform:translateY(-2px); }
+    .plagiat-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 var(--rm-blue); }
+    @media (max-width:520px){
+      .plagiat-btn{ top:16px; left:12px; width:30px; height:30px; }
+      .plagiat-btn svg{ width:16px; height:16px; }
+    }
+</style>
 </head>
 
 <body>
 
   <div class="header-wrap">
     <div class="header-bar">
+      <a class="plagiat-btn" id="peringatan-plagiat" href="/peringatanuntukplagiat.html" aria-label="Peringatan untuk plagiat" title="Peringatan untuk plagiat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>
+      </a>
       <button type="button" class="tutorial-btn" onclick="openTutorial()" aria-haspopup="dialog" aria-label="Cara pakai" title="Cara pakai">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.2"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg>
       </button>
