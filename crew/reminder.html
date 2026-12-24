@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reminder Jasa DiptARM</title>
+<title>Jadwal Jaseb DiptARM</title>
 <link rel="icon" type="image/png" href="../foto/log.png">
 <link rel="apple-touch-icon" href="../foto/log.png">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
@@ -100,15 +100,22 @@ h2+.box{margin-top:10px}
 #pesta[data-tema=oren] .kartu{background:linear-gradient(160deg,#8a3200,#b84d00)}
 #pesta[data-tema=ungu] .kartu{background:linear-gradient(160deg,#35136b,#6d3fd1)}
 #pesta[data-tema=hijau] .kartu{background:linear-gradient(160deg,#05443d,#0b7a70)}
+#rentang{min-height:44px}#hapus{width:100%;margin-top:8px;color:var(--red);border-color:var(--red)}
+.dd{position:relative;margin-top:4px}
+#ddb{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:10px 16px;border:2px solid var(--blue);border-radius:14px;box-shadow:3px 3px 0 var(--sh)}
+#ddb::after{content:"";width:9px;height:9px;margin-top:-5px;border:solid var(--gold);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}
+#ddb[aria-expanded=true]::after{margin-top:5px;transform:rotate(225deg)}
+#ddl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:3;padding:6px;background:#fff;border:2px solid var(--gold);border-radius:14px;box-shadow:0 14px 30px #0b2a6f40}
+#ddl[hidden]{display:none}
+#ddl button{display:block;width:100%;min-height:42px;text-align:left;padding:8px 12px;border:0}
+#ddl button:hover{background:var(--soft)}#ddl button.on{background:var(--blue);color:#fff}
 </style>
 </head>
 <body>
 <main>
-<div id="alerts" aria-live="assertive"></div>
 <header>
-<div class="brand"><img src="foto/lo.png" alt="Logo DiptARM" onerror="this.remove()"><div><h1>DiptARM</h1><span>Reminder Jaseb</span></div></div>
+<div class="brand"><img src="foto/lo.png" alt="Logo DiptARM" onerror="this.remove()"><div><h1>DiptARM</h1><span>Jadwal Jaseb</span></div></div>
 <div class="info"><div><b id="jam">--.--</b><small id="hari"></small></div><div><b id="belum">0</b><small>belum selesai hari ini</small></div></div>
-<p>Biarkan halaman tetap terbuka supaya pengingat bunyi.</p>
 <button id="bantu" type="button">Cara pakai</button>
 </header>
 
@@ -128,15 +135,10 @@ h2+.box{margin-top:10px}
 <div class="box">
   <label class="field" for="text">Tempel format</label>
   <textarea id="text" placeholder="Tempel format order di sini, DiptARM atau sturgua.id (boleh beberapa sekaligus)"></textarea>
-  <details><summary>Atur tanggal dan pengingat</summary>
+  <details><summary>Atur tanggal mulai</summary>
   <label class="field" for="start">Tanggal mulai (kosongkan kalau mulai hari ini)</label>
   <input type="date" id="start">
-  <div id="opts">
-    <label><input type="checkbox" value="30" checked> 30 menit sebelum</label>
-    <label><input type="checkbox" value="15"> 15 menit sebelum</label>
-    <label><input type="checkbox" value="0"> Pas deadline</label>
-  </div>
-  </details>
+</details>
   <div id="cek" aria-live="polite"></div>
   <button class="primary" id="add">Masukkan ke jadwal</button>
   <p id="msg" role="status"></p>
@@ -145,23 +147,21 @@ h2+.box{margin-top:10px}
 
 </section>
 <section id="copy-tab" hidden>
-<h2>Copy list orderan</h2>
 <div class="box">
-  <p>Tanggal dipilih: <b id="pilih"></b></p>
-  <label class="field" for="tim">Nama</label>
+  <label class="field" for="tim">Nama:</label>
   <input type="text" id="tim" placeholder="ADIPATI">
-  <div class="three"><button data-c="hari">Per hari</button><button data-c="minggu">1 minggu</button><button data-c="semua">Semua</button></div>
-  <p>Hari dan minggu (Senin sampai Minggu) mengikuti tanggal yang dipilih di kalender.</p>
+  <label class="field" for="tgl">Tanggal</label>
+  <input type="date" id="tgl">
+  <label class="field" for="rentang">Mau yang mana?</label>
+  <div class="dd">
+    <button type="button" id="ddb" aria-haspopup="true" aria-expanded="false"></button>
+    <div id="ddl" hidden></div>
+  </div>
+  <select id="rentang" hidden><option value="hari">Tanggal itu saja</option><option value="minggu">1 minggu</option><option value="dua">2 minggu</option><option value="semua">Semua</option></select>
+  <button class="primary" id="copy">Copy list orderan</button>
+  <button id="hapus" type="button">Hapus jadwal</button>
   <p id="cmsg" role="status"></p>
   <textarea id="hasil" readonly hidden aria-label="Hasil copy"></textarea>
-</div>
-<button class="primary" id="copy">Copy list orderan</button>
-
-<h2>Hapus jadwal</h2>
-<div class="box">
-  <div class="three"><button data-h="1">1 minggu</button><button data-h="2">2 minggu</button><button data-h="0">Semua</button></div>
-  <p>1 minggu: minggu dari tanggal yang dipilih. 2 minggu: minggu itu dan minggu sebelumnya.</p>
-  <p id="hmsg" role="status"></p>
 </div>
 </section>
 </main>
@@ -172,7 +172,7 @@ h2+.box{margin-top:10px}
 <small id="tn"></small><h3 id="tj"></h3><p id="ti"></p>
 <button class="primary" id="lanjut"></button><button id="lewati">Lewati</button></div></div>
 <script>
-const KEY='diptarm_jadwal2', OFF=[30,15,0], $=id=>document.getElementById(id);
+const KEY='diptarm_jadwal2', $=id=>document.getElementById(id);
 let data={items:[],jam:{}}, sel, view=new Date(), audio;
 try{data=JSON.parse(localStorage.getItem(KEY))||data}catch(e){}
 data.items.forEach(i=>{
@@ -185,7 +185,6 @@ const iso=d=>{return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+
 sel=iso(new Date());
 // deadline = jam selesai sesi; kalau lewat tengah malam, pindah ke besoknya
 const due=it=>{const d=new Date(it.date+'T'+it.end);if(it.end<=it.time)d.setDate(d.getDate()+1);return d.getTime()};
-const passed=t=>OFF.filter(o=>t-o*60000<=Date.now());
 
 function parse(text){
   const out=[], clean=text.normalize('NFKC').replace(/[*`_]/g,'');
@@ -263,13 +262,13 @@ function susun(mode){
   const map=new Map();
   data.items.forEach(i=>{const k=kunci(i);if(!map.has(k))map.set(k,[]);map.get(k).push(i)});
   const a=new Date(sel+'T00:00');a.setDate(a.getDate()-(a.getDay()+6)%7);
-  const b=new Date(a);b.setDate(b.getDate()+6);
+  const b=new Date(a);b.setDate(b.getDate()+6);if(mode==='dua')a.setDate(a.getDate()-7);
   const tgl={};
   map.forEach(g=>{
     const f=g[0];let start=f.start;
     if(!start){const d=new Date(f.date+'T00:00');d.setDate(d.getDate()-(f.day-1));start=iso(d)}
     const done=g.every(i=>i.done);
-    if(mode==='hari'&&start!==sel||mode==='minggu'&&(start<iso(a)||start>iso(b)))return;
+    if(mode==='hari'&&start!==sel||(mode==='minggu'||mode==='dua')&&(start<iso(a)||start>iso(b)))return;
     const ns=f.ns||new Set(g.map(i=>i.sesi)).size;
     const jml=f.jml??f.info.split(', ')[0];
     (tgl[start]=tgl[start]||[]).push('- '+(f.toko?'🐱 ':'')+(done?'~':'')+[f.name,jml].filter(Boolean).join(' ')+(ns>1?' × '+ns+'s':'')+(f.days>1?' × '+f.days+'d':'')+(f.ket?' ( '+f.ket+' )':'')+(done?'~':''));
@@ -279,39 +278,41 @@ function susun(mode){
   const judul='LIST ORDERAN '+($('tim').value.trim()||'ADIPATI').toUpperCase();
   return '*'+judul+'*\n\n'+keys.map(k=>new Date(k+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'\n'+tgl[k].join('\n')).join('\n\n')+'\n\nNote: jika sudah selesai bisa di ~coret~';
 }
-async function salin(mode){
-  const t=susun(mode), h=$('hasil');
+$('copy').onclick=async()=>{
+  const t=susun($('rentang').value), h=$('hasil');
   h.hidden=!t;h.value=t;
-  if(!t){$('cmsg').textContent='Tidak ada order untuk pilihan ini.';return false}
+  if(!t){$('cmsg').textContent='Tidak ada order untuk pilihan ini.';return}
   let ok=true;
   try{await navigator.clipboard.writeText(t)}catch(e){h.select();ok=document.execCommand('copy')}
   $('cmsg').textContent=ok?'Tersalin, tinggal tempel di WhatsApp.':'Gagal menyalin. Tekan lama teks di bawah lalu salin.';
-  return ok;
-}
-document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>salin(b.dataset.c));
-$('copy').onclick=async()=>{
-  const ok=await salin('hari');
-  $('copy').textContent=ok?'Tersalin ✓':'Tidak tersalin, cek bagian Copy di bawah';
-  setTimeout(()=>$('copy').textContent='Copy list orderan',2500);
 };
-// hapus per minggu (Senin sampai Minggu) atau semua
-document.querySelectorAll('[data-h]').forEach(b=>{
-  const asli=b.textContent;let ids=null;
-  b.onclick=()=>{
-    const n=+b.dataset.h, a=new Date(sel+'T00:00');a.setDate(a.getDate()-(a.getDay()+6)%7);
-    const z=new Date(a);z.setDate(z.getDate()+6);a.setDate(a.getDate()-7*Math.max(n-1,0));
-    if(!ids){
-      const kena=data.items.filter(i=>!n||i.date>=iso(a)&&i.date<=iso(z));
-      if(!kena.length){$('hmsg').textContent='Tidak ada jadwal untuk dihapus.';return}
-      ids=new Set(kena.map(i=>i.id));b.textContent='Yakin? Tekan lagi';
-      const f=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'short'});
-      $('hmsg').textContent=kena.length+' jadwal akan dihapus'+(n?' ('+f(a)+' sampai '+f(z)+').':' (semua tanggal).');
-      setTimeout(()=>{ids=null;b.textContent=asli;$('hmsg').textContent=''},5000);
-      return;
-    }
-    data.items=data.items.filter(i=>!ids.has(i.id));ids=null;b.textContent=asli;$('hmsg').textContent='Sudah dihapus.';save();render();
-  };
-});
+let akan=null, batal;
+function reset(){akan=null;clearTimeout(batal);$('hapus').textContent='Hapus jadwal';$('cmsg').textContent=''}
+$('hapus').onclick=()=>{
+  if(akan){data.items=data.items.filter(i=>!akan.has(i.id));reset();$('cmsg').textContent='Sudah dihapus.';save();render();return}
+  const m=$('rentang').value, a=new Date(sel+'T00:00');a.setDate(a.getDate()-(a.getDay()+6)%7);
+  const z=new Date(a);z.setDate(z.getDate()+6);if(m==='dua')a.setDate(a.getDate()-7);
+  const kena=data.items.filter(i=>m==='semua'||(m==='hari'?i.date===sel:i.date>=iso(a)&&i.date<=iso(z)));
+  if(!kena.length){$('cmsg').textContent='Tidak ada jadwal untuk dihapus.';return}
+  akan=new Set(kena.map(i=>i.id));$('hapus').textContent='Yakin? Tekan lagi';
+  $('cmsg').textContent=kena.length+' jadwal akan dihapus.';batal=setTimeout(reset,5000);
+};
+$('rentang').onchange=reset;
+// dropdown custom, nilainya tetap disimpan di #rentang
+function buka(y){$('ddl').hidden=!y;$('ddb').setAttribute('aria-expanded',y)}
+function pilihan(){
+  const sl=$('rentang');$('ddb').textContent=sl.options[sl.selectedIndex].text;
+  $('ddl').replaceChildren(...[...sl.options].map(o=>{
+    const b=el('button',o.text,o.value===sl.value?'on':'');b.type='button';
+    b.onclick=()=>{sl.value=o.value;reset();pilihan();buka(false);$('ddb').focus()};
+    return b;
+  }));
+}
+$('ddb').onclick=()=>buka($('ddl').hidden);
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))buka(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')buka(false)});
+pilihan();
+$('tgl').onchange=()=>{if(!$('tgl').value)return;reset();sel=$('tgl').value;view=new Date(sel+'T00:00');render()};
 try{$('tim').value=localStorage.getItem(KEY+'_tim')||''}catch(e){}
 $('tim').oninput=()=>{try{localStorage.setItem(KEY+'_tim',$('tim').value)}catch(e){}};
 
@@ -326,17 +327,11 @@ function cek(){
 }
 $('text').oninput=cek;$('start').onchange=cek;
 $('add').onclick=()=>{
-  startAudio();
   const found=parse($('text').value);
   if(!found.length){$('msg').textContent='Belum terbaca. Pastikan ada baris Nama List.';return}
-  const remind=[...document.querySelectorAll('#opts input:checked')].map(i=>+i.value);
-  found.forEach(f=>{
-    const it={...f,id:Date.now()+Math.random(),remind,done:false};
-    it.fired=passed(due(it));data.items.push(it);
-  });
+  found.forEach(f=>data.items.push({...f,id:Date.now()+Math.random(),done:false}));
   $('text').value='';$('start').value='';cek();$('msg').textContent=found.length+' jadwal masuk.';
   sel=found[0].date;view=new Date(sel+'T00:00');
-  if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();
   save();render();tab('jadwal');
 };
 $('prev').onclick=()=>{view.setMonth(view.getMonth()-1,1);render()};
@@ -350,14 +345,14 @@ const gifs=[...LINK_GIF];
   coba('../foto/',()=>coba('foto/'));
 });
 const UCAPAN=[
-  ['Cieee beres!','Gacor, rebahan dulu gih.'],
-  ['Mantap jiwa!','List hari ini udah ludes. self reward?'],
-  ['Kelar juga','Jari aman? Istirahat bentar ya.'],
+  ['Cieee beres semua!','Gacor banget, rebahan dulu gih.'],
+  ['Mantap jiwa!','List hari ini udah ludes. Jajan yuk?'],
+  ['Kelar juga, bestie!','Jari aman? Istirahat bentar ya.'],
   ['Yeay, tamat!','Nggak ada utang sebar lagi buat tanggal ini.'],
-  ['Sat set sat set!','Cepet banget, gajiannya yang lama.'],
-  ['Auto tenang~','Semua udah dicentang. Good job!'],
-  ['Gacor dah','Order beres, waktunya turu.'],
-  ['Sippppp!','Jaseb hari itu udah disikat habis.']
+  ['Sat set sat set!','Cepet banget, gajian makin deket nih.'],
+  ['Auto tenang~','Semua udah dicentang. Good job, tim!'],
+  ['Kamu keren, serius','Order beres, waktunya healing tipis-tipis.'],
+  ['Slayyy!','Jaseb hari itu udah disikat habis.']
 ];
 const TEMA=['biru','oren','ungu','hijau'];
 let lama={};
@@ -375,11 +370,9 @@ function selamat(){
 $('tutup').onclick=()=>{$('pesta').hidden=true};
 const TUR=[
   ['tambah','Tempel format order','Di tab Tambah, tempel format order (boleh beberapa sekaligus). Cek hasil bacanya, lalu tekan Masukkan ke jadwal.'],
-  ['tambah','Tanggal mulai','Otomatis mulai hari ini, atau besok kalau formatnya tertulis besok. Untuk tanggal lain, buka Atur tanggal dan pengingat.'],
+  ['tambah','Tanggal mulai','Otomatis mulai hari ini, atau besok kalau formatnya tertulis besok. Untuk tanggal lain, buka Atur tanggal mulai.'],
   ['jadwal','Kerjakan dan centang','Pilih tanggal di kalender, lalu centang yang sudah dikerjakan. Tombol ✎ untuk ubah keterangan, × untuk hapus.'],
-  ['copy','Copy list orderan','Salin per hari, 1 minggu, atau semua, lalu tempel di WhatsApp. Order yang sudah selesai otomatis dicoret.'],
-  ['copy','Hapus jadwal','Bisa hapus 1 minggu, 2 minggu, atau semua. Tekan dua kali untuk memastikan.'],
-  ['jadwal','Biar pengingat bunyi','Biarkan halaman tetap terbuka dan izinkan notifikasi kalau diminta.']
+  ['copy','Copy atau hapus','Pilih tanggal dan rentangnya, lalu tekan Copy list orderan atau Hapus jadwal. Hapus perlu ditekan dua kali.']
 ];
 let langkah=0;
 function tur(n){
@@ -412,7 +405,7 @@ function calendar(){
 function render(){
   calendar();
   const date=sel;
-  $('pilih').textContent=new Date(date+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  $('tgl').value=date;
   const list=data.items.filter(i=>i.date===date).sort((a,b)=>!!a.nodl-!!b.nodl||due(a)-due(b)||a.time.localeCompare(b.time)||a.sesi-b.sesi);
   $('count').textContent=new Date(date+'T00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
   $('list').replaceChildren();
@@ -425,7 +418,7 @@ function render(){
     const m=Math.ceil((due(it)-Date.now())/60000);
     const row=el('div',null,'row '+(it.done?'done':m<=0?'late':m<=30?'soon':''));
     const c=el('input');c.type='checkbox';c.checked=it.done;c.setAttribute('aria-label','Selesai: '+it.name+' '+k);
-    c.onchange=()=>{it.done=c.checked;if(!it.done)it.fired=passed(due(it));save();render();if(it.done&&data.items.filter(x=>x.date===it.date).every(x=>x.done))selamat()};
+    c.onchange=()=>{it.done=c.checked;save();render();if(it.done&&data.items.filter(x=>x.date===it.date).every(x=>x.done))selamat()};
     const info=el('span');
     info.append(el('b',it.name+(it.sesi?', Sesi '+it.sesi:'')+(it.days>1?', Day '+it.day+'/'+it.days:'')),el('small',[it.info,it.toko&&'sturgua.id'].filter(Boolean).join(', ')),el('small',it.done?'Selesai':m<=0?'Sudah lewat':m<60?m+' menit lagi':Math.floor(m/60)+' jam '+m%60+' menit lagi','tag'));
     const del=el('button','×');del.setAttribute('aria-label','Hapus '+it.name);
@@ -441,48 +434,15 @@ function progress(list,date){
   if(!list.length)return;
   const n=list.filter(i=>i.done).length;
   const bar=el('div',null,'bar'), fill=el('i');fill.style.width=n/list.length*100+'%';bar.append(fill);
-  const acts=el('div',null,'acts');
-  const tombol=(teks,cls,aksi)=>{
-    const b=el('button',teks,cls);
-    b.onclick=()=>{if(b.textContent===teks){b.textContent='Tekan lagi untuk yakin';return}aksi();save();render()};
-    acts.append(b);
-  };
-  tombol(date===iso(new Date())?'Hapus jadwal hari ini':'Hapus jadwal tanggal ini','danger',()=>{data.items=data.items.filter(i=>i.date!==date)});
-  $('progress').append(el('p',n+' dari '+list.length+' selesai'),bar,acts);
-}
-function startAudio(){
-  try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}
-}
-function beep(){
-  if(!audio)return;
-  [0,.3,.6].forEach(t=>{
-    const o=audio.createOscillator(), g=audio.createGain();
-    o.frequency.value=880;g.gain.value=.2;o.connect(g).connect(audio.destination);
-    o.start(audio.currentTime+t);o.stop(audio.currentTime+t+.2);
-  });
-}
-function notify(msg){
-  const a=el('div',null,'alert'), b=el('button','Tutup');
-  b.onclick=()=>a.remove();a.append(el('span',msg),b);$('alerts').append(a);
-  beep();
-  try{if(Notification.permission==='granted')new Notification('Reminder DiptARM',{body:msg})}catch(e){}
+  $('progress').append(el('p',n+' dari '+list.length+' selesai'),bar);
 }
 function tick(){
   const now=new Date(), h=iso(now);
   $('jam').textContent=String(now.getHours()).padStart(2,'0')+'.'+String(now.getMinutes()).padStart(2,'0');
   $('hari').textContent=now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short'});
   $('belum').textContent=data.items.filter(i=>i.date===h&&!i.done).length;
-  data.items.forEach(it=>{
-    if(it.done)return;
-    const hit=OFF.filter(o=>!it.fired.includes(o)&&Date.now()>=due(it)-o*60000);
-    if(!hit.length)return;
-    it.fired.push(...hit);
-    const want=hit.filter(r=>it.remind.includes(r)), o=Math.min(...want);
-    if(want.length)notify(it.name+(it.sesi?' sesi '+it.sesi:'')+': '+(o?o+' menit lagi':'sudah waktunya'));
-    save();
-  });
+
 }
-document.addEventListener('click',startAudio);
 tick();
 setInterval(tick,1000);
 setInterval(render,20000);
