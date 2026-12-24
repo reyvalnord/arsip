@@ -109,6 +109,9 @@ h2+.box{margin-top:10px}
 #ddl[hidden]{display:none}
 #ddl button{display:block;width:100%;min-height:42px;text-align:left;padding:8px 12px;border:0}
 #ddl button:hover{background:var(--soft)}#ddl button.on{background:var(--blue);color:#fff}
+.pilah{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:13px;gap:6px;margin-top:4px}
+.pilah label{margin:0;justify-content:center;min-height:44px;border:2px solid var(--blue);border-radius:12px;font-weight:600;cursor:pointer}
+.pilah label:has(:checked){background:var(--blue);color:#fff}
 </style>
 </head>
 <body>
@@ -158,6 +161,8 @@ h2+.box{margin-top:10px}
     <div id="ddl" hidden></div>
   </div>
   <select id="rentang" hidden><option value="hari">Tanggal itu saja</option><option value="minggu">1 minggu</option><option value="dua">2 minggu</option><option value="semua">Semua</option></select>
+  <div class="field">Pilih yang mana?</div>
+  <div class="pilah"><label><input type="radio" name="st" value="semua" checked>Semua</label><label><input type="radio" name="st" id="beres" value="selesai">Sudah selesai</label><label><input type="radio" name="st" id="belum-st" value="belum">Belum selesai</label></div>
   <button class="primary" id="copy">Copy list orderan</button>
   <button id="hapus" type="button">Hapus jadwal</button>
   <p id="cmsg" role="status"></p>
@@ -268,6 +273,7 @@ function susun(mode){
     const f=g[0];let start=f.start;
     if(!start){const d=new Date(f.date+'T00:00');d.setDate(d.getDate()-(f.day-1));start=iso(d)}
     const done=g.every(i=>i.done);
+    if($('beres').checked&&!done||$('belum-st').checked&&done)return;
     if(mode==='hari'&&start!==sel||(mode==='minggu'||mode==='dua')&&(start<iso(a)||start>iso(b)))return;
     const ns=f.ns||new Set(g.map(i=>i.sesi)).size;
     const jml=f.jml??f.info.split(', ')[0];
@@ -281,7 +287,7 @@ function susun(mode){
 $('copy').onclick=async()=>{
   const t=susun($('rentang').value), h=$('hasil');
   h.hidden=!t;h.value=t;
-  if(!t){$('cmsg').textContent='Tidak ada order untuk pilihan ini.';return}
+  if(!t){$('cmsg').textContent='Tidak ada list untuk pilihan ini.';return}
   let ok=true;
   try{await navigator.clipboard.writeText(t)}catch(e){h.select();ok=document.execCommand('copy')}
   $('cmsg').textContent=ok?'Tersalin, tinggal tempel di WhatsApp.':'Gagal menyalin. Tekan lama teks di bawah lalu salin.';
@@ -292,12 +298,19 @@ $('hapus').onclick=()=>{
   if(akan){data.items=data.items.filter(i=>!akan.has(i.id));reset();$('cmsg').textContent='Sudah dihapus.';save();render();return}
   const m=$('rentang').value, a=new Date(sel+'T00:00');a.setDate(a.getDate()-(a.getDay()+6)%7);
   const z=new Date(a);z.setDate(z.getDate()+6);if(m==='dua')a.setDate(a.getDate()-7);
-  const kena=data.items.filter(i=>m==='semua'||(m==='hari'?i.date===sel:i.date>=iso(a)&&i.date<=iso(z)));
+  // "sudah selesai": hanya order yang semua sesi dan harinya dicentang, sama seperti isi copy
+  const utuh=i=>data.items.filter(x=>kunci(x)===kunci(i));
+  const mulai=i=>{if(i.start)return i.start;const d=new Date(i.date+'T00:00');d.setDate(d.getDate()-(i.day-1));return iso(d)};
+  const perOrder=$('beres').checked||$('belum-st').checked;
+  const kena=data.items.filter(perOrder
+    ?i=>utuh(i).every(x=>x.done)===$('beres').checked&&(m==='semua'||(m==='hari'?mulai(i)===sel:mulai(i)>=iso(a)&&mulai(i)<=iso(z)))
+    :i=>m==='semua'||(m==='hari'?i.date===sel:i.date>=iso(a)&&i.date<=iso(z)));
   if(!kena.length){$('cmsg').textContent='Tidak ada jadwal untuk dihapus.';return}
   akan=new Set(kena.map(i=>i.id));$('hapus').textContent='Yakin? Tekan lagi';
   $('cmsg').textContent=kena.length+' jadwal akan dihapus.';batal=setTimeout(reset,5000);
 };
 $('rentang').onchange=reset;
+document.querySelectorAll('[name=st]').forEach(r=>r.onchange=()=>{reset();$('hasil').hidden=true});
 // dropdown custom, nilainya tetap disimpan di #rentang
 function buka(y){$('ddl').hidden=!y;$('ddb').setAttribute('aria-expanded',y)}
 function pilihan(){
@@ -345,14 +358,26 @@ const gifs=[...LINK_GIF];
   coba('../foto/',()=>coba('foto/'));
 });
 const UCAPAN=[
-  ['Cieee kelar!','Gacor, rebahan dulu gih.'],
-  ['Mantap!','List hari ini udah kelar. Jangan Lupa self reward.'],
-  ['Kelar juga!','Jari aman? Istirahat bentar ya.'],
-  ['Yeay, tamat!','Nggak ada utang sebar lagi buat tanggal ini.'],
-  ['Sat set sat set!','Cepet banget, gajiannya aja yang lama.'],
-  ['Auto tenang~','Semua udah dicentang. Good job!'],
-  ['Gacor dah','Order beres, waktunya turu.'],
-  ['Slayyy!','Jaseb hari itu udah disikat habis.']
+  ['Wih, gacor!','Udah selesai semua. Jangan lupa self reward.'],
+  ['Kelar juga!','Saatnya istirahat sebentar.'],
+  ['Mantap, tuntas!','Nggak ada yang ketinggalan.'],
+  ['Beres semua!','Jajan yang enak, kamu pantas.'],
+  ['Keren banget!','Kerja rapi, hati tenang.'],
+  ['Selesai!','Minum dulu, jarinya capek tuh.'],
+  ['Nah, gitu dong!','Satu tanggal aman, gajian makin kebayang.'],
+  ['Sat set, beres!','Boleh rebahan tanpa rasa bersalah.'],
+  ['Good job!','Hari ini kamu produktif.'],
+  ['Lunas semua list!','Sekarang waktunya santai.'],
+  ['Wah, cepet juga!','Pertahankan ritmenya.'],
+  ['Tamat!','Tutup laptop, buka camilan.'],
+  ['Aman terkendali!','Semua order sudah dicentang.'],
+  ['Hebat!','Capeknya kebayar nanti pas gajian.'],
+  ['Yes, rampung!','Jangan lupa makan, ya.'],
+  ['Gas terus!','Yang ini beres, kamu bisa lega.'],
+  ['Auto lega!','Kerjaan tanggal ini sudah bersih.'],
+  ['Top!','Kasih hadiah kecil buat diri sendiri.'],
+  ['Sip, selesai!','Tidur nyenyak malam ini.'],
+  ['Luar biasa!','Konsisten begini enak banget.']
 ];
 const TEMA=['biru','oren','ungu','hijau'];
 let lama={};
