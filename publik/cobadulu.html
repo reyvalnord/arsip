@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="../foto/log.png">
-<title>Christmas Card — DiptARM</title>
+<title>Christmas Card DiptARM</title>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--blue:#0b2a6f;--gold:#d4af37}*{box-sizing:border-box}
@@ -81,6 +81,18 @@ footer{grid-column:1/-1;text-align:center;color:#f5d98a;margin-top:24px;font-siz
 .kolom #hitung{margin:0;font-size:11px}
 .pil{margin-top:4px}.pil button{flex:1}
 @media(max-width:340px){.nama{grid-template-columns:1fr;gap:0}}
+/* polesan */
+h1{background:linear-gradient(180deg,#fff 35%,#f5d26a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 3px 10px #0008)}
+header h1::after{-webkit-text-fill-color:var(--gold)}
+.box{border:2px solid var(--gold);outline:0;padding-top:26px;overflow:hidden;background:repeating-linear-gradient(-45deg,#b3202a 0 10px,#fff 10px 20px) top/100% 8px no-repeat,#fffaf2}
+canvas{border:4px solid #fff;outline:2px solid var(--gold)}
+.kolom textarea{min-height:150px}
+.pilih{transition:background .2s,transform .2s}
+button{transition:filter .2s,transform .15s,box-shadow .2s}
+@media(hover:hover){
+  button:hover{filter:brightness(1.1);box-shadow:0 6px 16px #3d0a0e40}
+  .pilih:hover{background:#fbe8c4;transform:translateY(-2px)}
+}
 </style></head><body><main>
 <header><div class="lampu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1>Merry Wishes</h1><p>A little Christmas surprise, by DiptARM</p><button type="button" id="bantu">How to use</button></header>
 <div class="box pratinjau"><canvas id="c" width="1600" height="1600" aria-label="Card preview"></canvas><small>Tap the card to add a photo, then drag to adjust it.</small></div>
@@ -89,8 +101,8 @@ footer{grid-column:1/-1;text-align:center;color:#f5d98a;margin-top:24px;font-siz
 <label for="zoom">Zoom</label><input type="range" id="zoom" min="1" max="3" step="0.01" value="1">
 <div class="nama"><div class="kolom"><label for="from">From</label><input id="from" maxlength="24" placeholder="Your name"></div>
 <div class="kolom"><label for="to">To</label><input id="to" maxlength="24" placeholder="Their name"></div></div>
-<div class="kolom"><label for="msg">Message</label><textarea id="msg" rows="4" maxlength="260" placeholder="Write your Christmas wishes..."></textarea>
-<small id="hitung">0 / 260</small></div>
+<div class="kolom"><label for="msg">Message</label><textarea id="msg" rows="6" maxlength="400" placeholder="Write your Christmas wishes..."></textarea>
+<small id="hitung">0 / 400</small></div>
 <div class="pil"><button type="button" data-p="0">Warm</button><button type="button" data-p="1">Best friend</button><button type="button" data-p="2">My love</button></div>
 <button class="utama" id="unduh">Copy &amp; download</button>
 <button class="wa" id="wa">Send to WhatsApp</button>
@@ -158,9 +170,15 @@ function gambar(){
   const from=$('from').value.trim()||'Your name', to=$('to').value.trim()||'Their name', pesan=$('msg').value.trim()||PESAN[0];
   x.fillStyle='#5c0b12';x.textBaseline='top';x.textAlign='left';x.font='700 26px Poppins,sans-serif';
   x.fillText('From : '+from,500,1020,200);x.fillText('To : '+to,500,1056,200);
+  const isi=pesan.replace(/\n{2,}/g,'\n');
   let u=24,l;
-  do{x.font='600 '+u+'px Poppins,sans-serif';l=baris(pesan,630);u--}while(l.length*(u+1)*1.4>175&&u>15);
-  l.forEach((t,i)=>x.fillText(t,500,1136+i*(u+1)*1.4,630));
+  for(;;){
+    x.font='600 '+u+'px Poppins,sans-serif';
+    l=baris(isi,630);
+    if(l.length*u*1.35<=175||u<=12)break;
+    u--;
+  }
+  l.forEach((t,i)=>x.fillText(t,500,1136+i*u*1.35,630));
   $('cap').textContent=CAPTION.replace('{FROM}',()=>'@'+from.replace(/^@/,'')).replace('{TO}',()=>'@'+to.replace(/^@/,''));
 }
 const minta=()=>{cancelAnimationFrame(tunggu);tunggu=requestAnimationFrame(gambar)};
@@ -220,7 +238,9 @@ $('salin').onclick=async()=>{$('info').textContent=await salinCaption()?'Caption
 // ketuk kartu untuk memilih foto kalau masih kosong
 c.onclick=()=>{if(!foto)$('foto').click()};
 function tandai(){
-  $('hitung').textContent=$('msg').value.length+' / 260';
+  const p=$('msg').value.length;
+  $('hitung').textContent=p+' / 400';
+  $('hitung').style.color=p>360?'#b3202a':'';
   document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',$('msg').value===PESAN[b.dataset.p]));
 }
 $('msg').addEventListener('input',tandai);
