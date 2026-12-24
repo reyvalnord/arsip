@@ -1,1 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../foto/log.png">
+<title>Christmas Card — DiptARM</title>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#0b2a6f;--gold:#d4af37}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:14px/1.5 Poppins,sans-serif;color:var(--blue);background:radial-gradient(circle at 10% 8%,#d4af3740,transparent 40%),radial-gradient(circle at 90% 30%,#1d4ed826,transparent 42%),#f4f7ff}
+main{max-width:520px;margin:auto;padding:16px 14px 50px}
+header{position:relative;text-align:center;color:#fff;padding:22px 16px 16px;border:2px solid var(--gold);border-bottom-width:6px;border-radius:22px;background:linear-gradient(135deg,#07194a,#0b2a6f 55%,#1d4ed8);box-shadow:6px 6px 0 #0b2a6f29}
+h1{margin:0;font:900 30px Poppins,sans-serif;color:#f5d26a}header p{margin:4px 0 10px}
+header button{width:auto;min-height:34px;margin:0;padding:4px 16px;font-size:12px;background:#f5d26a;color:#07194a}
+.box{background:#fff;border:2px solid var(--blue);border-radius:20px;padding:14px;margin-top:16px;box-shadow:6px 6px 0 #0b2a6f29}
+h2{margin:0 0 6px;font:900 18px Poppins,sans-serif;display:flex;gap:10px;align-items:center}
+h2::before{content:"";width:11px;height:11px;background:var(--gold);border:2px solid var(--blue);transform:rotate(45deg)}
+canvas{display:block;width:100%;border-radius:12px;touch-action:none;cursor:grab}
+label{display:block;font-weight:600;margin-top:10px}
+input,textarea{width:100%;padding:11px;border:1.5px solid var(--blue);border-radius:12px;font:inherit;background:#fff;color:inherit}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold)}
+input[type=range]{padding:0;border:0;accent-color:var(--blue)}
+button{width:100%;min-height:46px;margin-top:10px;border:2px solid var(--blue);border-radius:99px;background:#fff;color:var(--blue);font:700 15px Poppins,sans-serif;cursor:pointer}
+.utama{background:var(--blue);color:#fff;border-color:var(--gold)}.wa{background:#0f6b4f;border-color:#0f6b4f;color:#fff}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pil{display:flex;gap:6px}.pil button{min-height:34px;font-size:12px;border-width:1px}
+#cap{max-height:220px;overflow:auto;white-space:pre-wrap;font-size:12px;padding:12px;border:1px dashed #d4af37;border-radius:12px;user-select:none;-webkit-user-select:none}small{display:block;text-align:center;margin-top:6px}
+.layar{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:#07194acc}
+.layar[hidden]{display:none}
+.kartu{width:100%;max-width:340px;padding:22px;text-align:center;background:#fff;border:3px solid var(--gold);border-radius:24px}
+.kartu h3{margin:6px 0;font:900 22px Poppins,sans-serif}
+.salju{position:fixed;top:-12px;width:7px;height:7px;border-radius:50%;background:var(--gold);opacity:.45;pointer-events:none;animation:turun linear infinite}
+@keyframes turun{to{transform:translateY(105vh)}}
+@media(prefers-reduced-motion:reduce){.salju{display:none}}
+/* tema Natal */
+:root{--blue:#7a0f16;--gold:#d4af37}
+body{color:#3d0a0e;background:radial-gradient(circle at 15% 0,#b3202a,transparent 45%),radial-gradient(circle at 90% 100%,#14603f,transparent 50%),linear-gradient(165deg,#4a070d,#6e0f18 50%,#0c2f22);background-attachment:fixed}
+header{background:none;border:0;box-shadow:none;padding:10px 0 0}
+h1{font:700 52px/1.05 'Mountains of Christmas',cursive;color:#fff;text-shadow:0 3px 18px #0007}
+header p{color:#f5d98a;letter-spacing:.4px}
+header h1::after{content:"✦";display:block;font-size:16px;color:var(--gold);margin-top:4px}
+header button{background:transparent;color:#f5d98a;border:1px solid #d4af37aa}
+.box{background:#fffaf2;border:1px solid var(--gold);outline:1px solid #d4af3788;outline-offset:-7px;border-radius:24px;padding:20px 18px;box-shadow:0 18px 40px #0006}
+h2{justify-content:center;font:700 25px 'Mountains of Christmas',cursive;color:var(--blue)}
+h2::before,h2::after{content:"";width:36px;height:1px;background:var(--gold);border:0;transform:none}
+canvas{box-shadow:0 8px 24px #3d0a0e55}
+input,textarea{border:1px solid #d9bd7a;background:#fff}
+button{border:1px solid var(--gold);color:var(--blue)}
+.utama,.duo button{background:linear-gradient(135deg,#8e1620,#b3202a);color:#fff}
+.wa{background:linear-gradient(135deg,#0f4d34,#14704a);border-color:var(--gold)}
+.pil button{background:#f7ead0}
+.layar{background:#2a0408d9}.kartu{background:#fffaf2;box-shadow:0 0 0 6px #d4af3740}
+.kartu h3{font:700 28px 'Mountains of Christmas',cursive;color:var(--blue)}
+.salju{background:#fff;opacity:.6}
+.lampu{display:flex;justify-content:space-between;padding:0 6px;margin-bottom:10px;border-top:2px solid #d4af3766}
+.lampu i{width:10px;height:14px;border-radius:50%;background:#f5d26a;box-shadow:0 0 12px 3px #f5d26a88;animation:kelip 2.4s ease-in-out infinite}
+.lampu i:nth-child(3n+2){background:#ff6b6b;box-shadow:0 0 12px 3px #ff6b6b88;animation-delay:-.8s}
+.lampu i:nth-child(3n){background:#5fd39a;box-shadow:0 0 12px 3px #5fd39a88;animation-delay:-1.6s}
+@keyframes kelip{50%{opacity:.4}}
+.pilih{position:relative;margin:8px 0;padding:18px;text-align:center;border:2px dashed var(--gold);border-radius:16px;background:#fdf1dc;color:var(--blue);cursor:pointer}
+.pilih input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pilih:focus-within{outline:3px solid var(--gold)}
+#hitung{text-align:right;opacity:.7}
+.pil button{transition:background .2s}.pil button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:active{transform:scale(.98)}
+#status{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:4;max-width:480px;margin:auto;padding:12px 16px;border-radius:14px;background:#0f4d34;color:#fff;border:1px solid var(--gold);box-shadow:0 8px 24px #0007}
+#status:empty{display:none}
+@media(prefers-reduced-motion:reduce){.lampu i{animation:none}}
+@media(min-width:860px){
+main{max-width:980px;display:grid;grid-template-columns:1.1fr 1fr;gap:0 20px;align-items:start}
+header{grid-column:1/-1}
+.pratinjau{grid-row:span 2;position:sticky;top:16px}
+}
+.ulang{min-height:36px;font-size:12px;background:transparent}
+footer{grid-column:1/-1;text-align:center;color:#f5d98a;margin-top:24px;font-size:12px}
+.nama{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kolom{margin-top:12px;padding:10px 12px 8px;background:#fff;border:1.5px solid #e3c98c;border-radius:16px;transition:border-color .2s,box-shadow .2s}
+.kolom:focus-within{border-color:#b3202a;box-shadow:0 0 0 4px #b3202a22}
+.kolom label{margin:0;font-size:12px;color:#8e1620}
+.kolom input,.kolom textarea{display:block;padding:4px 0;border:0;border-radius:0;background:transparent;color:#3d0a0e;font-size:16px;outline:0}
+.kolom input:focus-visible,.kolom textarea:focus-visible{outline:0}
+.kolom textarea{min-height:96px;resize:vertical;font-size:14px;line-height:1.6}
+.kolom #hitung{margin:0;font-size:11px}
+.pil{margin-top:4px}.pil button{flex:1}
+@media(max-width:340px){.nama{grid-template-columns:1fr;gap:0}}
+</style></head><body><main>
+<header><div class="lampu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1>Merry Wishes</h1><p>A little Christmas surprise, by DiptARM</p><button type="button" id="bantu">How to use</button></header>
+<div class="box pratinjau"><canvas id="c" width="1600" height="1600" aria-label="Card preview"></canvas><small>Tap the card to add a photo, then drag to adjust it.</small></div>
+<div class="box"><h2>Your card</h2>
+<label class="pilih" for="foto"><span id="pilih">+ Choose your photo</span><input type="file" id="foto" accept="image/*"></label>
+<label for="zoom">Zoom</label><input type="range" id="zoom" min="1" max="3" step="0.01" value="1">
+<div class="nama"><div class="kolom"><label for="from">From</label><input id="from" maxlength="24" placeholder="Your name"></div>
+<div class="kolom"><label for="to">To</label><input id="to" maxlength="24" placeholder="Their name"></div></div>
+<div class="kolom"><label for="msg">Message</label><textarea id="msg" rows="4" maxlength="260" placeholder="Write your Christmas wishes..."></textarea>
+<small id="hitung">0 / 260</small></div>
+<div class="pil"><button type="button" data-p="0">Warm</button><button type="button" data-p="1">Best friend</button><button type="button" data-p="2">My love</button></div>
+<button class="utama" id="unduh">Copy &amp; download</button>
+<button class="wa" id="wa">Send to WhatsApp</button>
+<button type="button" class="ulang" id="ulang">Clear my text</button>
+<small id="status" role="status"></small>
+</div>
+<div class="box"><h2>Caption</h2><div id="cap" aria-label="Caption"></div><button class="utama" id="salin">Copy caption</button><small id="info" role="status"></small></div>
+<footer>Made with love by DiptARM, Christmas 2026</footer>
+</main>
+<div class="layar" id="tur" role="dialog" aria-modal="true" aria-labelledby="tj"><div class="kartu"><small id="tn"></small><h3 id="tj"></h3><p id="ti"></p><button class="utama" id="lanjut"></button><button id="lewati">Skip</button></div></div>
+<script>
+const PESAN=[
+'May this Christmas bring you endless joy, beautiful memories, and gentle moments to cherish throughout the coming year. Wishing you a season filled with warmth, love, laughter, and little surprises. Merry Christmas!',
+'Merry Christmas, bestie! Thank you for being there all year. May the next one bring us more laughter, good fortune, and many more memories together.',
+'Merry Christmas, my love. You are the warmest gift I received this year. May we always find our way home to each other.'];
+const CAPTION=`Hohoho... Knock.. knocks
+ㅤ
+🧣ㅤ" ꯭ *M꯭ɚ꯭rry꯭-C꯭hri꯭st꯭m꯭å꯭ş꯭*  "  ..  ❤︎ㅤ&' Håppy *Nɚw-Yëąr.* 
+ ..  |  *   Tō, Me:  _{FROM}_ ＊.. *Celëbråtioɳ* 25/26  '  𐂗
+ㅤ🎄𐴲ㅤㅤ(ㅤ *D꯭ay꯭-E꯭nd*  𖩞ㅤ)ㅤ Redㅤandㅤ _Green._ 
 
+ <✿>ㅤSɳɔw  Wårmthㅤ𓊝'  *C꯭h꯭r꯭i꯭s꯭t꯭m꯭a꯭s-꯭Y꯭e꯭ar* ㅤ"ㅤ..ㅤ☃️
+ㅤĨV.ㅤ𓊆ㅤ🏷️:ㅤ *Oph.* _Blessed_ ㅤ *Grateful*  "ㅤ..ㅤ❤︎ㅤ𓊇
+    ✶ ✶   Sɔmēthing   *Spɚciaɭ's* ㅤ░ㅤ💌ㅤ░ㅤㅤCard.
+
+ㅤㅤㅤㅤ     ㅤ✿ } :ㅤ𝆹𝅥𝆒 ㅤFōr, Love:  _{TO}_ ㅤ 𝆓
+ㅤ   ..⛄ㅤ𓂋' ㅤ2026,  *Crɚditsy ㅤ꯭D꯭ip꯭t꯭a꯭A꯭r꯭m꯭*  ㅤ𓉳  ೃㅤ
+ㅤ`;
+const $=i=>document.getElementById(i), c=$('c'), x=c.getContext('2d');
+// layar kamera (koordinat 1600px)
+const Q=[[637,435],[1071,452],[1052,781],[617,758]], BX=610, BY=430, BW=470, BH=356;
+const bingkai=new Image(), layer=document.createElement('canvas'), lx=layer.getContext('2d',{willReadFrequently:true});
+layer.width=BW;layer.height=BH;
+let asli, foto, gx=0, gy=0, tunggu;
+function alas(){x.fillStyle='#fff';x.fillRect(0,0,1600,1600);x.drawImage(bingkai,0,0,1600,1600)}
+function layar(){
+  if(!foto||!asli)return;
+  lx.clearRect(0,0,BW,BH);lx.save();lx.translate(-BX,-BY);
+  lx.beginPath();Q.forEach((p,i)=>lx[i?'lineTo':'moveTo'](...p));lx.clip();
+  const s=Math.max(450/foto.width,350/foto.height)*$('zoom').value, w=foto.width*s, h=foto.height*s;
+  const mx=Math.max(0,(w-440)/2), my=Math.max(0,(h-330)/2);
+  gx=Math.max(-mx,Math.min(mx,gx));gy=Math.max(-my,Math.min(my,gy));
+  lx.translate(844,607);lx.rotate(.042);lx.drawImage(foto,gx-w/2,gy-h/2,w,h);lx.restore();
+  // hanya menimpa piksel putih/abu, jadi tulisan merah tetap di depan foto
+  const f=lx.getImageData(0,0,BW,BH), a=f.data, b=asli.data;
+  for(let i=0;i<a.length;i+=4){
+    if(!a[i+3])continue;
+    const r=b[i],g=b[i+1],bl=b[i+2], sat=Math.max(r,g,bl)-Math.min(r,g,bl);
+    const t=Math.max(0,Math.min(1,(60-sat)/30)), L=(r+g+bl)/765;
+    for(let k=0;k<3;k++)a[i+k]=a[i+k]*L*t+b[i+k]*(1-t);
+  }
+  lx.putImageData(f,0,0);x.drawImage(layer,BX,BY);
+}
+function baris(teks,lebar){
+  const out=[];
+  teks.split('\n').forEach(p=>{let l='';p.split(' ').forEach(k=>{
+    const coba=l?l+' '+k:k;
+    if(x.measureText(coba).width>lebar&&l){out.push(l);l=k}else l=coba;
+  });out.push(l)});
+  return out;
+}
+function gambar(){
+  if(!bingkai.complete||!bingkai.width)return;
+  alas();layar();
+  const from=$('from').value.trim()||'Your name', to=$('to').value.trim()||'Their name', pesan=$('msg').value.trim()||PESAN[0];
+  x.fillStyle='#5c0b12';x.textBaseline='top';x.textAlign='left';x.font='700 26px Poppins,sans-serif';
+  x.fillText('From : '+from,500,1020,200);x.fillText('To : '+to,500,1056,200);
+  let u=24,l;
+  do{x.font='600 '+u+'px Poppins,sans-serif';l=baris(pesan,630);u--}while(l.length*(u+1)*1.4>175&&u>15);
+  l.forEach((t,i)=>x.fillText(t,500,1136+i*(u+1)*1.4,630));
+  $('cap').textContent=CAPTION.replace('{FROM}',()=>'@'+from.replace(/^@/,'')).replace('{TO}',()=>'@'+to.replace(/^@/,''));
+}
+const minta=()=>{cancelAnimationFrame(tunggu);tunggu=requestAnimationFrame(gambar)};
+bingkai.onload=()=>{alas();asli=x.getImageData(BX,BY,BW,BH);gambar()};
+bingkai.onerror=()=>kata('Card design could not be loaded. Please refresh the page.');
+bingkai.src='../foto/christmas26.png';
+document.fonts.load('600 30px Poppins').then(minta);document.fonts.load('700 30px Poppins').then(minta);
+['from','to','msg','zoom'].forEach(i=>$(i).oninput=minta);
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{$('msg').value=PESAN[b.dataset.p];minta()});
+$('foto').onchange=()=>{
+  const file=$('foto').files[0];if(!file)return;
+  const im=new Image();im.onload=()=>{foto=im;gx=gy=0;$('pilih').textContent='Change photo';$('zoom').value=1;minta()};
+  im.onerror=()=>{$('status').textContent='This photo could not be opened. Try a JPG or PNG.'};
+  im.src=URL.createObjectURL(file);
+};
+let tarik;
+c.onpointerdown=e=>{tarik=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+c.onpointerup=c.onpointercancel=()=>tarik=null;
+c.onpointermove=e=>{if(!tarik||!foto)return;const k=1600/c.clientWidth;gx+=(e.clientX-tarik[0])*k;gy+=(e.clientY-tarik[1])*k;tarik=[e.clientX,e.clientY];minta()};
+let hapus;
+const kata=t=>{$('status').textContent=t;clearTimeout(hapus);hapus=setTimeout(()=>$('status').textContent='',5000)};
+function siap(){
+  if(!asli){kata('The card is still loading. Please wait a moment.');return false}
+  const kurang=!foto?'foto':!$('from').value.trim()?'from':!$('to').value.trim()?'to':'';
+  if(kurang){kata('Please add your photo, From, and To first.');$(kurang).focus();return false}
+  gambar();return true;
+}
+// dibuat sinkron supaya share tetap dianggap hasil ketukan tombol
+function berkasKartu(){
+  const bin=atob(c.toDataURL('image/jpeg',.92).split(',')[1]);
+  return new File([Uint8Array.from(bin,h=>h.charCodeAt(0))],'christmas-card.jpg',{type:'image/jpeg'});
+}
+function simpan(f){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}
+async function salinCaption(){
+  const t=$('cap').textContent;
+  try{await navigator.clipboard.writeText(t);return true}catch(e){
+    const a=document.createElement('textarea');a.value=t;a.readOnly=true;document.body.append(a);a.select();
+    const ok=document.execCommand('copy');a.remove();return ok;
+  }
+}
+$('unduh').onclick=async()=>{
+  if(!siap())return;
+  const salin=salinCaption();simpan(berkasKartu());
+  kata(await salin?'Card downloaded and caption copied.':'Card downloaded, but the caption could not be copied.');
+};
+$('wa').onclick=async()=>{
+  if(!siap())return;
+  const f=berkasKartu(), teks=$('cap').textContent;salinCaption();
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f],text:teks});kata('If the caption is missing, paste it: it has been copied.');return}
+    catch(e){if(e.name==='AbortError')return}
+  }
+  simpan(f);window.open('https://wa.me/?text='+encodeURIComponent(teks),'_blank');
+  kata('Card downloaded. Attach it in the WhatsApp chat.');
+};
+$('salin').onclick=async()=>{$('info').textContent=await salinCaption()?'Caption copied.':'Copy failed. Please try another browser.'};
+// ketuk kartu untuk memilih foto kalau masih kosong
+c.onclick=()=>{if(!foto)$('foto').click()};
+function tandai(){
+  $('hitung').textContent=$('msg').value.length+' / 260';
+  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',$('msg').value===PESAN[b.dataset.p]));
+}
+$('msg').addEventListener('input',tandai);
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',tandai));
+tandai();
+// isian disimpan supaya tidak hilang saat halaman dimuat ulang
+const ISI=['from','to','msg'];
+try{const d=JSON.parse(localStorage.getItem('kartu')||'{}');ISI.forEach(i=>$(i).value=d[i]||'')}catch(e){}
+function ingat(){try{localStorage.setItem('kartu',JSON.stringify(Object.fromEntries(ISI.map(i=>[i,$(i).value]))))}catch(e){}}
+ISI.forEach(i=>$(i).addEventListener('input',ingat));
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',ingat));
+$('ulang').onclick=()=>{ISI.forEach(i=>$(i).value='');ingat();tandai();minta()};
+tandai();minta();
+const TUR=[
+  ['Add your photo','Choose a photo, then drag or zoom it until it sits nicely on the camera screen.'],
+  ['Write your wishes','Fill in From, To, and your message, or tap one of the ready-made messages.'],
+  ['Share it','Tap Copy & download to save the card and copy the caption, or send both to WhatsApp.']];
+let n=0;
+function tur(i){
+  n=i;$('tur').hidden=!TUR[i];if(!TUR[i])return;
+  $('tn').textContent='Step '+(i+1)+' of '+TUR.length;$('tj').textContent=TUR[i][0];$('ti').textContent=TUR[i][1];
+  $('lanjut').textContent=i===TUR.length-1?'Start creating':'Next';$('lanjut').focus();
+}
+$('lanjut').onclick=()=>tur(n+1);$('lewati').onclick=()=>tur(TUR.length);$('bantu').onclick=()=>tur(0);tur(0);
+for(let i=0;i<18;i++){const f=document.createElement('div');f.className='salju';f.style.cssText='left:'+Math.random()*100+'%;animation-duration:'+(9+Math.random()*9)+'s;animation-delay:-'+Math.random()*12+'s';document.body.append(f)}
+</script></body></html>
