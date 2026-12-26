@@ -80,13 +80,16 @@ h1{background:linear-gradient(100deg,#fff 40%,var(--gold2) 50%,#fff 60%) 0 0/250
 .total span:last-child{white-space:nowrap}.total .bayar{font-weight:600}
 .duo{display:flex;gap:10px}.duo .act{flex:1;font-weight:800;line-height:1.6}
 /* logo memanjang */
-header .logo{flex:0 0 clamp(92px,26vw,136px);height:auto}
+header.box{flex-direction:column;text-align:center;gap:10px;padding:22px 18px 18px}
+header .logo{flex:none;width:clamp(120px,36vw,160px);height:auto}
+header h1{font-size:1.7rem}header .pill{margin-top:8px}
+#clock{margin-top:12px;padding-top:10px;border-top:1px dashed #f5d26a80;font-size:12px}
 header .logo img{position:static;display:block;width:100%;height:auto}
 </style>
 </head>
 <body>
 <main>
-<header class="box"><div class="logo"><img id="logo" src="../foto/lo.png" alt="Logo DiptARM"></div><div><h1>DiptARM Jastip</h1><span class="pill"><i></i>Open 25 jam setiap hari</span><small id="clock"></small></div></header>
+<header class="box"><div><h1>DiptARM Jastip</h1><span ><small id="clock"></small></div></header>
 <nav role="tablist"><button role="tab" aria-selected="true" data-tab="snk">SnK</button><button role="tab" aria-selected="false" data-tab="rek">Rekber</button><button role="tab" aria-selected="false" data-tab="fmt">Format</button></nav>
 <section id="snk" class="box view"><h2>Syarat dan ketentuan</h2><p class="sub">Baca dulu sebelum menitipkan item.</p><ol id="rules"><li style="--i:0"><span>Wajib follow channel (CH).</span></li><li style="--i:1"><span>Kalau mau tanya-tanya, bisa chat nomor yang tertera.</span></li><li style="--i:2"><span>Kalau item terjual di luar jastip DiptARM, wajib berkabar.</span></li><li style="--i:3"><span>Untuk menghindari buyer kabur, wajib menggunakan rekber DiptARM.</span></li><li style="--i:4"><span>Hanya menerima semua hal yang bersangkutan dengan Rp.</span></li><li style="--i:5"><span>Hanya menerima item yang halal.</span></li><li style="--i:6"><span>Wajib rechat kalau item sudah laku.</span></li><li style="--i:7"><span>Keterangan item harus jujur, termasuk minus atau kekurangannya.</span></li><li style="--i:8"><span>Dilarang menitipkan barang atau akun hasil curian dan penipuan.</span></li></ol>
 <a class="act" href="https://wa.me/6285111321658" target="_blank" rel="noopener">Chat penitipan jastip</a></section>
@@ -97,7 +100,8 @@ header .logo img{position:static;display:block;width:100%;height:auto}
 <div class="total"><div><span>Harga LPM</span><span>Rp15.000</span></div><div><span>Fee rekber (10% x Rp15.000)</span><span>Rp1.500</span></div><div class="bayar"><span>Buyer transfer</span><span>Rp16.500</span></div></div>
 <ol id="alur"><li><span>Buyer dan seller sepakat harga LPM Rp15.000.</span></li><li><span>Buyer transfer Rp16.500 ke rekening DiptARM (harga Rp15.000 + fee Rp1.500).</span></li><li><span>DiptARM cek uangnya sudah masuk, lalu kasih tahu seller.</span></li><li><span>Seller kasih LPM ke buyer.</span></li><li><span>Buyer konfirmasi LPM sudah diterima dan sesuai.</span></li><li><span>DiptARM transfer Rp15.000 ke rekening seller.</span></li></ol>
 <p class="fee"><b>Penting:</b> seller jangan kasih item sebelum DiptARM bilang uang sudah masuk. Buyer jangan konfirmasi sebelum item benar-benar diterima.</p></section>
-<section id="fmt" class="box view" hidden><h2>Format detail item</h2><p class="sub">Tekan Chat own, format otomatis ikut. Tinggal isi lalu kirim.</p><pre id="item">*𝗗𝗘𝗧𝗔𝗜𝗟 𝗜𝗧𝗘𝗠 𝗝𝗔𝗦𝗧𝗜𝗣 𝗯𝘆. 𝗗𝗶𝗽𝘁𝗔𝗥𝗠*
+<section id="fmt" class="box view" hidden><h2>Format detail item</h2><p class="sub">Tekan Chat own, format otomatis ikut. Tinggal isi lalu kirim.</p><pre id="item">‎            
+*🚸 𝅄 𝗗𝗘𝗧𝗔𝗜𝗟 𝗜𝗧𝗘𝗠 𝗝𝗔𝗦𝗧𝗜𝗣 𝗯𝘆. 𝗗𝗶𝗽𝘁𝗔𝗥𝗠*
  ━━━━━━━━━━━━━━  *Desember 2026*
  ▏ Tanggal : 
  ▏ Jenis Item : 
@@ -110,7 +114,8 @@ header .logo img{position:static;display:block;width:100%;height:auto}
 *Note*
 - Hanya menerima item yang halal halal
 - Wajib rechat kalo udah laku
-- Semua proses dilakukan secara aman</pre><div class="duo"><button class="act" id="copy">Salin format</button><a class="act" id="own" href="https://wa.me/6285111321658" target="_blank" rel="noopener">Chat own</a></div></section>
+- Semua proses dilakukan secara aman
+       ‎</pre><div class="duo"><button class="act" id="copy">Salin format</button><a class="act" id="own" href="https://wa.me/6285111321658" target="_blank" rel="noopener">Chat own</a></div></section>
 <p style="text-align:center;font-size:13px"><a href="https://diptarm.netlify.app/peringatanuntukplagiat" target="_blank" rel="noopener">Peringatan untuk plagiat</a><br>© DiptARM Store</p>
 </main>
 <div id="toast" role="status"></div>
@@ -120,15 +125,11 @@ let t;function say(m){$('toast').textContent=m;clearTimeout(t);t=setTimeout(()=>
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>document.querySelectorAll('[data-tab]').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.tab).hidden=x!==b}));
 async function copy(text,msg){let ok=true;try{await navigator.clipboard.writeText(text)}catch(e){const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}say(ok?msg:'Gagal menyalin, tekan lama teksnya')}
 const template=$('item').textContent;
-function isiTanggal(){const d=new Date();$('item').textContent=template.replace('Desember 2026',d.toLocaleDateString('id-ID',{month:'long',year:'numeric'})).replace('Tanggal : ','Tanggal : '+d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}))}
-isiTanggal();
-$('own').onclick=()=>{isiTanggal();$('own').href='https://wa.me/6285111321658?text='+encodeURIComponent($('item').textContent)};
-$('copy').onclick=()=>copy($('item').textContent,'Format tersalin');
-const clock=()=>$('clock').textContent=new Date().toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});clock();setInterval(clock,15000);
+function isiTanggal(){const d=new Date();return template.replace('Desember 2026',d.toLocaleDateString('id-ID',{month:'long',year:'numeric'})).replace('Tanggal : ','Tanggal : '+d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}
+$('own').onclick=()=>{$('own').href='https://wa.me/6285111321658?text='+encodeURIComponent(isiTanggal())};
+$('copy').onclick=()=>copy(isiTanggal(),'Format tersalin');
+const clock=()=>($('item').textContent=isiTanggal(),$('clock').textContent=new Date().toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}));clock();setInterval(clock,15000);
 document.querySelectorAll('.act').forEach(b=>b.addEventListener('pointerdown',e=>{const r=b.getBoundingClientRect(),c=document.createElement('span');c.className='rip';c.style.left=e.clientX-r.left+'px';c.style.top=e.clientY-r.top+'px';b.append(c);setTimeout(()=>c.remove(),600)}));
-const logo=$('logo');
-logo.onerror=()=>logo.remove();
-logo.src='../foto/lo.png';
 </script>
 </body>
 </html>
