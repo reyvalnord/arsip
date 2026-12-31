@@ -1085,28 +1085,18 @@ $('share').onclick = async () => {
   const bytes = atob(url.split(',')[1]);
   const arr = Uint8Array.from(bytes, c => c.charCodeAt(0));
   const file = new File([arr], 'DIPTARM-PROJECT-New-Year-2027.png', { type: 'image/png' });
-  if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file] }); }
-    catch (e) { if (e.name !== 'AbortError') toast('Gagal membagikan, pakai tombol Simpan kartu.'); }
+  const shareData = { files: [file], text: WORDING_LOCKED };
+
+  if (navigator.canShare && navigator.canShare(shareData)) {
+    try {
+      await navigator.share(shareData);
+    } catch (e) {
+      if (e.name !== 'AbortError') toast('Gagal membagikan, pakai tombol Simpan kartu.');
+    }
   } else {
     download(url);
-    
-    toast('Kartu tersimpan. Lampirkan gambarnya di WhatsApp.');
+    copyText(WORDING_LOCKED, 'Kartu tersimpan & wording disalin. Lampirkan di WhatsApp.');
   }
-};
-
-/* Kado (DANA Kaget) */
-const DAGET_URL = 'https://link.dana.id/danakaget?c=szf5ykpwu&r=iehbAQ&orderId=20270101101214287515010300166941315450950';
-$('dagetLink').href = DAGET_URL;
-$('dagetUrlText').textContent = DAGET_URL;
-
-let giftTimer;
-$('gift').onclick = () => {
-  if ($('gift').classList.contains('open')) return;
-  $('gift').classList.add('open');
-  $('giftHint').textContent = 'Selamat, link DANA Kaget kamu terbuka!';
-  burst(10);
-  giftTimer = setTimeout(() => $('voucher').classList.add('show'), 550);
 };
 $('copyDaget').onclick = () => copyText(DAGET_URL, 'Link DANA Kaget disalin ✓');
 
