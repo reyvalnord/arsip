@@ -885,7 +885,7 @@ $('copyWording').onclick = () => copyText(WORDING_LOCKED, 'Wordingan disalin ✓
 
 const caption = () => {
   const n = names();
-  return `✨ HAPPY NEW YEAR 2027 ✨
+  return `
 Dari: ${n.from}
 Untuk: ${n.to}
 
@@ -1086,11 +1086,11 @@ $('share').onclick = async () => {
   const arr = Uint8Array.from(bytes, c => c.charCodeAt(0));
   const file = new File([arr], 'DIPTARM-PROJECT-New-Year-2027.png', { type: 'image/png' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], text: caption() }); }
+    try { .await navigator.share({ files: [file] }); }
     catch (e) { if (e.name !== 'AbortError') toast('Gagal membagikan, pakai tombol Simpan kartu.'); }
   } else {
     download(url);
-    window.open('https://wa.me/?text=' + encodeURIComponent(caption()), '_blank', 'noopener');
+    
     toast('Kartu tersimpan. Lampirkan gambarnya di WhatsApp.');
   }
 };
