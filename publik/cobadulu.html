@@ -411,6 +411,8 @@ input[type=range] { width: 100%; accent-color: var(--cream); cursor: pointer; }
 
 /* Kado & Voucher */
 #gift {
+  position: relative;
+  z-index: 10;
   width: 240px;
   height: 230px;
   margin: 40px auto 4px;
@@ -421,6 +423,7 @@ input[type=range] { width: 100%; accent-color: var(--cream); cursor: pointer; }
 }
 @keyframes wobble { 50% { transform: translateY(-10px) rotate(3deg); } }
 #gift > svg {
+  pointer-events: none;
   width: 100%;
   height: 100%;
   overflow: visible;
@@ -462,7 +465,7 @@ input[type=range] { width: 100%; accent-color: var(--cream); cursor: pointer; }
 .voucher .btn { background: var(--ink); border-color: var(--ink); color: var(--paper); box-shadow: none; }
 .voucher .btn.ghost { background: transparent; color: var(--ink); }
 
-/* Wish Jar (Fitur Baru) */
+/* Wish Jar */
 .wish-box {
   width: min(100%, 460px);
   margin: 24px auto 0;
@@ -547,7 +550,6 @@ footer {
 <body>
 <canvas id="fx"></canvas>
 
-
 <main>
   <section class="stage on">
     <div class="brand">DIPTARM PROJECT</div>
@@ -585,12 +587,11 @@ footer {
         </svg>
         <h3>Happy<br>New Year</h3>
         <div class="yr">2027</div>
-        
       </div>
       <div class="sheet msg">
-<p><b>Untuk Kamu,</b></p>
-<p>Terima kasih telah menjadi bagian dari perjalanan DiptARM sepanjang 2026. Kami menghargai setiap kepercayaan, dukungan, dan kontribusi yang telah diberikan. Semoga 2027 membawa lebih banyak kebahagiaan, kesehatan, kelancaran rezeki, dan kesempatan baik.</p>
-<div class="sign">With appreciation,<br>DiptARM</div>
+        <p><b>Untuk Kamu,</b></p>
+        <p>Terima kasih telah menjadi bagian dari perjalanan DiptARM sepanjang 2026. Kami menghargai setiap kepercayaan, dukungan, dan kontribusi yang telah diberikan. Semoga 2027 membawa lebih banyak kebahagiaan, kesehatan, kelancaran rezeki, dan kesempatan baik.</p>
+        <div class="sign">With appreciation,<br>DiptARM</div>
       </div>
     </div>
     <p class="sub" id="envHint">Ketuk amplopnya, ada pesan dari DiptARM.</p>
@@ -605,7 +606,7 @@ footer {
     <p class="sub">Pasang foto, tulis pesan, lalu kirim ke Crew DiptARM atau orang tersayang.</p>
     <div class="studio">
       <div class="panel">
-        <canvas id="card" width="1600" height="1480" aria-label="Pratinjau kartu"></canvas>
+        <canvas id="card" width="1600" height="1400" aria-label="Pratinjau kartu"></canvas>
         <p class="hint">Ketuk kartu untuk memilih foto, lalu seret untuk mengatur posisi.</p>
         <div class="wording-box" aria-label="Wordingan postcard">
           <div class="wording-head">
@@ -673,7 +674,7 @@ footer {
     </div>
 
     <div class="wish-box">
-      <span class="lbl">Wish Jar 2027 (Tersimpan di perangkat)</span>
+      <span class="lbl">Wish Jar 2027 (Hanya Kamu Yang Tau)</span>
       <div class="wish-form">
         <input type="text" id="wishInput" maxlength="100" placeholder="Tulis harapanmu di 2027...">
         <button class="btn" id="addWish" style="min-height:40px;padding:8px 18px;font-size:14px;">Kirim</button>
@@ -863,7 +864,7 @@ $('to').value = '';
 $('msg').value = TPL[2];
 
 const rawFoto = getComputedStyle(document.documentElement).getPropertyValue('--foto').trim();
-const BG_URL = (rawFoto.match(/url\(["']?([^"')]+)["']?\)/) || [])[1] || '../foto/../foto/foto.jpg';
+const BG_URL = (rawFoto.match(/url\(["']?([^"')]+)["']?\)/) || [])[1] || '../foto/foto.jpg';
 const bg = new Image();
 bg.crossOrigin = 'anonymous';
 bg.onload = () => draw();
@@ -882,17 +883,6 @@ const WORDING_LOCKED = `ㅤ
 ㅤㅤㅤㅤㅤ      ⎯⎯العالم يدعوهㅤ𝇐ㅤ “𝗗𝗜𝗣𝗧𝗔𝗥𝗠”`;
 $('wordingPreview').textContent = WORDING_LOCKED;
 $('copyWording').onclick = () => copyText(WORDING_LOCKED, 'Wordingan disalin ✓');
-
-const caption = () => {
-  const n = names();
-  return `
-Dari: ${n.from}
-Untuk: ${n.to}
-
-"${n.msg}"
-
-${WORDING_LOCKED}`;
-};
 
 function draw() {
   const n = names(), I = '#1c1a18';
@@ -916,7 +906,7 @@ function draw() {
   text(cx, 'D I P T A R M   P R O J E C T', 120, 125, '40px "Courier Prime",monospace', '#fff');
   cx.shadowBlur = 0; cx.shadowColor = 'transparent';
 
-  // Postcard utama (disesuaikan untuk kanvas persegi 1600x1600)
+  // Postcard utama
   cx.save();
   cx.translate(785, 645); cx.rotate(-.014); cx.scale(.92, .92); cx.translate(-680, -490);
   cx.shadowColor = '#0009'; cx.shadowBlur = 50; cx.shadowOffsetY = 22;
@@ -1020,7 +1010,7 @@ function draw() {
   for (let y = 0; y <= sh; y += 30.8) { dot(0, y); dot(sw, y); }
 
   cx.save();
-  cx.translate(1205, 989); cx.rotate(.035);
+  cx.translate(1205, 950); cx.rotate(.035);
   cx.shadowColor = '#0008'; cx.shadowBlur = 24; cx.shadowOffsetY = 10;
   cx.drawImage(s, -sw / 2, -sh / 2);
   cx.restore();
@@ -1067,7 +1057,7 @@ function exportURL() {
   catch {
     skipBg = true;
     draw();
-    toast('Disimpan tanpa latar ../foto/../foto/foto.jpg (CORS/file://)');
+    toast('Disimpan tanpa latar ../foto/foto.jpg (CORS/file://)');
     return card.toDataURL('image/png');
   }
 }
@@ -1098,6 +1088,20 @@ $('share').onclick = async () => {
     copyText(WORDING_LOCKED, 'Kartu tersimpan & wording disalin. Lampirkan di WhatsApp.');
   }
 };
+
+/* Kado (DANA Kaget) */
+const DAGET_URL = 'https://link.dana.id/danakaget?c=szf5ykpwu&r=iehbAQ&orderId=20270101101214287515010300166941315450950';
+$('dagetLink').href = DAGET_URL;
+$('dagetUrlText').textContent = DAGET_URL;
+
+let giftTimer;
+$('gift').addEventListener('click', () => {
+  if ($('gift').classList.contains('open')) return;
+  $('gift').classList.add('open');
+  $('giftHint').textContent = 'Selamat, link DANA Kaget kamu terbuka!';
+  burst(10);
+  giftTimer = setTimeout(() => $('voucher').classList.add('show'), 550);
+});
 $('copyDaget').onclick = () => copyText(DAGET_URL, 'Link DANA Kaget disalin ✓');
 
 /* Wish Jar 2027 (LocalStorage) */
@@ -1150,4 +1154,4 @@ if (document.fonts) {
 }
 </script>
 </body>
-</html>
+</html>.
