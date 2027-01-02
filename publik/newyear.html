@@ -409,7 +409,7 @@ input[type=range] { width: 100%; accent-color: var(--cream); cursor: pointer; }
 .chips button.on { background: #fff; color: #111; border-color: #fff; font-weight: 700; }
 #toGift[hidden], #lockHint[hidden] { display: none; }
 
-/* Kado */
+/* Kado & Voucher */
 #gift {
   position: relative;
   z-index: 10;
@@ -451,6 +451,35 @@ input[type=range] { width: 100%; accent-color: var(--cream); cursor: pointer; }
 @keyframes pop {
   to { transform: translate(var(--x), var(--y)) rotate(40deg); opacity: 0; }
 }
+
+.voucher {
+  display: none;
+  width: min(100%, 360px);
+  margin: 20px auto 0;
+  padding: 34px 26px 26px;
+  color: var(--ink);
+  border-radius: 6px;
+  transform: rotate(-1.5deg);
+  background:
+    radial-gradient(circle at 0 62%, #0000 14px, var(--paper) 15px) left/51% 100% no-repeat,
+    radial-gradient(circle at 100% 62%, #0000 14px, var(--paper) 15px) right/51% 100% no-repeat;
+  filter: drop-shadow(0 20px 28px #000b);
+}
+.voucher.show { display: block; animation: fadeUp .7s both; }
+.voucher .sign { font: 400 14px var(--mono); letter-spacing: 2px; color: var(--ink); }
+.voucher .pct { font: 400 clamp(52px, 15vw, 74px)/1.05 var(--serif); white-space: nowrap; margin: 14px 0 4px; }
+.voucher .code {
+  margin: 20px 0;
+  padding: 12px;
+  border-top: 2px dashed #8d877c;
+  border-bottom: 2px dashed #8d877c;
+  font: 700 19px var(--mono);
+  letter-spacing: 2px;
+  user-select: all;
+}
+.voucher small { display: block; font: 400 11px/1.6 var(--mono); color: #5d574e; margin-top: 14px; }
+.voucher .btn { background: var(--ink); border-color: var(--ink); color: var(--paper); box-shadow: none; }
+.voucher .btn.ghost { background: transparent; color: var(--ink); }
 
 .toast {
   position: fixed;
@@ -498,14 +527,13 @@ footer {
 <main>
   <section class="stage on">
     <div class="brand">DIPTARM PROJECT</div>
-    <h1 id="cdTitle">Menuju<br><span class="gold">2027</span></h1>
+    <h1 id="cdTitle">Menuju<br><span class="gold">2028</span></h1>
     <div class="count">
       <div><b id="d">00</b><span>Hari</span></div>
       <div><b id="h">00</b><span>Jam</span></div>
       <div><b id="m">00</b><span>Menit</span></div>
       <div><b id="s">00</b><span>Detik</span></div>
     </div>
-    <button class="btn" id="skip">Lewati countdown →</button>
   </section>
 
   <section class="stage">
@@ -531,11 +559,11 @@ footer {
           <path d="M183 115L199 115M182 119L196 127M179 122L187 136M175 123L175 139M171 122L163 136M168 119L154 127M167 115L151 115M168 111L154 103M171 108L163 94M175 107L175 91M179 108L187 94M182 111L196 103" stroke="#a8813f"/>
         </svg>
         <h3>Happy<br>New Year</h3>
-        <div class="yr">2027</div>
+        <div class="yr">2028</div>
       </div>
       <div class="sheet msg">
         <p><b>Untuk Kamu,</b></p>
-        <p>Terima kasih telah menjadi bagian dari perjalanan DiptARM sepanjang 2026. Kami menghargai setiap kepercayaan, dukungan, dan kontribusi yang telah diberikan. Semoga 2027 membawa lebih banyak kebahagiaan, kesehatan, kelancaran rezeki, dan kesempatan baik.</p>
+        <p>Terima kasih telah menjadi bagian dari perjalanan DiptARM sepanjang 2026. Kami menghargai setiap kepercayaan, dukungan, dan kontribusi yang telah diberikan. Semoga 2028 membawa lebih banyak kebahagiaan, kesehatan, kelancaran rezeki, dan kesempatan baik.</p>
         <div class="sign">With appreciation,<br>DiptARM</div>
       </div>
     </div>
@@ -606,6 +634,17 @@ footer {
         </g>
       </svg>
     </div>
+    <div class="voucher" id="voucher">
+      <div class="sign">DANA KAGET · 2028</div>
+      <div class="pct">DAGET</div>
+      <div>Hadiah kecil dari DIPTARM PROJECT</div>
+      <div class="code" id="dagetUrlText">https://link.dana.id/kaget?c=GANTI_LINK_DAGET_KAMU</div>
+      <div class="row">
+        <button class="btn ghost" id="copyDaget">Salin link</button>
+        <a class="btn" id="dagetLink" target="_blank" rel="noopener" href="https://link.dana.id/kaget?c=GANTI_LINK_DAGET_KAMU">Buka DANA Kaget →</a>
+      </div>
+      <small>Kuota terbatas. Ganti URL DANA Kaget di variabel DAGET_URL sebelum di-upload.</small>
+    </div>
 
     <div class="row" style="margin-top:28px">
       <button class="btn ghost" id="restart">↻ Ulangi dari awal</button>
@@ -613,7 +652,7 @@ footer {
   </section>
 </main>
 
-<footer>© 2027 DIPTARM PROJECT</footer>
+<footer>© 2028 DIPTARM PROJECT</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -688,8 +727,8 @@ function anim() {
   if (parts.length) requestAnimationFrame(anim); else running = false;
 }
 
-/* Countdown: 1 Januari 2027 pukul 00.00 WIB */
-const TARGET = new Date('2027-01-01T00:00:00+07:00').getTime();
+/* Countdown: 1 Januari 2028 pukul 00.00 WIB */
+const TARGET = new Date('2028-01-01T00:00:00+07:00').getTime();
 let wasBefore = Date.now() < TARGET, arrived = false;
 function tick() {
   const t = Math.max(0, Math.ceil((TARGET - Date.now()) / 1000));
@@ -697,8 +736,8 @@ function tick() {
     .forEach((v, i) => $('dhms'[i]).textContent = String(v).padStart(2, '0'));
   if (t === 0 && !arrived) {
     arrived = true;
-    $('cdTitle').innerHTML = 'Selamat datang<br><span class="gold">2027!</span>';
-    $('skip').textContent = 'Masuk ke 2027 →';
+    $('cdTitle').innerHTML = 'Selamat datang<br><span class="gold">2028!</span>';
+    $('skip').textContent = 'Masuk ke 2028 →';
     if (wasBefore) {
       burst(14);
       if (current === 0) setTimeout(() => { if (current === 0) go(1); }, 4000);
@@ -778,9 +817,9 @@ env.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefaul
 
 /* Card Studio */
 const TPL = [
-  'Selamat Tahun Baru 2027! Semoga tahun ini dipenuhi hal baik, langkah berani, dan banyak alasan untuk tersenyum.',
-  'Happy New Year 2027, bestie! Makasih sudah nemenin sepanjang 2026. Semoga tahun ini makin seru dan penuh rezeki!',
-  'Happy New Year 2027, Crew DiptARM! Makasih sudah kerja keras, ramah, dan memberikan pelayanan terbaik selama 2026. Semangat terus & sukses selalu!'
+  'Selamat Tahun Baru 2028! Semoga tahun ini dipenuhi hal baik, langkah berani, dan banyak alasan untuk tersenyum.',
+  'Happy New Year 2028, bestie! Makasih sudah nemenin sepanjang 2026. Semoga tahun ini makin seru dan penuh rezeki!',
+  'Happy New Year 2028, Crew DiptARM! Makasih sudah kerja keras, ramah, dan memberikan pelayanan terbaik selama 2026. Semangat terus & sukses selalu!'
 ];
 const card = $('card'), cx = card.getContext('2d');
 let photo = null, ox = 0, oy = 0, drag = null, moved = false, skipBg = false;
@@ -802,13 +841,10 @@ const names = () => ({
   msg: $('msg').value.trim() || TPL[2]
 });
 const WORDING_LOCKED = `ㅤ
-ㅤ ** ☒ ☒  Happy...ㅤ 𝗡𝗘𝗪ㅤ►ㅤ  &. 𝗬𝗘𝗔𝗥:𝟮𝟬𝟮𝟳
-ㅤ ~“Letter To You ”~    ────With-Love: From Me
-
-> https://diptarm.netlify.app/publik/newyear
+ㅤ ** ☒ ☒  Happy...ㅤ 𝗡𝗘𝗪ㅤ►ㅤ  &. 𝗬𝗘𝗔𝗥:2028
+ㅤ ~“Letter for You ”~ ㅤ ㅤ────With-Love: Fr.Me
 ㅤ
-ㅤㅤㅤㅤㅤ      ⎯⎯العالم يدعوهㅤ𝇐ㅤ “𝗗𝗜𝗣𝗧𝗔𝗥𝗠”
-ㅤ`;
+ㅤㅤㅤㅤㅤ      ⎯⎯العالم يدعوهㅤ𝇐ㅤ “𝗗𝗜𝗣𝗧𝗔𝗥𝗠”`;
 $('wordingPreview').textContent = WORDING_LOCKED;
 $('copyWording').onclick = () => copyText(WORDING_LOCKED, 'Wordingan disalin ✓');
 
@@ -850,7 +886,7 @@ function draw() {
   // Header & cap pos
   cx.textAlign = 'center';
   text(cx, 'P O S T C A R D', 680, 112, '30px "Courier Prime",monospace', '#4a453e');
-  text(cx, 'EDITION · 2027', 680, 148, '18px "Courier Prime",monospace', '#8a3540');
+  text(cx, 'EDITION · 2028', 680, 148, '18px "Courier Prime",monospace', '#8a3540');
 
   // Kotak perangko kanan atas
   cx.strokeStyle = '#8a3540'; cx.lineWidth = 2.5;
@@ -866,7 +902,7 @@ function draw() {
   cx.beginPath(); cx.arc(0, 0, 64, 0, 7); cx.stroke();
   cx.beginPath(); cx.arc(0, 0, 56, 0, 7); cx.stroke();
   text(cx, 'JAN 01', 0, -4, '18px "Courier Prime",monospace', '#5c554cbb');
-  text(cx, '2027', 0, 20, '20px "Courier Prime",monospace', '#5c554cbb');
+  text(cx, '2028', 0, 20, '20px "Courier Prime",monospace', '#5c554cbb');
   cx.restore();
 
   // Garis pemisah tengah
@@ -876,7 +912,7 @@ function draw() {
   // Sisi kiri: Tipografi utama + From/To
   text(cx, 'Happy', 325, 345, '136px "Instrument Serif",serif', I, 490);
   text(cx, 'New Year', 325, 470, '136px "Instrument Serif",serif', I, 490);
-  text(cx, '2027', 325, 605, '148px "Instrument Serif",serif', '#8a3540');
+  text(cx, '2028', 325, 605, '148px "Instrument Serif",serif', '#8a3540');
 
   // Ornamen garis kecil
   cx.fillStyle = '#8a3540';
@@ -992,7 +1028,7 @@ function exportURL() {
 
 function download(url) {
   const a = document.createElement('a');
-  a.href = url; a.download = 'DIPTARM-PROJECT-New-Year-2027.png';
+  a.href = url; a.download = 'DIPTARM-PROJECT-New-Year-2028.png';
   document.body.append(a); a.click(); a.remove();
 }
 
@@ -1002,7 +1038,7 @@ $('share').onclick = async () => {
   const url = exportURL();
   const bytes = atob(url.split(',')[1]);
   const arr = Uint8Array.from(bytes, c => c.charCodeAt(0));
-  const file = new File([arr], 'DIPTARM-PROJECT-New-Year-2027.png', { type: 'image/png' });
+  const file = new File([arr], 'DIPTARM-PROJECT-New-Year-2028.png', { type: 'image/png' });
   const shareData = { files: [file], text: WORDING_LOCKED };
 
   if (navigator.canShare && navigator.canShare(shareData)) {
@@ -1017,8 +1053,10 @@ $('share').onclick = async () => {
   }
 };
 
-/* Kado (DANA Kaget) — langsung buka tanpa tampilkan voucher/link */
-const DAGET_URL = 'https://link.dana.id/danakaget?c=szf5ykpwu&r=iehbAQ&orderId=20270101101214287515010300166941315450950';
+/* Kado (DANA Kaget) — pola sama dengan bdaybalon-2.html */
+const DAGET_URL = 'https://link.dana.id/danakaget?c=szf5ykpwu&r=iehbAQ&orderId=20280101101214287515010300166941315450950';
+$('dagetLink').href = DAGET_URL;
+$('dagetUrlText').textContent = DAGET_URL;
 
 function popHearts(el) {
   const r = el.getBoundingClientRect();
@@ -1037,10 +1075,11 @@ let giftTimer;
 function openGift() {
   if (giftBtn.classList.contains('open')) return;
   giftBtn.classList.add('open');
-  $('giftHint').textContent = 'Membuka hadiah untukmu...';
+  $('giftHint').textContent = 'Selamat, link DANA Kaget kamu terbuka!';
   popHearts(giftBtn);
   burst(10);
   giftTimer = setTimeout(() => {
+    $('voucher').classList.add('show');
     window.location.href = DAGET_URL;
   }, 1100);
 }
@@ -1048,6 +1087,7 @@ giftBtn.addEventListener('click', openGift);
 giftBtn.addEventListener('keydown', e => {
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGift(); }
 });
+$('copyDaget').onclick = () => copyText(DAGET_URL, 'Link DANA Kaget disalin ✓');
 
 $('restart').onclick = () => {
   unlock(false); clearTimeout(giftTimer); opened = false; run++;
@@ -1058,6 +1098,7 @@ $('restart').onclick = () => {
   $('wish').classList.remove('show');
   $('envHint').textContent = 'Ketuk amplopnya, ada pesan dari DiptARM.';
   giftBtn.classList.remove('open');
+  $('voucher').classList.remove('show');
   $('giftHint').textContent = 'Ketuk kotaknya. Jangan cuma dilihat.';
   go(0);
 };
@@ -1070,3 +1111,4 @@ if (document.fonts) {
 </script>
 </body>
 </html>
+```[cite: 1, 2]
